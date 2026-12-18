@@ -14,3 +14,9 @@ Die globale Auswahl gilt für Einzel- und Sammeldownloads. Die moderne Ausgabe m
 Die App sucht in den üblichen Plug-in-Verzeichnissen unter /Library und ~/Library anhand von Bundle-ID, Name und Version. Die Erkennung von N-Ausgaben über com.fullbucket gegenüber de.fullbucket und abweichenden Produktnamen ist heuristisch. Bei mehreren Kopien zählt die älteste erkannte Version der Variante. Ein Download ändert den Installationsstand nicht.
 
 Die Pakete landen in ~/Downloads/Full Bucket Music. Vorhandene Dateien bleiben erhalten. Die App prüft HTTPS-Ziel, Dateinamen, XAR-Kennung und übermittelte Länge und setzt die macOS-Quarantäne. Das belegt keine Herausgebersignatur. Es findet keine automatische Installation statt. Siehe [Björns Installationshinweise](https://www.fullbucket.de/music/mac.html).
+
+## Lizenz und Abhängigkeiten
+
+Der Quellcode des Downloaders steht unter der [GNU General Public License, Version 3](LICENSE) (SPDX `GPL-3.0-only`). Die App verwendet ausschließlich Systemframeworks und hat keine externen Swift-Paketabhängigkeiten. ImageMagick erzeugt beim Bauen das App-Symbol.
+
+Die Plug-ins und Vorschaubilder von Full Bucket Music werden direkt vom Anbieter geladen. Sie sind nicht Bestandteil der GPL-Lizenz dieses Projekts.
