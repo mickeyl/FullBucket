@@ -72,12 +72,12 @@ enum Installer {
             if let info = NSDictionary(contentsOf: path),
                let installed = info["CFBundleShortVersionString"] as? String,
                installed.compare(target.version, options: .numeric) == .orderedDescending {
-                throw InstallError("Eine neuere Version ist vorhanden: " + target.path + " (" + installed + ")")
+                throw InstallError("A newer version is already installed at " + target.path + " (" + installed + ")")
             }
         }
         let bytes = try Data(contentsOf: source)
         guard pin.accepts(bytes) else {
-            throw InstallError("Die SHA-256-Prüfsumme stimmt nicht mit dem geprüften Paket überein.")
+            throw InstallError("The SHA-256 checksum does not match the reviewed package.")
         }
         let file = directory.appending(path: UUID().uuidString + ".pkg")
         try bytes.write(to: file, options: .withoutOverwriting)
@@ -93,7 +93,7 @@ enum Installer {
             terms = String(data: license, encoding: .utf8) ?? String(data: license, encoding: .isoLatin1)
         }
         guard let terms, !terms.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-            throw InstallError("Lizenz konnte nicht gelesen werden.")
+            throw InstallError("Couldn’t read the license.")
         }
         return Prepared(name: item.name, id: package.key, file: file, pin: pin, terms: terms)
     }
@@ -133,7 +133,7 @@ enum Installer {
     static func install(_ packages: [Prepared]) async throws -> [String: String] {
         let authorization = """
         on run argv
-            do shell script (item 1 of argv) with administrator privileges with prompt "Full Bucket Downloader: \(packages.count) Pakete nach Prüfsummenabgleich installieren"
+            do shell script (item 1 of argv) with administrator privileges with prompt "Full Bucket Downloader needs your permission to install the selected packages."
         end run
         """
         let output = try run("/usr/bin/osascript", ["-e", authorization, try script(packages)])
@@ -145,13 +145,13 @@ enum Installer {
         let results = Set(output.split(whereSeparator: \.isNewline).map(String.init))
         for (i, package) in packages.enumerated() {
             guard results.contains("\(i) ok") else {
-                errors[package.id] = results.contains("\(i) integrity") ? "Dateiprüfung fehlgeschlagen." :
-                    "Installation fehlgeschlagen. Siehe /var/log/install.log."
+                errors[package.id] = results.contains("\(i) integrity") ? "File verification failed." :
+                    "Installation failed. See /var/log/install.log for details."
                 continue
             }
             let missing = package.pin.targets.filter { !$0.matches(root: root) }
             if !missing.isEmpty {
-                errors[package.id] = "Version oder Kennung prüfen: " + missing.map { URL(filePath: $0.path).lastPathComponent }.joined(separator: ", ")
+                errors[package.id] = "Check the version or bundle ID of " + missing.map { URL(filePath: $0.path).lastPathComponent }.joined(separator: ", ")
             }
         }
         return errors

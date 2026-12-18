@@ -32,11 +32,11 @@ final class Library {
             let failures = updated.filter { $0.packages.isEmpty }
             guard failures.count < updated.count else { throw Failure.catalog }
             products = updated
-            notice = failures.isEmpty ? "" : "Nicht abrufbar · " + failures.map(\.name).joined(separator: ", ")
+            notice = failures.isEmpty ? "" : "Couldn’t load · " + failures.map(\.name).joined(separator: ", ")
             if failures.isEmpty {
                 UserDefaults.standard.set(try JSONEncoder().encode(updated), forKey: "catalog")
             }
-        } catch { notice = "Aktualisierung fehlgeschlagen · " + error.localizedDescription }
+        } catch { notice = "Refresh failed · " + error.localizedDescription }
     }
 
     func scan() async {
@@ -51,15 +51,15 @@ final class Library {
             var completed = 0
             var failed = [String]()
             defer {
-                let prefix = Task.isCancelled ? "Abgebrochen · " : ""
-                summary = prefix + "\(completed) von \(items.count) geladen · " + variant.rawValue
-                if !failed.isEmpty { summary += " · Fehlgeschlagen: " + failed.joined(separator: ", ") }
+                let prefix = Task.isCancelled ? "Canceled · " : ""
+                summary = prefix + "\(completed) of \(items.count) downloaded · " + variant.rawValue
+                if !failed.isEmpty { summary += " · Failed: " + failed.joined(separator: ", ") }
                 active = ""
                 job = nil
             }
             for (index, item) in items.enumerated() {
                 guard !Task.isCancelled, let package = item.packages[variant] else { break }
-                active = "\(index + 1) von \(items.count) · \(item.name)"
+                active = "\(index + 1) of \(items.count) · \(item.name)"
                 errors[package.key] = nil
                 do {
                     saved[package.key] = try await Site.download(package, to: folder)
@@ -87,11 +87,11 @@ final class Library {
             var skipped = [String]()
             for (index, item) in items.enumerated() {
                 guard !Task.isCancelled, let package = item.packages[variant] else { break }
-                active = "Prüfe \(index + 1) von \(items.count) · \(item.name)"
+                active = "Checking \(index + 1) of \(items.count) · \(item.name)"
                 errors[package.key] = nil
                 do {
                     guard let pin = PackagePin.bundled[package.key], pin.product == item.id, pin.version == package.version else {
-                        throw InstallError("Noch keine geprüfte Paketversion. Nur Download verfügbar.")
+                        throw InstallError("This package hasn’t been reviewed yet. You can still download it.")
                     }
                     let candidate = saved[package.key] ?? folder.appending(path: package.filename)
                     let source: URL
@@ -111,7 +111,7 @@ final class Library {
             let batch = Review(directory: directory, packages: packages, skipped: skipped)
             if Task.isCancelled || packages.isEmpty {
                 batch.cleanUp()
-                summary = Task.isCancelled ? "Abgebrochen" : "Keine installierbaren Pakete. Details stehen in den betroffenen Zeilen."
+                summary = Task.isCancelled ? "Canceled" : "No packages are ready to install. See each plug-in for details."
             } else {
                 review = batch
             }
@@ -122,18 +122,18 @@ final class Library {
         guard review?.id == batch.id, job == nil else { return }
         review = nil
         installing = true
-        active = batch.packages.count == 1 ? "Installiere " + batch.packages[0].name : "Installiere \(batch.packages.count) Pakete"
+        active = batch.packages.count == 1 ? "Installing " + batch.packages[0].name : "Installing \(batch.packages.count) packages"
         job = Task {
             defer { batch.cleanUp(); installing = false; active = ""; job = nil }
             do {
                 let failures = try await Installer.install(batch.packages)
                 errors.merge(failures) { _, latest in latest }
                 let names = batch.packages.filter { failures[$0.id] != nil }.map(\.name)
-                summary = "\(batch.packages.count - failures.count) von \(batch.packages.count) installiert und geprüft"
-                if !names.isEmpty { summary += " · Fehlgeschlagen: " + names.joined(separator: ", ") }
-                if !batch.skipped.isEmpty { summary += " · Übersprungen: " + batch.skipped.joined(separator: ", ") }
+                summary = "\(batch.packages.count - failures.count) of \(batch.packages.count) installed and verified"
+                if !names.isEmpty { summary += " · Failed: " + names.joined(separator: ", ") }
+                if !batch.skipped.isEmpty { summary += " · Skipped: " + batch.skipped.joined(separator: ", ") }
             } catch is CancellationError {
-                summary = "Installation abgebrochen"
+                summary = "Installation canceled"
             } catch {
                 summary = error.localizedDescription
             }

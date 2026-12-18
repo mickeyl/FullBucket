@@ -34,12 +34,12 @@ cat > "$contents/Info.plist" <<'PLIST'
 <key>CFBundleName</key><string>Full Bucket Downloader</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleIconFile</key><string>AppIcon</string>
-<key>CFBundleDevelopmentRegion</key><string>de</string>
-<key>CFBundleShortVersionString</key><string>0.2.0</string>
-<key>CFBundleVersion</key><string>3</string>
+<key>CFBundleDevelopmentRegion</key><string>en</string>
+<key>CFBundleShortVersionString</key><string>0.2.1</string>
+<key>CFBundleVersion</key><string>4</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>LSFileQuarantineEnabled</key><true/>
-<key>NSDownloadsFolderUsageDescription</key><string>Speichert ausgewählte Plug-in-Pakete im Ordner „Full Bucket Music“.</string>
+<key>NSDownloadsFolderUsageDescription</key><string>Full Bucket Downloader saves plug-in packages in the Full Bucket Music folder in Downloads.</string>
 </dict></plist>
 PLIST
 plutil -lint "$contents/Info.plist"

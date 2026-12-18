@@ -8,9 +8,9 @@ enum Variant: String, Codable, CaseIterable {
 
     var description: String {
         switch self {
-        case .modern: "Skalierbare Oberfläche · Universal Binary"
-        case .legacy: "Ältere Macs · feste Fenstergröße"
-        case .clap, .aax: "Skalierbare Oberfläche · separates Paket"
+        case .modern: "Resizable UI · Universal binary"
+        case .legacy: "Older Macs · Fixed window size"
+        case .clap, .aax: "Resizable UI · Separate package"
         }
     }
 }
@@ -77,9 +77,9 @@ enum Failure: LocalizedError {
     case catalog, package, origin
     var errorDescription: String? {
         switch self {
-        case .catalog: "Katalog unvollständig oder Seitenformat geändert."
-        case .package: "Die Antwort enthält nicht das erwartete macOS-Paket."
-        case .origin: "Unerwartetes Downloadziel."
+        case .catalog: "The catalog is incomplete or the website layout has changed."
+        case .package: "The server did not return the expected macOS package."
+        case .origin: "Unexpected download destination."
         }
     }
 }

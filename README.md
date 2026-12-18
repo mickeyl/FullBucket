@@ -1,41 +1,46 @@
 # Full Bucket Downloader
 
-Ich bin ein großer Fan von [Björns Plug-ins](https://www.fullbucket.de/music/vst.html). Was mich immer genervt hat, war das manuelle Installieren und Aktualisieren. Gerade weil es so viele fantastische Instrumente und Effekte gibt, kann man einen ganzen Abend damit verbringen, Versionsnummern zu vergleichen, Pakete herunterzuladen und sich durch Installer zu klicken. Den Abend verbringe ich lieber mit Musik.
+I’m a big fan of [Björn Arlt’s plug-ins](https://www.fullbucket.de/music/vst.html). With so many fantastic instruments and effects to choose from, I ended up spending whole evenings comparing version numbers, downloading packages, and clicking through installers. I’d rather spend that time making music.
 
-Deshalb gibt es jetzt zumindest für macOS eine bequeme Alternative. Full Bucket Downloader zeigt, was installiert ist, welche Updates es gibt und welche Version du bekommst. Du kannst mehrere Pakete auswählen und sie mit einer gemeinsamen Freigabe installieren.
+So I built a more convenient way to install and update Full Bucket Music plug-ins, at least on macOS. Full Bucket Downloader shows what’s installed, which updates are available, and exactly which version you’ll get. You can install a whole batch with one administrator prompt.
 
-![Full Bucket Downloader auf macOS mit installierten Plug-ins und verfügbaren Updates](Documentation/FullBucket.png)
+![Full Bucket Downloader showing installed plug-ins and available updates on macOS](Documentation/FullBucket.png)
 
-## Installieren und aktualisieren
+*The screenshot shows an earlier German build. The current app is in English.*
 
-1. Wähle oben die Paketvariante. Voreingestellt ist die moderne Ausgabe mit skalierbaren Fenstern. Die N-Ausgabe für ältere Macs hat feste Fenstergrößen. CLAP und AAX sind separate Pakete.
-2. Schließe deine DAW und andere Plug-in-Hosts. Unter „Updates“ kannst du die angebotenen Updates gemeinsam installieren. Für eine eigene Auswahl markierst du die gewünschten Zeilen. Über das Pfeilmenü gibt es weiterhin „Nur laden“.
-3. Prüfe die Zielpfade und Lizenzbedingungen pro Paket. Nach deiner Zustimmung fragt macOS einmal für die gesamte Auswahl nach Administratorrechten. Anschließend prüft die App Kennung und Version jeder erwarteten Komponente.
+## Install or update plug-ins
 
-Downloads liegen in `~/Downloads/Full Bucket Music`. Bereits geladene Pakete mit passender Prüfsumme lassen sich wiederverwenden. Vorhandene Dateien bleiben erhalten. Die N-Ausgabe und die moderne Ausgabe können dieselben Plug-in-Dateien ersetzen. Eine Installation kann auch zuvor ungenutzte Formate hinzufügen.
+1. Choose a package in the top-right corner. The default VST2/VST3/AU package has a resizable interface. The N variant uses fixed-size windows for older Macs. CLAP and AAX come as separate packages.
+2. Close your DAW and any other plug-in hosts. Open **Updates** and choose **Install Updates** to update everything listed. To pick individual plug-ins, check their boxes and choose **Install Selected**. For a download without installation, open the arrow menu and choose **Download Only**.
+3. Review the destination paths and license terms for each package. Once you accept the terms, macOS asks for administrator permission once for the batch. The app then checks the bundle ID and version of each installed component.
 
-**Inoffizielles Projekt.** Björn Arlt (fullbucket.de) bietet keinen Support für diesen Installer. Bitte wende dich bei Problemen an [mickeyl](https://github.com/mickeyl) oder [eröffne ein GitHub-Ticket](https://github.com/mickeyl/FullBucket/issues/new).
+Packages are saved in `~/Downloads/Full Bucket Music`. The app can reuse a previous download if its checksum matches. It keeps existing downloads intact. The modern and N variants can replace each other’s plug-in files, and a package may add formats you haven’t installed before.
 
-## Paketprüfung
+**This is an unofficial installer.** Björn Arlt (fullbucket.de) does not provide support for it. If you have trouble, contact [mickeyl](https://github.com/mickeyl) or [open a GitHub issue](https://github.com/mickeyl/FullBucket/issues/new).
 
-Die Pakete kommen direkt von Full Bucket Music. Für die Installation verwendet die App eine eigene Liste geprüfter SHA-256-Prüfsummen und Zielpfade. Sie erkennt damit Änderungen gegenüber dem geprüften Stand. Die Prüfsummen stammen aus diesem Projekt und ersetzen keine Signatur des Herausgebers. Neue oder geänderte Pakete lassen sich bis zur Prüfung nur herunterladen. Siehe auch [Björns Installationshinweise](https://www.fullbucket.de/music/mac.html).
+## How package verification works
 
-Der Installer prüft die Paketkopie vor der Lizenzanzeige und erneut in einem privaten temporären Verzeichnis nach der Freigabe. Die Quarantänemarkierung bleibt gesetzt. Jedes Paket wird einzeln mit dem macOS-Installer verarbeitet. Bei einem Fehler bleiben bereits installierte Pakete erhalten.
+Packages come directly from Full Bucket Music. This project maintains a list of SHA-256 checksums and installation paths for reviewed packages. A matching checksum confirms that the file matches the reviewed copy. It does not authenticate the publisher. New or changed packages remain available for download while they await review. See also [Björn’s installation guide](https://www.fullbucket.de/music/mac.html).
 
-Beim Start lädt die App die Übersicht und ruft die Detailseiten neuer und geänderter Produkte ab. ⌘R liest alle Produktseiten neu. Der letzte vollständige Katalog bleibt lokal erhalten. Die Erkennung erfolgt anhand von Bundle-ID, Name und Version in den üblichen Plug-in-Verzeichnissen unter `/Library` und `~/Library`. Abweichende Namen und getrennt installierte Kopien können die Erkennung beeinflussen.
+The app checks each package before displaying its license and checks it again in a private temporary directory after authorization. The macOS quarantine flag stays in place. The macOS installer processes each package separately. If one fails, earlier successful installations remain in place.
 
-## Bauen und testen
+At launch, the app checks the catalog and fetches the product pages for new or updated plug-ins. Press ⌘R to refresh all product pages. The app keeps the last complete catalog locally. It identifies installed plug-ins by bundle ID, name, and version in the standard plug-in folders under `/Library` and `~/Library`. Unusual names or multiple copies can affect detection.
 
-macOS 14 oder neuer, Swift 6.2+, Xcode und ImageMagick für das App-Symbol. Die App verwendet nur Systemframeworks und hat keine externen Swift-Paketabhängigkeiten.
+## Build and test
 
-- `make run` baut und öffnet die Universal-App für Apple Silicon und Intel.
-- `make app` erzeugt das Bundle unter `build/`. Standardmäßig wird es ad hoc signiert.
-- `make test` läuft offline. Der Installationstest ersetzt den Installer durch Testbefehle und benötigt keine Administratorrechte.
-- `FBM_LIVE=1 swift test` prüft zusätzlich den Online-Katalog und lädt FB-7999 temporär herunter.
-- `FBM_LIVE=1 FBM_EXPORT="$PWD/Catalog.json" swift test` erneuert den mitgelieferten Katalog.
+You’ll need macOS 14 or later, Swift 6.2+, Xcode, and ImageMagick to generate the app icon. The app uses system frameworks and has no external Swift package dependencies.
 
-Für die Paketprüfung erwartet `python3 Scripts/audit_packages.py ORDNER > Kandidaten.json` lokal heruntergeladene Originalpakete mit dem Dateinamen `<key>.pkg` aus dem Katalog. Das Skript untersucht Struktur, Installationsziele, Skripte und Bundle-Versionen. Prüfe die Herkunft, alle gemeldeten Ausnahmen und den Diff vor der Übernahme in `PackagePins.json`. Mit `FBM_AUDIT_DIR=ORDNER swift test` lassen sich alle Prüfsummen und Lizenztexte lokal prüfen.
+- `make run` builds and launches the universal app for Apple silicon and Intel Macs.
+- `make app` creates the app bundle in `build/` with an ad hoc signature by default.
+- `Scripts/package_installer.sh` builds a macOS installer package. Set `APP_IDENTITY` and `INSTALLER_IDENTITY` to sign the app and package for distribution. Notarization is a separate step.
+- `make test` runs offline. The installation test uses stand-in commands and requires no administrator privileges.
+- `FBM_LIVE=1 swift test` also checks the live catalog and downloads FB-7999 to a temporary directory.
+- `FBM_LIVE=1 FBM_EXPORT="$PWD/Catalog.json" swift test` refreshes the bundled catalog.
 
-## Lizenz
+### Review new packages
 
-Der Quellcode steht unter der [GNU General Public License, Version 3](LICENSE) (SPDX `GPL-3.0-only`). Die Plug-ins und Vorschaubilder von Full Bucket Music sind von dieser Lizenz ausgenommen.
+Save original packages in a local directory as `<key>.pkg`, using each package’s key from the catalog. Run `python3 Scripts/audit_packages.py DIRECTORY > candidates.json` to inspect package structure, destinations, scripts, and bundle versions. Check the source, all reported exceptions, and the diff before updating `PackagePins.json`. Run `FBM_AUDIT_DIR=DIRECTORY swift test` to verify the local packages and read their license files.
+
+## License
+
+The source code is licensed under the [GNU General Public License, version 3](LICENSE) (SPDX `GPL-3.0-only`). This license does not cover Full Bucket Music plug-ins or their artwork.

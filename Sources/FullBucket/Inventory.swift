@@ -81,10 +81,10 @@ struct VersionStatus {
 
     var label: String {
         switch state {
-        case .update: "Update verfügbar"
-        case .current: versions.count > 1 ? "Versionen prüfen" : "Aktuell"
-        case .newer: "Lokale Version neuer"
-        case .unavailable: "Installiert"
+        case .update: "Update available"
+        case .current: versions.count > 1 ? "Check installed versions" : "Up to date"
+        case .newer: "Newer version installed"
+        case .unavailable: "Installed"
         }
     }
 }

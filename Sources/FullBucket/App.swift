@@ -12,15 +12,15 @@ struct DownloaderApp: App {
         .windowStyle(.hiddenTitleBar)
         .commands {
             CommandGroup(replacing: .appInfo) {
-                Button("Über Full Bucket Downloader") {
-                    let text = NSMutableAttributedString(string: "Dies ist ein inoffizieller Installer, der von Björn Arlt (fullbucket.de) nicht unterstützt wird. Bitte wende Dich bei Problemen an mickeyl und/oder eröffne ein GitHub-Ticket.")
+                Button("About Full Bucket Downloader") {
+                    let text = NSMutableAttributedString(string: "This is an unofficial installer. Björn Arlt (fullbucket.de) does not provide support for it. If you have trouble, contact mickeyl or open a GitHub issue.")
                     let range = NSRange(location: 0, length: text.length)
                     let style = NSMutableParagraphStyle()
                     style.alignment = .center
                     text.addAttributes([.paragraphStyle: style, .font: NSFont.systemFont(ofSize: 12),
                                         .foregroundColor: NSColor.labelColor], range: range)
                     for (label, url) in [("mickeyl", "https://github.com/mickeyl"),
-                                         ("GitHub-Ticket", "https://github.com/mickeyl/FullBucket/issues/new")] {
+                                         ("GitHub issue", "https://github.com/mickeyl/FullBucket/issues/new")] {
                         text.addAttribute(.link, value: url, range: (text.string as NSString).range(of: label))
                     }
                     NSApp.orderFrontStandardAboutPanel(options: [.credits: text])
@@ -30,9 +30,9 @@ struct DownloaderApp: App {
         Settings {
             Form {
                 VariantPicker()
-                Text("Die Auswahl gilt für alle Downloads. Nicht angebotene Varianten werden übersprungen. SequencAir enthält eine App anstelle der Audio Unit.")
+                Text("This setting applies to all downloads. Unavailable variants are skipped. SequencAir includes a standalone app in place of the Audio Unit.")
                     .foregroundStyle(.secondary)
-                Link("Installationshinweise von Full Bucket Music", destination: Site.base.appending(path: "mac.html"))
+                Link("Full Bucket Music installation guide", destination: Site.base.appending(path: "mac.html"))
             }.padding(24).frame(width: 440)
         }
     }
@@ -41,7 +41,7 @@ struct DownloaderApp: App {
 struct VariantPicker: View {
     @AppStorage("variant") private var variant = Variant.modern
     var body: some View {
-        Picker("Paket", selection: $variant) {
+        Picker("Package", selection: $variant) {
             ForEach(Variant.allCases, id: \.self) { option in
                 Text(option.rawValue).tag(option)
             }
@@ -50,7 +50,7 @@ struct VariantPicker: View {
 }
 
 private enum Tab: String, CaseIterable {
-    case all = "Alle", installed = "Installiert", updates = "Updates", selected = "Auswahl"
+    case all = "All", installed = "Installed", updates = "Updates", selected = "Selected"
 }
 
 private let mint = Color(red: 0.39, green: 0.89, blue: 0.79)
@@ -83,22 +83,22 @@ struct LibraryView: View {
         VStack(spacing: 0) {
             header
             HStack {
-                Picker("Ansicht", selection: $tab) {
+                Picker("View", selection: $tab) {
                     ForEach(Tab.allCases, id: \.self) { filter in
                         Text("\(filter.rawValue)  \(model.products.filter { matches($0, filter) }.count)").tag(filter)
                     }
                 }.pickerStyle(.segmented).labelsHidden().fixedSize()
                 Spacer()
                 Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
-                TextField("Plug-ins suchen", text: $query).textFieldStyle(.plain).frame(width: 155)
+                TextField("Search plug-ins", text: $query).textFieldStyle(.plain).frame(width: 155)
                 if !query.isEmpty {
-                    Button("Leeren", systemImage: "xmark.circle.fill") { query = "" }.labelStyle(.iconOnly)
+                    Button("Clear", systemImage: "xmark.circle.fill") { query = "" }.labelStyle(.iconOnly)
                 }
             }.padding(.horizontal, 22).padding(.bottom, 14)
             if !model.summary.isEmpty {
                 HStack {
                     Text(model.summary).lineLimit(2)
-                    Button("Schließen", systemImage: "xmark.circle") { model.summary = "" }
+                    Button("Dismiss", systemImage: "xmark.circle") { model.summary = "" }
                         .buttonStyle(.plain).labelStyle(.iconOnly)
                 }.padding(.horizontal).padding(.bottom, 8)
             }
@@ -116,7 +116,7 @@ struct LibraryView: View {
             }
             .overlay {
                 if rows.isEmpty {
-                    ContentUnavailableView(model.checking ? "Katalog wird geladen" : "Keine Treffer", systemImage: "waveform")
+                    ContentUnavailableView(model.checking ? "Loading catalog" : "No matches", systemImage: "waveform")
                 }
             }
             Divider()
@@ -125,17 +125,17 @@ struct LibraryView: View {
                     ProgressView().controlSize(.small)
                     Text(model.active)
                     Spacer()
-                    if !model.installing { Button("Abbrechen") { model.job?.cancel() } }
+                    if !model.installing { Button("Cancel") { model.job?.cancel() } }
                 } else {
-                    Button("Alle sichtbaren auswählen") { selected.formUnion(available) }.disabled(available.isEmpty)
-                    Button("Auswahl aufheben") { selected.removeAll() }.disabled(selected.isEmpty)
+                    Button("Select All Visible") { selected.formUnion(available) }.disabled(available.isEmpty)
+                    Button("Clear Selection") { selected.removeAll() }.disabled(selected.isEmpty)
                     Spacer()
                     let updates = rows.filter { matches($0, .updates) }
                     let targets = batch.isEmpty ? updates : batch
                     Menu {
-                        Button("Nur laden") { model.load(targets, variant: variant) }
+                        Button("Download Only") { model.load(targets, variant: variant) }
                     } label: {
-                        Text(batch.isEmpty ? "Updates installieren (\(updates.count))" : "Auswahl installieren (\(batch.count))")
+                        Text(batch.isEmpty ? "Install Updates (\(updates.count))" : "Install Selected (\(batch.count))")
                     } primaryAction: {
                         model.prepare(targets, variant: variant)
                     }
@@ -150,7 +150,7 @@ struct LibraryView: View {
             ReviewView(review: review) {
                 review.cleanUp()
                 model.review = nil
-                model.summary = "Installation abgebrochen"
+                model.summary = "Installation canceled"
             } install: {
                 model.install(review)
             }
@@ -175,7 +175,7 @@ struct LibraryView: View {
             if model.checking {
                 ProgressView().controlSize(.small)
             } else {
-                Button("Aktualisieren", systemImage: "arrow.clockwise") {
+                Button("Refresh", systemImage: "arrow.clockwise") {
                     Task { await model.refresh(force: true) }
                 }.labelStyle(.iconOnly).keyboardShortcut("r").disabled(model.busy)
             }
@@ -198,14 +198,14 @@ struct LibraryView: View {
             VStack(alignment: .leading, spacing: 5) {
                 HStack {
                     Link(destination: item.page) { Text(item.name).font(.headline).foregroundStyle(.primary) }
-                    if item.prototype { Text("PROTOTYP").foregroundStyle(gold).font(.caption.bold()) }
+                    if item.prototype { Text("PROTOTYPE").foregroundStyle(gold).font(.caption.bold()) }
                     if package?.beta == true { Text("BETA").foregroundStyle(gold).font(.caption.bold()) }
                 }
                 if let package {
                     Text(update || status?.state == .current ? package.formats : "v\(package.installedVersion)   ·   \(package.formats)").foregroundStyle(.secondary).monospacedDigit()
                     if let error = model.errors[package.key] { Text(error).font(.caption).foregroundStyle(gold) }
                 } else {
-                    Text(item.packages.isEmpty ? "Abruf fehlgeschlagen" : "Variante nicht verfügbar").foregroundStyle(.secondary)
+                    Text(item.packages.isEmpty ? "Couldn’t load package details" : "Variant unavailable").foregroundStyle(.secondary)
                 }
             }
             Spacer()
@@ -215,34 +215,40 @@ struct LibraryView: View {
                     Text(status.label).font(.callout.weight(.medium))
                         .foregroundStyle(update || status.versions.count > 1 ? gold : mint)
                     if status.versions.count > 1 {
-                        Text("Lokal: " + status.versions.joined(separator: ", "))
+                        Text("Installed: " + status.versions.joined(separator: ", "))
                             .font(.caption).foregroundStyle(.secondary)
                     }
                 }
                 .multilineTextAlignment(.trailing)
                 .accessibilityElement(children: .combine)
             }
-            if let package {
-                if let file = model.saved[package.key] {
-                    Button("Im Finder zeigen", systemImage: "checkmark.circle.fill") {
+            ZStack {
+                if let package, let file = model.saved[package.key] {
+                    Button("Show in Finder", systemImage: "checkmark.circle.fill") {
                         NSWorkspace.shared.activateFileViewerSelecting([file])
-                    }.labelStyle(.iconOnly).buttonStyle(.plain).foregroundStyle(mint)
-                }
-                if PackagePin.bundled[package.key] == nil {
-                    Button("Nur laden") { model.load([item], variant: variant) }
-                        .disabled(model.busy)
-                } else {
-                    Menu {
-                        Button("Nur laden") { model.load([item], variant: variant) }
-                    } label: {
-                        Text(update ? "Update" : "Installieren")
-                    } primaryAction: {
-                        model.prepare([item], variant: variant)
                     }
-                    .frame(width: 128)
-                    .disabled(model.busy)
+                    .labelStyle(.iconOnly).buttonStyle(.plain).foregroundStyle(mint)
+                    .help("Show downloaded package in Finder")
                 }
             }
+            .frame(width: 18)
+            ZStack {
+                if let package {
+                    if PackagePin.bundled[package.key] == nil {
+                        Button("Download Only") { model.load([item], variant: variant) }
+                    } else {
+                        Menu {
+                            Button("Download Only") { model.load([item], variant: variant) }
+                        } label: {
+                            Text(update ? "Update" : "Install")
+                        } primaryAction: {
+                            model.prepare([item], variant: variant)
+                        }
+                    }
+                }
+            }
+            .frame(width: 128)
+            .disabled(model.busy)
         }.padding(.vertical, 11)
     }
 }

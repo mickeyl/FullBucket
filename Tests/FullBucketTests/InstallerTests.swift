@@ -60,7 +60,7 @@ private func read<T: Decodable>(_ name: String, as type: T.Type) throws -> T {
     let failures = Installer.verify(batch, output: output, root: folder)
     #expect(failures.count == 2)
     #expect(failures["ok"] == nil)
-    #expect(failures["changed"]?.contains("Dateiprüfung") == true)
+    #expect(failures["changed"]?.contains("File verification") == true)
     let invalid = Prepared(name: "", id: "", file: folder.appending(path: "'bad.pkg"), pin: pin, terms: "")
     #expect(throws: Failure.self) { try Installer.script([invalid]) }
 }

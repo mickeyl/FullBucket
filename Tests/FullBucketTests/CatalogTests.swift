@@ -97,7 +97,7 @@ import Testing
 @Test func updateStatus() throws {
     let update = try #require(VersionStatus(local: ["1.1.5"], target: "1.1.7"))
     #expect(update.state == .update)
-    #expect(update.label == "Update verfügbar")
+    #expect(update.label == "Update available")
     #expect(update.versionText == "1.1.5 → 1.1.7")
     let mixed = try #require(VersionStatus(local: ["1.1.10", "1.1.9"], target: "1.1.10"))
     #expect(mixed.versionText == "1.1.9 → 1.1.10")

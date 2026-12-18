@@ -13,11 +13,11 @@ struct ReviewView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Label("Installation prüfen", systemImage: "shippingbox").font(.title2.bold())
-            Text("Die Pakete von fullbucket.de haben keine verifizierte Herausgebersignatur. Die Prüfsummen stimmen mit den im Downloader hinterlegten Dateien überein. Bitte schließe alle Audio-Hosts.")
+            Label("Review Installation", systemImage: "shippingbox").font(.title2.bold())
+            Text("These packages from fullbucket.de match the checksums in this app, but their publisher’s signature has not been verified. Close your DAW and other plug-in hosts before installing.")
                 .fixedSize(horizontal: false, vertical: true)
             if !review.skipped.isEmpty {
-                Text("Übersprungen: " + review.skipped.joined(separator: ", "))
+                Text("Skipped: " + review.skipped.joined(separator: ", "))
                     .foregroundStyle(.orange).lineLimit(3).help(review.skipped.joined(separator: ", "))
             }
             HStack(spacing: 16) {
@@ -40,12 +40,12 @@ struct ReviewView: View {
                     }.id(current.id)
                 }
             }
-            Toggle("Ich akzeptiere die Lizenzbedingungen aller aufgeführten Pakete.", isOn: $accepted)
+            Toggle("I accept the license terms for all listed packages.", isOn: $accepted)
             HStack {
-                Text("Eine macOS-Freigabe für die gesamte Auswahl").font(.caption).foregroundStyle(.secondary)
+                Text("Authorize once for the entire selection.").font(.caption).foregroundStyle(.secondary)
                 Spacer()
-                Button("Abbrechen", action: cancel).keyboardShortcut(.cancelAction)
-                Button(review.packages.count == 1 ? "Installieren" : "\(review.packages.count) Pakete installieren", action: install)
+                Button("Cancel", action: cancel).keyboardShortcut(.cancelAction)
+                Button(review.packages.count == 1 ? "Install" : "Install \(review.packages.count) Packages", action: install)
                     .disabled(!accepted).keyboardShortcut(.defaultAction)
             }
         }
