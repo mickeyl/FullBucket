@@ -1,7 +1,7 @@
 import Foundation
 
 struct Inventory {
-    private var versions: [Variant: [String: String]] = [:]
+    private var versions: [Variant: [String: Set<String>]] = [:]
 
     init(roots: [URL] = [URL.libraryDirectory, URL(filePath: "/Library")]) {
         let directories = ["Audio/Plug-Ins/VST3", "Audio/Plug-Ins/Components", "Audio/Plug-Ins/VST",
@@ -26,8 +26,7 @@ struct Inventory {
                     let name = file.deletingPathExtension().lastPathComponent
                     for alias in [name, info["CFBundleName"] as? String, identifier.components(separatedBy: ".").last].compactMap({ $0 }) {
                         let key = Self.normalize(alias)
-                        if let old = versions[variant]?[key], old.compare(version, options: .numeric) == .orderedAscending { continue }
-                        versions[variant, default: [:]][key] = version
+                        versions[variant, default: [:]][key, default: []].insert(version)
                     }
                 }
             }
@@ -39,10 +38,51 @@ struct Inventory {
             .filter { $0.isASCII && ($0.isLetter || $0.isNumber) }
     }
 
-    func installed(_ item: Product, _ variant: Variant) -> String? {
+    func status(_ item: Product, _ variant: Variant) -> VersionStatus? {
         let aliases = ["ragnarok": "ragnarok2", "deputy": "deputymkii", "tricent": "tricentmkiii",
                        "grainstrain": "grain", "fbdelay": "fbbrigade"]
         let names = [item.id, Self.normalize(item.name), aliases[item.id]].compactMap { $0 }
-        return names.compactMap { versions[variant]?[$0] }.first
+        let local = names.reduce(into: Set<String>()) { result, name in
+            result.formUnion(versions[variant]?[name] ?? [])
+        }
+        return VersionStatus(local: local, target: item.packages[variant]?.version)
+    }
+}
+
+struct VersionStatus {
+    enum State { case update, current, newer, unavailable }
+
+    let state: State
+    let versions: [String]
+    let versionText: String
+
+    init?(local: Set<String>, target: String?) {
+        versions = local.sorted { $0.compare($1, options: .numeric) == .orderedAscending }
+        guard let oldest = versions.first else { return nil }
+        guard let target else {
+            state = .unavailable
+            versionText = oldest
+            return
+        }
+        switch oldest.compare(target, options: .numeric) {
+        case .orderedAscending:
+            state = .update
+            versionText = "\(oldest) → \(target)"
+        case .orderedSame:
+            state = .current
+            versionText = oldest
+        case .orderedDescending:
+            state = .newer
+            versionText = oldest
+        }
+    }
+
+    var label: String {
+        switch state {
+        case .update: "Update verfügbar"
+        case .current: versions.count > 1 ? "Versionen prüfen" : "Aktuell"
+        case .newer: "Lokale Version neuer"
+        case .unavailable: "Installiert"
+        }
     }
 }

@@ -84,8 +84,26 @@ import Testing
         try PropertyListEncoder().encode(info).write(to: path.appending(path: "Info.plist"))
     }
     let inventory = Inventory(roots: [root])
-    let product = Product(id: "fb7999", name: "FB-7999", version: "1.1.7", image: "", prototype: false)
-    #expect(inventory.installed(product, .modern) == "1.1.7")
-    #expect(inventory.installed(product, .legacy) == "1.0.2")
-    #expect(inventory.installed(product, .clap) == nil)
+    var product = Product(id: "fb7999", name: "FB-7999", version: "1.1.7", image: "", prototype: false)
+    #expect(inventory.status(product, .modern)?.versionText == "1.1.7")
+    #expect(inventory.status(product, .legacy)?.versionText == "1.0.2")
+    #expect(inventory.status(product, .clap) == nil)
+    product.packages[.modern] = PackageInfo(key: "fb7999_1_1_7_mac", version: "1.1.7", formats: "VST2/VST3/AU", beta: false)
+    product.packages[.legacy] = PackageInfo(key: "fb7999_1_0_3_N_mac", version: "1.0.3", formats: "VST2/AU", beta: false)
+    #expect(inventory.status(product, .modern)?.state == .current)
+    #expect(inventory.status(product, .legacy)?.versionText == "1.0.2 → 1.0.3")
+}
+
+@Test func updateStatus() throws {
+    let update = try #require(VersionStatus(local: ["1.1.5"], target: "1.1.7"))
+    #expect(update.state == .update)
+    #expect(update.label == "Update verfügbar")
+    #expect(update.versionText == "1.1.5 → 1.1.7")
+    let mixed = try #require(VersionStatus(local: ["1.1.10", "1.1.9"], target: "1.1.10"))
+    #expect(mixed.versionText == "1.1.9 → 1.1.10")
+    #expect(mixed.versions == ["1.1.9", "1.1.10"])
+    #expect(VersionStatus(local: ["1.1.7"], target: "1.1.7")?.state == .current)
+    #expect(VersionStatus(local: ["1.1.8"], target: "1.1.7")?.state == .newer)
+    #expect(VersionStatus(local: ["1.1.5"], target: nil)?.state == .unavailable)
+    #expect(VersionStatus(local: [], target: "1.1.7") == nil)
 }

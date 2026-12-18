@@ -48,14 +48,11 @@ struct LibraryView: View {
     @Environment(\.scenePhase) private var phase
 
     private func matches(_ item: Product, _ filter: Tab) -> Bool {
-        let local = model.inventory.installed(item, variant)
         switch filter {
         case .all: return true
-        case .installed: return local != nil
+        case .installed: return model.inventory.status(item, variant) != nil
         case .selected: return selected.contains(item.id)
-        case .updates:
-            guard let local, let package = item.packages[variant] else { return false }
-            return local.compare(package.version, options: .numeric) == .orderedAscending
+        case .updates: return model.inventory.status(item, variant)?.state == .update
         }
     }
 
@@ -158,6 +155,8 @@ struct LibraryView: View {
 
     private func row(_ item: Product) -> some View {
         let package = item.packages[variant]
+        let status = model.inventory.status(item, variant)
+        let update = status?.state == .update
         return HStack(spacing: 15) {
             Toggle(item.name, isOn: Binding(get: { selected.contains(item.id) }, set: { value in
                 if value { selected.insert(item.id) } else { selected.remove(item.id) }
@@ -173,15 +172,25 @@ struct LibraryView: View {
                     if package?.beta == true { Text("BETA").foregroundStyle(gold).font(.caption.bold()) }
                 }
                 if let package {
-                    Text("v\(package.version)   ·   \(package.formats)").foregroundStyle(.secondary).monospacedDigit()
+                    Text(update || status?.state == .current ? package.formats : "v\(package.version)   ·   \(package.formats)").foregroundStyle(.secondary).monospacedDigit()
                     if let error = model.errors[package.key] { Text(error).font(.caption).foregroundStyle(gold) }
                 } else {
                     Text(item.packages.isEmpty ? "Abruf fehlgeschlagen" : "Variante nicht verfügbar").foregroundStyle(.secondary)
                 }
             }
             Spacer()
-            if let local = model.inventory.installed(item, variant) {
-                Text("Installiert  \(local)").foregroundStyle(matches(item, .updates) ? gold : mint)
+            if let status {
+                VStack(alignment: .trailing, spacing: 4) {
+                    Text(status.versionText).font(.system(size: 13, weight: .semibold, design: .monospaced))
+                    Text(status.label).font(.callout.weight(.medium))
+                        .foregroundStyle(update || status.versions.count > 1 ? gold : mint)
+                    if status.versions.count > 1 {
+                        Text("Lokal: " + status.versions.joined(separator: ", "))
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+                .multilineTextAlignment(.trailing)
+                .accessibilityElement(children: .combine)
             }
             if let package {
                 if let file = model.saved[package.key] {
@@ -189,7 +198,10 @@ struct LibraryView: View {
                         NSWorkspace.shared.activateFileViewerSelecting([file])
                     }.labelStyle(.iconOnly).buttonStyle(.plain).foregroundStyle(mint)
                 }
-                Button("Laden", systemImage: "arrow.down") { model.load([item], variant: variant) }
+                Button(update ? "Update laden" : "Laden", systemImage: "arrow.down") {
+                    model.load([item], variant: variant)
+                }
+                    .frame(width: 128, alignment: .trailing)
                     .disabled(model.busy)
             }
         }.padding(.vertical, 11)
