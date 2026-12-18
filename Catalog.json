@@ -1,0 +1,1343 @@
+[
+  {
+    "id" : "matriqsix",
+    "image" : "matriqsix_small.png",
+    "name" : "Matriq-Six",
+    "packages" : [
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "matriqsix_0_5_5_mac",
+        "version" : "0.5.5"
+      },
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "matriqsix_0_5_5_macaax",
+        "version" : "0.5.5"
+      },
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "matriqsix_0_5_5_macclap",
+        "version" : "0.5.5"
+      }
+    ],
+    "prototype" : true,
+    "version" : "0.5.5"
+  },
+  {
+    "id" : "fb3",
+    "image" : "fb3_small.png",
+    "name" : "FB3",
+    "packages" : [
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "fb3_1_1_2_N_mac",
+        "version" : "1.1.2"
+      },
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "fb3_1_1_2_macclap",
+        "version" : "1.1.2"
+      },
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "fb3_1_1_2_mac",
+        "version" : "1.1.2"
+      },
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "fb3_1_1_2_macaax",
+        "version" : "1.1.2"
+      }
+    ],
+    "prototype" : false,
+    "version" : "1.1.2"
+  },
+  {
+    "id" : "fb02",
+    "image" : "fb02_small.png",
+    "name" : "FB-02",
+    "packages" : [
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "fb02_1.1.1_N_mac",
+        "version" : "1.1.1"
+      },
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "fb02_1.1.1_macaax",
+        "version" : "1.1.1"
+      },
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "fb02_1.1.1_macclap",
+        "version" : "1.1.1"
+      },
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "fb02_1.1.1_mac",
+        "version" : "1.1.1"
+      }
+    ],
+    "prototype" : false,
+    "version" : "1.1.1"
+  },
+  {
+    "id" : "fury68",
+    "image" : "fury68_1_small.png",
+    "name" : "Fury-68",
+    "packages" : [
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "fury68_1_0_1_macaax",
+        "version" : "1.0.1"
+      },
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "fury68_1_0_1_mac",
+        "version" : "1.0.1"
+      },
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "fury68_1_0_1_macclap",
+        "version" : "1.0.1"
+      },
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "fury68_1_0_1_N_mac",
+        "version" : "1.0.1"
+      }
+    ],
+    "prototype" : false,
+    "version" : "1.0.1"
+  },
+  {
+    "id" : "paralogy",
+    "image" : "paralogy_small.png",
+    "name" : "Paralogy",
+    "packages" : [
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "paralogy_1_0_2_macclap",
+        "version" : "1.0.2"
+      },
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "paralogy_1_0_2_mac",
+        "version" : "1.0.2"
+      },
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "paralogy_1_0_2_N_mac",
+        "version" : "1.0.2"
+      },
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "paralogy_1_0_2_macaax",
+        "version" : "1.0.2"
+      }
+    ],
+    "prototype" : false,
+    "version" : "1.0.2"
+  },
+  {
+    "id" : "drumtraqs",
+    "image" : "drumtraqs_small.png",
+    "name" : "DrumTraqs",
+    "packages" : [
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "drumtraqs_1_0_0_macaax",
+        "version" : "1.0.0"
+      },
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "drumtraqs_1_0_0_mac",
+        "version" : "1.0.0"
+      },
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "drumtraqs_1_0_0_macclap",
+        "version" : "1.0.0"
+      },
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "drumtraqs_1_0_0_N_mac",
+        "version" : "1.0.0"
+      }
+    ],
+    "prototype" : false,
+    "version" : "1.0.0"
+  },
+  {
+    "id" : "sixtraq",
+    "image" : "sixtraq_small.png",
+    "name" : "Six-Traq",
+    "packages" : [
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "sixtraq_1_0_4_N_mac",
+        "version" : "1.0.4"
+      },
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "sixtraq_1_0_4_mac",
+        "version" : "1.0.4"
+      },
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "sixtraq_1_0_4_macaax",
+        "version" : "1.0.4"
+      },
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "sixtraq_1_0_4_macclap",
+        "version" : "1.0.4"
+      }
+    ],
+    "prototype" : false,
+    "version" : "1.0.4"
+  },
+  {
+    "id" : "oxid",
+    "image" : "oxid_small.png",
+    "name" : "Oxid",
+    "packages" : [
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "oxid_1_0_4_macclap",
+        "version" : "1.0.4"
+      },
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "oxid_1_0_4_N_mac",
+        "version" : "1.0.4"
+      },
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "oxid_1_0_4_mac",
+        "version" : "1.0.4"
+      },
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "oxid_1_0_4_macaax",
+        "version" : "1.0.4"
+      }
+    ],
+    "prototype" : false,
+    "version" : "1.0.4"
+  },
+  {
+    "id" : "ny",
+    "image" : "ny_small.png",
+    "name" : "Ny",
+    "packages" : [
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "ny_1_0_2_N_mac",
+        "version" : "1.0.2"
+      },
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "ny_1_0_2_mac",
+        "version" : "1.0.2"
+      },
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "ny_1_0_2_macaax",
+        "version" : "1.0.2"
+      },
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "ny_1_0_2_macclap",
+        "version" : "1.0.2"
+      }
+    ],
+    "prototype" : false,
+    "version" : "1.0.2"
+  },
+  {
+    "id" : "bucketone",
+    "image" : "bucketone_small.png",
+    "name" : "Bucket ONE",
+    "packages" : [
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "bucketone_1_1_2_macaax",
+        "version" : "1.1.2"
+      },
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "bucketone_1_1_2_N_mac",
+        "version" : "1.1.2"
+      },
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "bucketone_1_1_2_macclap",
+        "version" : "1.1.2"
+      },
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "bucketone_1_1_2_mac",
+        "version" : "1.1.2"
+      }
+    ],
+    "prototype" : false,
+    "version" : "1.1.2"
+  },
+  {
+    "id" : "pecs",
+    "image" : "pecs_small.png",
+    "name" : "PECS",
+    "packages" : [
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "pecs_1_0_4_mac",
+        "version" : "1.0.4"
+      },
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "pecs_1_0_4_N_mac",
+        "version" : "1.0.4"
+      },
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "pecs_1_0_4_macclap",
+        "version" : "1.0.4"
+      },
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "pecs_1_0_4_macaax",
+        "version" : "1.0.4"
+      }
+    ],
+    "prototype" : false,
+    "version" : "1.0.4"
+  },
+  {
+    "id" : "fb7999",
+    "image" : "fb7999_small.png",
+    "name" : "FB-7999",
+    "packages" : [
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "fb7999_1_1_7_macaax",
+        "version" : "1.1.7"
+      },
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "fb7999_1_1_7_macclap",
+        "version" : "1.1.7"
+      },
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "fb7999_1_1_7_mac",
+        "version" : "1.1.7"
+      },
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "fb7999_1_1_7_N_mac",
+        "version" : "1.1.7"
+      }
+    ],
+    "prototype" : false,
+    "version" : "1.1.7"
+  },
+  {
+    "id" : "bucketpops",
+    "image" : "bucketpops_small.png",
+    "name" : "Bucket Pops",
+    "packages" : [
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "bucketpops_1_1_6_macclap",
+        "version" : "1.1.6"
+      },
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "bucketpops_1_1_6_mac",
+        "version" : "1.1.6"
+      },
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "bucketpops_1_1_6_macaax",
+        "version" : "1.1.6"
+      },
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "bucketpops_1_1_6_N_mac",
+        "version" : "1.1.6"
+      }
+    ],
+    "prototype" : false,
+    "version" : "1.1.6"
+  },
+  {
+    "id" : "fury800",
+    "image" : "fury800_small.png",
+    "name" : "Fury-800",
+    "packages" : [
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "fury800_2_5_1_mac",
+        "version" : "2.5.1"
+      },
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "fury800_2_5_1_N_mac",
+        "version" : "2.5.1"
+      },
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "fury800_2_5_1_macaax",
+        "version" : "2.5.1"
+      },
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "fury800_2_5_1_macclap",
+        "version" : "2.5.1"
+      }
+    ],
+    "prototype" : false,
+    "version" : "2.5.1"
+  },
+  {
+    "id" : "tricent",
+    "image" : "tricent_small.png",
+    "name" : "Tricent mk III",
+    "packages" : [
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "tricent_1_1_4_macclap",
+        "version" : "1.1.4"
+      },
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "tricent_1_1_4_macaax",
+        "version" : "1.1.4"
+      },
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "tricent_1_1_4_N_mac",
+        "version" : "1.1.4"
+      },
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "tricent_1_1_4_mac",
+        "version" : "1.1.4"
+      }
+    ],
+    "prototype" : false,
+    "version" : "1.1.4"
+  },
+  {
+    "id" : "fb3300",
+    "image" : "fb3300_small.png",
+    "name" : "FB-3300",
+    "packages" : [
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "fb3300_1_2_5_macaax",
+        "version" : "1.2.5"
+      },
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "fb3300_1_2_5_mac",
+        "version" : "1.2.5"
+      },
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "fb3300_1_2_5_macclap",
+        "version" : "1.2.5"
+      },
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "fb3300_1_2_5_N_mac",
+        "version" : "1.2.5"
+      }
+    ],
+    "prototype" : false,
+    "version" : "1.2.5"
+  },
+  {
+    "id" : "fb3200",
+    "image" : "fb3200_small.png",
+    "name" : "FB-3200",
+    "packages" : [
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "fb3200_1_1_2_macclap",
+        "version" : "1.1.2"
+      },
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "fb3200_1_1_2_N_mac",
+        "version" : "1.1.2"
+      },
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "fb3200_1_1_2_macaax",
+        "version" : "1.1.2"
+      },
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "fb3200_1_1_2_mac",
+        "version" : "1.1.2"
+      }
+    ],
+    "prototype" : false,
+    "version" : "1.1.2"
+  },
+  {
+    "id" : "fb3100",
+    "image" : "fb3100_small.png",
+    "name" : "FB-3100",
+    "packages" : [
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "fb3100_1_2_2_mac",
+        "version" : "1.2.2"
+      },
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "fb3100_1_2_2_macaax",
+        "version" : "1.2.2"
+      },
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "fb3100_1_2_2_N_mac",
+        "version" : "1.2.2"
+      },
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "fb3100_1_2_2_macclap",
+        "version" : "1.2.2"
+      }
+    ],
+    "prototype" : false,
+    "version" : "1.2.2"
+  },
+  {
+    "id" : "stigma",
+    "image" : "stigma_small.gif",
+    "name" : "Stigma ς",
+    "packages" : [
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "stigma_1_3_2_macclap",
+        "version" : "1.3.2"
+      },
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "stigma_1_3_2_mac",
+        "version" : "1.3.2"
+      },
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "stigma_1_3_2_N_mac",
+        "version" : "1.3.2"
+      }
+    ],
+    "prototype" : false,
+    "version" : "1.3.2"
+  },
+  {
+    "id" : "monofury",
+    "image" : "monofury_small.gif",
+    "name" : "Mono/Fury",
+    "packages" : [
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "monofury_2_3_2_mac",
+        "version" : "2.3.2"
+      },
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "monofury_2_3_2_N_mac",
+        "version" : "2.3.2"
+      },
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "monofury_2_3_2_macclap",
+        "version" : "2.3.2"
+      },
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "monofury_2_3_2_macaax",
+        "version" : "2.3.2"
+      }
+    ],
+    "prototype" : false,
+    "version" : "2.3.2"
+  },
+  {
+    "id" : "nabla",
+    "image" : "nabla_small.png",
+    "name" : "Nabla ∇",
+    "packages" : [
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "nabla_1_4_0_macclap",
+        "version" : "1.4.0"
+      },
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "nabla_1_4_0_macaax",
+        "version" : "1.4.0"
+      },
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "nabla_1_4_0_mac",
+        "version" : "1.4.0"
+      },
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "nabla_1_4_0_N_mac",
+        "version" : "1.4.0"
+      }
+    ],
+    "prototype" : false,
+    "version" : "1.4.0"
+  },
+  {
+    "id" : "fbvc",
+    "image" : "fbvc_small.png",
+    "name" : "FBVC",
+    "packages" : [
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "fbvc_1_1_3_macaax",
+        "version" : "1.1.3"
+      },
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "fbvc_1_1_3_N_mac",
+        "version" : "1.1.3"
+      },
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "fbvc_1_1_3_macclap",
+        "version" : "1.1.3"
+      },
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "fbvc_1_1_3_mac",
+        "version" : "1.1.3"
+      }
+    ],
+    "prototype" : false,
+    "version" : "1.1.3"
+  },
+  {
+    "id" : "brokenmini",
+    "image" : "brokenmini_small.png",
+    "name" : "Broken Mini",
+    "packages" : [
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "brokenmini_0_8_15_macclap",
+        "version" : "0.8.15"
+      },
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "brokenmini_0_8_15_mac",
+        "version" : "0.8.15"
+      },
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "brokenmini_0_8_15_macaax",
+        "version" : "0.8.15"
+      }
+    ],
+    "prototype" : false,
+    "version" : "0.8.15"
+  },
+  {
+    "id" : "modulair",
+    "image" : "modulair_small.png",
+    "name" : "ModulAir",
+    "packages" : [
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "modulair_1_3_3_macclap",
+        "version" : "1.3.3"
+      },
+      "VST2 · VST3 · AU",
+      {
+        "beta" : true,
+        "formats" : "VST2/VST3/AU",
+        "key" : "modulair_1_3_3_mac",
+        "version" : "1.3.3"
+      },
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "modulair_1_2_4_mac",
+        "version" : "1.2.4"
+      }
+    ],
+    "prototype" : false,
+    "version" : "1.3.3"
+  },
+  {
+    "id" : "whispair",
+    "image" : "whispair_small.png",
+    "name" : "WhispAir",
+    "packages" : [
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "whispair_1_1_5_macaax",
+        "version" : "1.1.5"
+      },
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "whispair_1_1_5_mac",
+        "version" : "1.1.5"
+      },
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "whispair_1_1_5_macclap",
+        "version" : "1.1.5"
+      },
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "whispair_1_1_5_N_mac",
+        "version" : "1.1.5"
+      }
+    ],
+    "prototype" : false,
+    "version" : "1.1.5"
+  },
+  {
+    "id" : "sequencair",
+    "image" : "sequencair_small.png",
+    "name" : "SequencAir",
+    "packages" : [
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "sequencair_1_2_1_macclap",
+        "version" : "1.2.1"
+      },
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "sequencair_1_2_1_macaax",
+        "version" : "1.2.1"
+      },
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/App",
+        "key" : "sequencair_1_2_1_mac",
+        "version" : "1.2.1"
+      },
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/App",
+        "key" : "sequencair_1_2_1_N_mac",
+        "version" : "1.2.1"
+      }
+    ],
+    "prototype" : false,
+    "version" : "1.2.1"
+  },
+  {
+    "id" : "deputy",
+    "image" : "deputy_small.gif",
+    "name" : "Deputy Mark II",
+    "packages" : [
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "deputy_1_4_0_mac",
+        "version" : "1.4.0"
+      },
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "deputy_1_4_0_macaax",
+        "version" : "1.4.0"
+      },
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "deputy_1_4_0_N_mac",
+        "version" : "1.4.0"
+      },
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "deputy_1_4_0_macclap",
+        "version" : "1.4.0"
+      }
+    ],
+    "prototype" : false,
+    "version" : "1.4.0"
+  },
+  {
+    "id" : "qyooo",
+    "image" : "qyooo_small.png",
+    "name" : "qyooo",
+    "packages" : [
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "qyooo_1_2_2_N_mac",
+        "version" : "1.2.2"
+      },
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "qyooo_1_2_2_macaax",
+        "version" : "1.2.2"
+      },
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "qyooo_1_2_2_macclap",
+        "version" : "1.2.2"
+      },
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "qyooo_1_2_2_mac",
+        "version" : "1.2.2"
+      }
+    ],
+    "prototype" : false,
+    "version" : "1.2.2"
+  },
+  {
+    "id" : "scrooo",
+    "image" : "scrooo_small.png",
+    "name" : "scrooo",
+    "packages" : [
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "scrooo_2_0_4_macclap",
+        "version" : "2.0.4"
+      },
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "scrooo_2_0_4_macaax",
+        "version" : "2.0.4"
+      },
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "scrooo_2_0_4_N_mac",
+        "version" : "2.0.4"
+      },
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "scrooo_2_0_4_mac",
+        "version" : "2.0.4"
+      }
+    ],
+    "prototype" : false,
+    "version" : "2.0.4"
+  },
+  {
+    "id" : "blooo",
+    "image" : "blooo_small.gif",
+    "name" : "blooo",
+    "packages" : [
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "blooo_2_3_5_mac",
+        "version" : "2.3.5"
+      },
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "blooo_2_3_5_N_mac",
+        "version" : "2.3.5"
+      },
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "blooo_2_3_5_macaax",
+        "version" : "2.3.5"
+      },
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "blooo_2_3_5_macclap",
+        "version" : "2.3.5"
+      }
+    ],
+    "prototype" : false,
+    "version" : "2.3.5"
+  },
+  {
+    "id" : "ragnarok",
+    "image" : "ragnarok2_small.png",
+    "name" : "Ragnarök",
+    "packages" : [
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "ragnarok2_2_0_2_mac",
+        "version" : "2.0.2"
+      },
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "ragnarok2_2_0_2_N_mac",
+        "version" : "2.0.2"
+      },
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "ragnarok2_2_0_2_macaax",
+        "version" : "2.0.2"
+      },
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "ragnarok2_2_0_2_macclap",
+        "version" : "2.0.2"
+      }
+    ],
+    "prototype" : false,
+    "version" : "2.0.2"
+  },
+  {
+    "id" : "mps",
+    "image" : "mps_small.png",
+    "name" : "MPS",
+    "packages" : [
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "mps_2_0_0_N_mac",
+        "version" : "2.0.0"
+      },
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "mps_2_0_0_mac",
+        "version" : "2.0.0"
+      },
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "mps_2_0_0_macclap",
+        "version" : "2.0.0"
+      },
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "mps_2_0_0_macaax",
+        "version" : "2.0.0"
+      }
+    ],
+    "prototype" : false,
+    "version" : "2.0.0"
+  },
+  {
+    "id" : "kern",
+    "image" : "kern_small.gif",
+    "name" : "Kern",
+    "packages" : [
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "kern_1_2_0_macclap",
+        "version" : "1.2.0"
+      },
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "kern_1_2_0_N_mac",
+        "version" : "1.2.0"
+      },
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "kern_1_2_0_macaax",
+        "version" : "1.2.0"
+      },
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "kern_1_2_0_mac",
+        "version" : "1.2.0"
+      }
+    ],
+    "prototype" : false,
+    "version" : "1.2.0"
+  },
+  {
+    "id" : "grainstrain",
+    "image" : "grainstrain_small.png",
+    "name" : "Grain Strain",
+    "packages" : [
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "grainstrain_1_1_2_macaax",
+        "version" : "1.1.2"
+      },
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "grainstrain_1_1_2_mac",
+        "version" : "1.1.2"
+      },
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "grainstrain_1_1_2_macclap",
+        "version" : "1.1.2"
+      },
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "grainstrain_1_1_2_N_mac",
+        "version" : "1.1.2"
+      }
+    ],
+    "prototype" : false,
+    "version" : "1.1.2"
+  },
+  {
+    "id" : "freqshifter",
+    "image" : "freqshifter.png",
+    "name" : "Frequency Shifter",
+    "packages" : [
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "freqshifter_2_0_3_macaax",
+        "version" : "2.0.3"
+      },
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "freqshifter_2_0_3_macclap",
+        "version" : "2.0.3"
+      },
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "freqshifter_2_0_3_mac",
+        "version" : "2.0.3"
+      },
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "freqshifter_2_0_3_N_mac",
+        "version" : "2.0.3"
+      }
+    ],
+    "prototype" : false,
+    "version" : "2.0.3"
+  },
+  {
+    "id" : "fbphaser",
+    "image" : "fbphaser_small.png",
+    "name" : "FB Phaser",
+    "packages" : [
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "fbphaser_2_0_2_mac",
+        "version" : "2.0.2"
+      },
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "fbphaser_2_0_2_macaax",
+        "version" : "2.0.2"
+      },
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "fbphaser_2_0_2_N_mac",
+        "version" : "2.0.2"
+      },
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "fbphaser_2_0_2_macclap",
+        "version" : "2.0.2"
+      }
+    ],
+    "prototype" : false,
+    "version" : "2.0.2"
+  },
+  {
+    "id" : "fbdelay",
+    "image" : "fbdelay_small.png",
+    "name" : "FB Brigade Delay",
+    "packages" : [
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "fbdelay_2_0_3_N_mac",
+        "version" : "2.0.3"
+      },
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "fbdelay_2_0_3_macclap",
+        "version" : "2.0.3"
+      },
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "fbdelay_2_0_3_macaax",
+        "version" : "2.0.3"
+      },
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "fbdelay_2_0_3_mac",
+        "version" : "2.0.3"
+      }
+    ],
+    "prototype" : false,
+    "version" : "2.0.3"
+  }
+]

@@ -1,0 +1,49 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+args=(-c release --arch arm64 --arch x86_64)
+swift build "${args[@]}"
+bin=$(swift build "${args[@]}" --show-bin-path)
+app="build/Full Bucket Downloader.app"
+mkdir -p build
+work=$(mktemp -d build/.package.XXXXXX)
+trap 'rm -rf "$work"' EXIT
+contents="$work/FullBucket.app/Contents"
+res="$contents/Resources"
+mkdir -p "$contents/MacOS" "$res" "$work/AppIcon.iconset"
+cp "$bin/FullBucket" "$contents/MacOS/"
+cp Catalog.json "$res/"
+magick -size 1024x1024 xc:none -fill '#17252f' -draw 'roundrectangle 76,76 948,948 204,204' \
+    -fill none -stroke '#69e4c8' -strokewidth 54 \
+    -draw 'path "M220,450 L292,774 L732,774 L804,450 M220,470 L804,470"' \
+    -stroke '#ffbf73' -draw 'path "M512,188 L512,620 M370,484 L512,626 L654,484"' "$work/icon.png"
+for size in 16 32 128 256 512; do
+    for scale in 1 2; do
+        suffix=''
+        if [[ "$scale" == 2 ]]; then suffix='@2x'; fi
+        magick "$work/icon.png" -resize "$((size*scale))" "$work/AppIcon.iconset/icon_${size}x${size}${suffix}.png"
+    done
+done
+iconutil -c icns "$work/AppIcon.iconset" -o "$res/AppIcon.icns"
+cat > "$contents/Info.plist" <<'PLIST'
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>FullBucket</string>
+<key>CFBundleIdentifier</key><string>de.vanille-media.FullBucketDownloader</string>
+<key>CFBundleName</key><string>Full Bucket Downloader</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
+<key>CFBundleDevelopmentRegion</key><string>de</string>
+<key>CFBundleShortVersionString</key><string>0.1.0</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>LSFileQuarantineEnabled</key><true/>
+<key>NSDownloadsFolderUsageDescription</key><string>Speichert ausgewählte Plug-in-Pakete im Ordner „Full Bucket Music“.</string>
+</dict></plist>
+PLIST
+plutil -lint "$contents/Info.plist"
+codesign --force --options runtime --sign "${APP_IDENTITY:--}" "$work/FullBucket.app"
+codesign --verify --strict --deep "$work/FullBucket.app"
+rm -rf "$app"
+mv "$work/FullBucket.app" "$app"
+file "$app/Contents/MacOS/FullBucket"
