@@ -11,7 +11,9 @@ final class Library {
     var saved: [String: URL] = [:]
     var errors: [String: String] = [:]
     var job: Task<Void, Never>?
-    var busy: Bool { checking || job != nil }
+    var review: Review?
+    var installing = false
+    var busy: Bool { checking || job != nil || review != nil }
     let folder = URL.downloadsDirectory.appending(path: "Full Bucket Music", directoryHint: .isDirectory)
 
     init() {
@@ -68,6 +70,74 @@ final class Library {
                     errors[package.key] = error.localizedDescription
                 }
             }
+        }
+    }
+
+    func prepare(_ items: [Product], variant: Variant) {
+        guard !busy, !items.isEmpty else { return }
+        job = Task {
+            defer { active = ""; job = nil }
+            summary = ""
+            let directory = URL(filePath: "/private/tmp/FullBucket-" + UUID().uuidString)
+            do {
+                try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false,
+                                                        attributes: [.posixPermissions: 0o700])
+            } catch { summary = error.localizedDescription; return }
+            var packages = [Prepared]()
+            var skipped = [String]()
+            for (index, item) in items.enumerated() {
+                guard !Task.isCancelled, let package = item.packages[variant] else { break }
+                active = "Prüfe \(index + 1) von \(items.count) · \(item.name)"
+                errors[package.key] = nil
+                do {
+                    guard let pin = PackagePin.bundled[package.key], pin.product == item.id, pin.version == package.version else {
+                        throw InstallError("Noch keine geprüfte Paketversion. Nur Download verfügbar.")
+                    }
+                    let candidate = saved[package.key] ?? folder.appending(path: package.filename)
+                    let source: URL
+                    if FileManager.default.fileExists(atPath: candidate.path) {
+                        source = candidate
+                    } else {
+                        source = try await Site.download(package, to: folder)
+                    }
+                    saved[package.key] = source
+                    packages.append(try await Installer.prepare(item, package: package, pin: pin, source: source, directory: directory))
+                } catch {
+                    if Task.isCancelled { break }
+                    skipped.append(item.name)
+                    errors[package.key] = error.localizedDescription
+                }
+            }
+            let batch = Review(directory: directory, packages: packages, skipped: skipped)
+            if Task.isCancelled || packages.isEmpty {
+                batch.cleanUp()
+                summary = Task.isCancelled ? "Abgebrochen" : "Keine installierbaren Pakete. Details stehen in den betroffenen Zeilen."
+            } else {
+                review = batch
+            }
+        }
+    }
+
+    func install(_ batch: Review) {
+        guard review?.id == batch.id, job == nil else { return }
+        review = nil
+        installing = true
+        active = batch.packages.count == 1 ? "Installiere " + batch.packages[0].name : "Installiere \(batch.packages.count) Pakete"
+        job = Task {
+            defer { batch.cleanUp(); installing = false; active = ""; job = nil }
+            do {
+                let failures = try await Installer.install(batch.packages)
+                errors.merge(failures) { _, latest in latest }
+                let names = batch.packages.filter { failures[$0.id] != nil }.map(\.name)
+                summary = "\(batch.packages.count - failures.count) von \(batch.packages.count) installiert und geprüft"
+                if !names.isEmpty { summary += " · Fehlgeschlagen: " + names.joined(separator: ", ") }
+                if !batch.skipped.isEmpty { summary += " · Übersprungen: " + batch.skipped.joined(separator: ", ") }
+            } catch is CancellationError {
+                summary = "Installation abgebrochen"
+            } catch {
+                summary = error.localizedDescription
+            }
+            await scan()
         }
     }
 

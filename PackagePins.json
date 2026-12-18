@@ -1,0 +1,2424 @@
+{
+  "blooo_2_3_5_N_mac": {
+    "license": "license.rtf",
+    "product": "blooo",
+    "sha256": "eda2c492f8344aaec94c37cc2fd1e8ac4b87e77ae2908668853e978008e8cc82",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.Blooo",
+        "path": "/Library/Audio/Plug-Ins/Components/Blooo.component",
+        "version": "2.3.5"
+      },
+      {
+        "identifier": "com.fullbucket.vst.Blooo",
+        "path": "/Library/Audio/Plug-Ins/VST/Blooo.vst",
+        "version": "2.3.5"
+      }
+    ],
+    "version": "2.3.5"
+  },
+  "blooo_2_3_5_mac": {
+    "license": "license.rtf",
+    "product": "blooo",
+    "sha256": "8c21614a444e67d56a7e68713107c1a2830f8e65eef82f3900bd68a2fa135901",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.Blooo",
+        "path": "/Library/Audio/Plug-Ins/Components/Blooo.component",
+        "version": "2.3.5"
+      },
+      {
+        "identifier": "de.fullbucket.vst.Blooo",
+        "path": "/Library/Audio/Plug-Ins/VST/Blooo.vst",
+        "version": "2.3.5"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.Blooo",
+        "path": "/Library/Audio/Plug-Ins/VST3/Blooo.vst3",
+        "version": "2.3.5"
+      }
+    ],
+    "version": "2.3.5"
+  },
+  "blooo_2_3_5_macaax": {
+    "license": "license.rtf",
+    "product": "blooo",
+    "sha256": "3f49822bf414dec40696ca1eac92895f276954e80fb7d9bf12cefacb7a4e0856",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.Blooo",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/Blooo.aaxplugin",
+        "version": "2.3.5"
+      }
+    ],
+    "version": "2.3.5"
+  },
+  "blooo_2_3_5_macclap": {
+    "license": "license.rtf",
+    "product": "blooo",
+    "sha256": "a6a0af0c95a9ce4259b3ee24bc02dd9095e3b98c6524d19afdab1e2af9292557",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.Blooo",
+        "path": "/Library/Audio/Plug-Ins/CLAP/Blooo.clap",
+        "version": "2.3.5"
+      }
+    ],
+    "version": "2.3.5"
+  },
+  "brokenmini_0_8_15_mac": {
+    "license": "license.rtf",
+    "product": "brokenmini",
+    "sha256": "b0bfde96a6c5ddc758cc27e46d3750b674e53643311ba099ea9f5032ad86194d",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.BrokenMini",
+        "path": "/Library/Audio/Plug-Ins/Components/BrokenMini.component",
+        "version": "0.8.15"
+      },
+      {
+        "identifier": "de.fullbucket.vst.BrokenMini",
+        "path": "/Library/Audio/Plug-Ins/VST/BrokenMini.vst",
+        "version": "0.8.15"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.BrokenMini",
+        "path": "/Library/Audio/Plug-Ins/VST3/BrokenMini.vst3",
+        "version": "0.8.15"
+      }
+    ],
+    "version": "0.8.15"
+  },
+  "brokenmini_0_8_15_macaax": {
+    "license": "license.rtf",
+    "product": "brokenmini",
+    "sha256": "b2ab0c41a1b7808a699091737f8cbc0a7d5ca009e2f3abb8723ace927288bd7d",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.BrokenMini",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/BrokenMini.aaxplugin",
+        "version": "0.8.15"
+      }
+    ],
+    "version": "0.8.15"
+  },
+  "brokenmini_0_8_15_macclap": {
+    "license": "license.rtf",
+    "product": "brokenmini",
+    "sha256": "b6b17c56a31180f0a8293c95e070ec226ea014e58f4bf3034ff53b6be8128c23",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.BrokenMini",
+        "path": "/Library/Audio/Plug-Ins/CLAP/BrokenMini.clap",
+        "version": "0.8.15"
+      }
+    ],
+    "version": "0.8.15"
+  },
+  "bucketone_1_1_2_N_mac": {
+    "license": "license.rtf",
+    "product": "bucketone",
+    "sha256": "22a2d2c180fa6a796911479f3878b542003e8bfe58a7e4e01ecbcb0d449d77c3",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.BucketOne",
+        "path": "/Library/Audio/Plug-Ins/Components/BucketOne.component",
+        "version": "1.1.2"
+      },
+      {
+        "identifier": "com.fullbucket.vst.BucketOne",
+        "path": "/Library/Audio/Plug-Ins/VST/BucketOne.vst",
+        "version": "1.1.2"
+      }
+    ],
+    "version": "1.1.2"
+  },
+  "bucketone_1_1_2_mac": {
+    "license": "license.rtf",
+    "product": "bucketone",
+    "sha256": "95f3f2e6fd8761eae44a9507914165bb234b4590568781239fbf20446472b2c0",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.BucketOne",
+        "path": "/Library/Audio/Plug-Ins/Components/BucketOne.component",
+        "version": "1.1.2"
+      },
+      {
+        "identifier": "de.fullbucket.vst.BucketOne",
+        "path": "/Library/Audio/Plug-Ins/VST/BucketOne.vst",
+        "version": "1.1.2"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.BucketOne",
+        "path": "/Library/Audio/Plug-Ins/VST3/BucketOne.vst3",
+        "version": "1.1.2"
+      }
+    ],
+    "version": "1.1.2"
+  },
+  "bucketone_1_1_2_macaax": {
+    "license": "license.rtf",
+    "product": "bucketone",
+    "sha256": "c9fdae929fcfafc478e3b22751e5b1a4ae5f3b989cf7d959ef1ab7eff1f0082d",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.BucketOne",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/BucketOne.aaxplugin",
+        "version": "1.1.2"
+      }
+    ],
+    "version": "1.1.2"
+  },
+  "bucketone_1_1_2_macclap": {
+    "license": "license.rtf",
+    "product": "bucketone",
+    "sha256": "415abedd9a9566b273eea3e3754d189a80df18960cb1d3b4bd0782088055317d",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.BucketOne",
+        "path": "/Library/Audio/Plug-Ins/CLAP/BucketOne.clap",
+        "version": "1.1.2"
+      }
+    ],
+    "version": "1.1.2"
+  },
+  "bucketpops_1_1_6_N_mac": {
+    "license": "license.rtf",
+    "product": "bucketpops",
+    "sha256": "d287b2ab3e4f05a35783fd23af84fb2fc226ba099ebb76fd216959b4401c186f",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.BucketPops",
+        "path": "/Library/Audio/Plug-Ins/Components/BucketPops.component",
+        "version": "1.1.6"
+      },
+      {
+        "identifier": "com.fullbucket.vst.BucketPops",
+        "path": "/Library/Audio/Plug-Ins/VST/BucketPops.vst",
+        "version": "1.1.6"
+      }
+    ],
+    "version": "1.1.6"
+  },
+  "bucketpops_1_1_6_mac": {
+    "license": "license.rtf",
+    "product": "bucketpops",
+    "sha256": "fb3b35c8af0ac3506594f94281b7f9ca1ab607a010324c5c30fec36f3e9994f4",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.BucketPops",
+        "path": "/Library/Audio/Plug-Ins/Components/BucketPops.component",
+        "version": "1.1.6"
+      },
+      {
+        "identifier": "de.fullbucket.vst.BucketPops",
+        "path": "/Library/Audio/Plug-Ins/VST/BucketPops.vst",
+        "version": "1.1.6"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.BucketPops",
+        "path": "/Library/Audio/Plug-Ins/VST3/BucketPops.vst3",
+        "version": "1.1.6"
+      }
+    ],
+    "version": "1.1.6"
+  },
+  "bucketpops_1_1_6_macaax": {
+    "license": "license.rtf",
+    "product": "bucketpops",
+    "sha256": "3e58b35b3dbc310b8b633818d5ebfcd57775d5dc7b7681dc67fd953c1d1ca91c",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.BucketPops",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/BucketPops.aaxplugin",
+        "version": "1.1.6"
+      }
+    ],
+    "version": "1.1.6"
+  },
+  "bucketpops_1_1_6_macclap": {
+    "license": "license.rtf",
+    "product": "bucketpops",
+    "sha256": "3649c532c1fcbabf8d17a7f3f07a1e89d3fbf1a3dba1ee75a7400dbf51165ca1",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.BucketPops",
+        "path": "/Library/Audio/Plug-Ins/CLAP/BucketPops.clap",
+        "version": "1.1.6"
+      }
+    ],
+    "version": "1.1.6"
+  },
+  "deputy_1_4_0_N_mac": {
+    "license": "license.rtf",
+    "product": "deputy",
+    "sha256": "ba13c5ce44a8d6efde618c69ebe628145b54d08e2608f0a748916ac49898b254",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.Deputy",
+        "path": "/Library/Audio/Plug-Ins/Components/Deputy.component",
+        "version": "1.4.0"
+      },
+      {
+        "identifier": "com.fullbucket.vst.Deputy",
+        "path": "/Library/Audio/Plug-Ins/VST/Deputy.vst",
+        "version": "1.4.0"
+      }
+    ],
+    "version": "1.4.0"
+  },
+  "deputy_1_4_0_mac": {
+    "license": "license.rtf",
+    "product": "deputy",
+    "sha256": "b4e1e7b722f1e8e1e996b0b5a07490bd18465905e4dec3743b512ace0f1f09f9",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.Deputy",
+        "path": "/Library/Audio/Plug-Ins/Components/Deputy.component",
+        "version": "1.4.0"
+      },
+      {
+        "identifier": "de.fullbucket.vst.Deputy",
+        "path": "/Library/Audio/Plug-Ins/VST/Deputy.vst",
+        "version": "1.4.0"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.Deputy",
+        "path": "/Library/Audio/Plug-Ins/VST3/Deputy.vst3",
+        "version": "1.4.0"
+      }
+    ],
+    "version": "1.4.0"
+  },
+  "deputy_1_4_0_macaax": {
+    "license": "license.rtf",
+    "product": "deputy",
+    "sha256": "fb208429e20733502c993dd2c07be9a7719fcf8e1f0fb1ff65e83b4726b1edd5",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.Deputy",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/Deputy.aaxplugin",
+        "version": "1.4.0"
+      }
+    ],
+    "version": "1.4.0"
+  },
+  "deputy_1_4_0_macclap": {
+    "license": "license.rtf",
+    "product": "deputy",
+    "sha256": "2cdb77cb3a065fb4990af11cc03afb5bf5d90942b52b4438cb96f4cd21f8496f",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.Deputy",
+        "path": "/Library/Audio/Plug-Ins/CLAP/Deputy.clap",
+        "version": "1.4.0"
+      }
+    ],
+    "version": "1.4.0"
+  },
+  "drumtraqs_1_0_0_N_mac": {
+    "license": "license.rtf",
+    "product": "drumtraqs",
+    "sha256": "36dfbc05ab380bde5bf6a61428b084b1dd14f80c03b8c7baac04efc34c7acc66",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.DrumTraqs",
+        "path": "/Library/Audio/Plug-Ins/Components/DrumTraqs.component",
+        "version": "1.0.0"
+      },
+      {
+        "identifier": "com.fullbucket.vst.DrumTraqs",
+        "path": "/Library/Audio/Plug-Ins/VST/DrumTraqs.vst",
+        "version": "1.0.0"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  "drumtraqs_1_0_0_mac": {
+    "license": "license.rtf",
+    "product": "drumtraqs",
+    "sha256": "51d3e360026b8d15f651bc39652d18d3dde461e5f3d212947b85309a5c91c3bc",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.DrumTraqs",
+        "path": "/Library/Audio/Plug-Ins/Components/DrumTraqs.component",
+        "version": "1.0.0"
+      },
+      {
+        "identifier": "de.fullbucket.vst.DrumTraqs",
+        "path": "/Library/Audio/Plug-Ins/VST/DrumTraqs.vst",
+        "version": "1.0.0"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.DrumTraqs",
+        "path": "/Library/Audio/Plug-Ins/VST3/DrumTraqs.vst3",
+        "version": "1.0.0"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  "drumtraqs_1_0_0_macaax": {
+    "license": "license.rtf",
+    "product": "drumtraqs",
+    "sha256": "108ca7ecc044fc91c873a1c70d8590c56f709ad9bbb4c1bbdcb1a1bdf3ed0b32",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.DrumTraqs",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/DrumTraqs.aaxplugin",
+        "version": "1.0.0"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  "drumtraqs_1_0_0_macclap": {
+    "license": "license.rtf",
+    "product": "drumtraqs",
+    "sha256": "4efb7759750e6065649ea126984ee0f1b64848ce3ddd1f783327ec67eacf2915",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.DrumTraqs",
+        "path": "/Library/Audio/Plug-Ins/CLAP/DrumTraqs.clap",
+        "version": "1.0.0"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  "fb02_1.1.1_N_mac": {
+    "license": "license.rtf",
+    "product": "fb02",
+    "sha256": "4ffb4ddbdfa2d0b2ecd6a521833ff604404a35dd999f783838f2b815ab986735",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.FB02",
+        "path": "/Library/Audio/Plug-Ins/Components/FB02.component",
+        "version": "1.1.1"
+      },
+      {
+        "identifier": "com.fullbucket.vst.FB02",
+        "path": "/Library/Audio/Plug-Ins/VST/FB02.vst",
+        "version": "1.1.1"
+      }
+    ],
+    "version": "1.1.1"
+  },
+  "fb02_1.1.1_mac": {
+    "license": "license.rtf",
+    "product": "fb02",
+    "sha256": "75ffb10b6bad2e7798510b07ccb52f4f2f9b29f4912177d161f25252d30b6db2",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.FB02",
+        "path": "/Library/Audio/Plug-Ins/Components/FB02.component",
+        "version": "1.1.2"
+      },
+      {
+        "identifier": "de.fullbucket.vst.FB02",
+        "path": "/Library/Audio/Plug-Ins/VST/FB02.vst",
+        "version": "1.1.2"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.FB02",
+        "path": "/Library/Audio/Plug-Ins/VST3/FB02.vst3",
+        "version": "1.1.2"
+      }
+    ],
+    "version": "1.1.1"
+  },
+  "fb02_1.1.1_macaax": {
+    "license": "license.rtf",
+    "product": "fb02",
+    "sha256": "27c64c1dce4f54451a80fc969a9bf91f5b7353dac84ad783b7d5598898a591ab",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.FB02",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/FB02.aaxplugin",
+        "version": "1.1.2"
+      }
+    ],
+    "version": "1.1.1"
+  },
+  "fb02_1.1.1_macclap": {
+    "license": "license.rtf",
+    "product": "fb02",
+    "sha256": "c4b4ab8c44e44ae0298dd7782da341ad8bf84752b144509ed2cf712d1f6f8818",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.FB02",
+        "path": "/Library/Audio/Plug-Ins/CLAP/FB02.clap",
+        "version": "1.1.2"
+      }
+    ],
+    "version": "1.1.1"
+  },
+  "fb3100_1_2_2_N_mac": {
+    "license": "license.rtf",
+    "product": "fb3100",
+    "sha256": "127e226762d9ac5468ea710eacb41c00ef68401bd2220d405a167ddbe63ef82b",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.FB3100",
+        "path": "/Library/Audio/Plug-Ins/Components/FB3100.component",
+        "version": "1.2.2"
+      },
+      {
+        "identifier": "com.fullbucket.vst.FB3100",
+        "path": "/Library/Audio/Plug-Ins/VST/FB3100.vst",
+        "version": "1.2.2"
+      }
+    ],
+    "version": "1.2.2"
+  },
+  "fb3100_1_2_2_mac": {
+    "license": "license.rtf",
+    "product": "fb3100",
+    "sha256": "548352e42fa6ed14221bbdf034c265435b1374569bf9daff616781a2967c4ed0",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.FB3100",
+        "path": "/Library/Audio/Plug-Ins/Components/FB3100.component",
+        "version": "1.2.2"
+      },
+      {
+        "identifier": "de.fullbucket.vst.FB3100",
+        "path": "/Library/Audio/Plug-Ins/VST/FB3100.vst",
+        "version": "1.2.2"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.FB3100",
+        "path": "/Library/Audio/Plug-Ins/VST3/FB3100.vst3",
+        "version": "1.2.2"
+      }
+    ],
+    "version": "1.2.2"
+  },
+  "fb3100_1_2_2_macaax": {
+    "license": "license.rtf",
+    "product": "fb3100",
+    "sha256": "df943c48294a9b7430dcdee8c0726cbcbd033287dcac4006aac3330b5de9ca38",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.FB3100",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/FB3100.aaxplugin",
+        "version": "1.2.2"
+      }
+    ],
+    "version": "1.2.2"
+  },
+  "fb3100_1_2_2_macclap": {
+    "license": "license.rtf",
+    "product": "fb3100",
+    "sha256": "499dd29c695d4f9beebab0dcc952634906471b15dd2fd955a7f714b69e9bf8ac",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.FB3100",
+        "path": "/Library/Audio/Plug-Ins/CLAP/FB3100.clap",
+        "version": "1.2.2"
+      }
+    ],
+    "version": "1.2.2"
+  },
+  "fb3200_1_1_2_N_mac": {
+    "license": "license.rtf",
+    "product": "fb3200",
+    "sha256": "5b294737c07dbadd16326f3e51602cbbb9bc9ad735a0a1f28d191fae1509babe",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.FB3200",
+        "path": "/Library/Audio/Plug-Ins/Components/FB3200.component",
+        "version": "1.1.2"
+      },
+      {
+        "identifier": "com.fullbucket.vst.FB3200",
+        "path": "/Library/Audio/Plug-Ins/VST/FB3200.vst",
+        "version": "1.1.2"
+      }
+    ],
+    "version": "1.1.2"
+  },
+  "fb3200_1_1_2_mac": {
+    "license": "license.rtf",
+    "product": "fb3200",
+    "sha256": "37c33ccc06ccaddd41a128bd42b122e6b338998d4d5713c0e5ac8bd0a14383e1",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.FB3200",
+        "path": "/Library/Audio/Plug-Ins/Components/FB3200.component",
+        "version": "1.1.2"
+      },
+      {
+        "identifier": "de.fullbucket.vst.FB3200",
+        "path": "/Library/Audio/Plug-Ins/VST/FB3200.vst",
+        "version": "1.1.2"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.FB3200",
+        "path": "/Library/Audio/Plug-Ins/VST3/FB3200.vst3",
+        "version": "1.1.2"
+      }
+    ],
+    "version": "1.1.2"
+  },
+  "fb3200_1_1_2_macaax": {
+    "license": "license.rtf",
+    "product": "fb3200",
+    "sha256": "dab0e4a0e91309b817b0c9aa78386cc637058681f5ec5a01fd1760d196e46cdd",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.FB3200",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/FB3200.aaxplugin",
+        "version": "1.1.2"
+      }
+    ],
+    "version": "1.1.2"
+  },
+  "fb3200_1_1_2_macclap": {
+    "license": "license.rtf",
+    "product": "fb3200",
+    "sha256": "36da5bdd6d1961bcb366ac23b61287f8ee1697bef4e9470f075211555149bfe9",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.FB3200",
+        "path": "/Library/Audio/Plug-Ins/CLAP/FB3200.clap",
+        "version": "1.1.2"
+      }
+    ],
+    "version": "1.1.2"
+  },
+  "fb3300_1_2_5_N_mac": {
+    "license": "license.rtf",
+    "product": "fb3300",
+    "sha256": "7efb13c50422cb10875647486162ff2fc06f578c29718209620b75fbd201fb0d",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.FB3300",
+        "path": "/Library/Audio/Plug-Ins/Components/FB3300.component",
+        "version": "1.2.5"
+      },
+      {
+        "identifier": "com.fullbucket.vst.FB3300",
+        "path": "/Library/Audio/Plug-Ins/VST/FB3300.vst",
+        "version": "1.2.5"
+      }
+    ],
+    "version": "1.2.5"
+  },
+  "fb3300_1_2_5_mac": {
+    "license": "license.rtf",
+    "product": "fb3300",
+    "sha256": "3689c4c18fb432bef28a221426338ad65a21cab009e68486819c075da5c3c91f",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.FB3300",
+        "path": "/Library/Audio/Plug-Ins/Components/FB3300.component",
+        "version": "1.2.5"
+      },
+      {
+        "identifier": "de.fullbucket.vst.FB3300",
+        "path": "/Library/Audio/Plug-Ins/VST/FB3300.vst",
+        "version": "1.2.5"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.FB3300",
+        "path": "/Library/Audio/Plug-Ins/VST3/FB3300.vst3",
+        "version": "1.2.5"
+      }
+    ],
+    "version": "1.2.5"
+  },
+  "fb3300_1_2_5_macaax": {
+    "license": "license.rtf",
+    "product": "fb3300",
+    "sha256": "544f6a5cf3bdd1dba4409da35154d9336b728bc8e9661d34236f55dffa05d03f",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.FB3300",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/FB3300.aaxplugin",
+        "version": "1.2.5"
+      }
+    ],
+    "version": "1.2.5"
+  },
+  "fb3300_1_2_5_macclap": {
+    "license": "license.rtf",
+    "product": "fb3300",
+    "sha256": "441a9496811354f27c0ca41a79ced06bb451620a4256d253af0ea175b8461227",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.FB3300",
+        "path": "/Library/Audio/Plug-Ins/CLAP/FB3300.clap",
+        "version": "1.2.5"
+      }
+    ],
+    "version": "1.2.5"
+  },
+  "fb3_1_1_2_N_mac": {
+    "license": "license.rtf",
+    "product": "fb3",
+    "sha256": "5bd5c75f069316b14b6f4ba21845a5321a9f074484f7c73138bc46e73c94fb00",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.FB3",
+        "path": "/Library/Audio/Plug-Ins/Components/FB3.component",
+        "version": "1.1.2"
+      },
+      {
+        "identifier": "com.fullbucket.vst.FB3",
+        "path": "/Library/Audio/Plug-Ins/VST/FB3.vst",
+        "version": "1.1.2"
+      }
+    ],
+    "version": "1.1.2"
+  },
+  "fb3_1_1_2_mac": {
+    "license": "license.rtf",
+    "product": "fb3",
+    "sha256": "ad0f03530147eda1a97207695d4acc431ffddd9cdcb93c6a435caa86a98b9dbb",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.FB3",
+        "path": "/Library/Audio/Plug-Ins/Components/FB3.component",
+        "version": "1.1.2"
+      },
+      {
+        "identifier": "de.fullbucket.vst.FB3",
+        "path": "/Library/Audio/Plug-Ins/VST/FB3.vst",
+        "version": "1.1.2"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.FB3",
+        "path": "/Library/Audio/Plug-Ins/VST3/FB3.vst3",
+        "version": "1.1.2"
+      }
+    ],
+    "version": "1.1.2"
+  },
+  "fb3_1_1_2_macaax": {
+    "license": "license.rtf",
+    "product": "fb3",
+    "sha256": "9aecb5eaf24c8ac81edec67708b0a99dda9fe151752fc28ec0abbe798f81a9d3",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.FB3",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/FB3.aaxplugin",
+        "version": "1.1.2"
+      }
+    ],
+    "version": "1.1.2"
+  },
+  "fb3_1_1_2_macclap": {
+    "license": "license.rtf",
+    "product": "fb3",
+    "sha256": "aaadf17ea6d71d5d2ee4d7f61ee6563def9750019eb8d09dcc7dbe4f5a4f7870",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.FB3",
+        "path": "/Library/Audio/Plug-Ins/CLAP/FB3.clap",
+        "version": "1.1.2"
+      }
+    ],
+    "version": "1.1.2"
+  },
+  "fb7999_1_1_7_N_mac": {
+    "license": "license.txt",
+    "product": "fb7999",
+    "sha256": "2941834b326de7b92ad538f7a8b4f03917c972543385b23180c7eb5878e42011",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.FB7999",
+        "path": "/Library/Audio/Plug-Ins/Components/FB7999.component",
+        "version": "1.1.7"
+      },
+      {
+        "identifier": "com.fullbucket.vst.FB7999",
+        "path": "/Library/Audio/Plug-Ins/VST/FB7999.vst",
+        "version": "1.1.7"
+      }
+    ],
+    "version": "1.1.7"
+  },
+  "fb7999_1_1_7_mac": {
+    "license": "license.txt",
+    "product": "fb7999",
+    "sha256": "81197af340d6bc61924d2f83713a712994f52cde4eb1dc9cd029b2957620c60c",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.FB7999",
+        "path": "/Library/Audio/Plug-Ins/Components/FB7999.component",
+        "version": "1.1.7"
+      },
+      {
+        "identifier": "de.fullbucket.vst.FB7999",
+        "path": "/Library/Audio/Plug-Ins/VST/FB7999.vst",
+        "version": "1.1.7"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.FB7999",
+        "path": "/Library/Audio/Plug-Ins/VST3/FB7999.vst3",
+        "version": "1.1.7"
+      }
+    ],
+    "version": "1.1.7"
+  },
+  "fb7999_1_1_7_macaax": {
+    "license": "license.txt",
+    "product": "fb7999",
+    "sha256": "491e8df4b81c1f337e12c0032e3ec07eff7239597bcd87a4983615ca3e309c55",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.FB7999",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/FB7999.aaxplugin",
+        "version": "1.1.7"
+      }
+    ],
+    "version": "1.1.7"
+  },
+  "fb7999_1_1_7_macclap": {
+    "license": "license.txt",
+    "product": "fb7999",
+    "sha256": "28e00bb5340c8a1755b2271f4af8d32409bf821e2150572ccd6fcdb93ed7c101",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.FB7999",
+        "path": "/Library/Audio/Plug-Ins/CLAP/FB7999.clap",
+        "version": "1.1.7"
+      }
+    ],
+    "version": "1.1.7"
+  },
+  "fbdelay_2_0_3_N_mac": {
+    "license": "license.rtf",
+    "product": "fbdelay",
+    "sha256": "5fcedd245c0ec4d504891ed1e057edf58e258f73c76e8ba5e2f62df8d6bc9c84",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.FBDelay",
+        "path": "/Library/Audio/Plug-Ins/Components/FBDelay.component",
+        "version": "2.0.3"
+      },
+      {
+        "identifier": "com.fullbucket.vst.FBDelay",
+        "path": "/Library/Audio/Plug-Ins/VST/FBDelay.vst",
+        "version": "2.0.3"
+      }
+    ],
+    "version": "2.0.3"
+  },
+  "fbdelay_2_0_3_mac": {
+    "license": "license.rtf",
+    "product": "fbdelay",
+    "sha256": "9b7829cda9a982160610ab09603df3447d3f23aa3d694ef2d0a22562f8c338ee",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.FBDelay",
+        "path": "/Library/Audio/Plug-Ins/Components/FBDelay.component",
+        "version": "2.0.3"
+      },
+      {
+        "identifier": "de.fullbucket.vst.FBDelay",
+        "path": "/Library/Audio/Plug-Ins/VST/FBDelay.vst",
+        "version": "2.0.3"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.FBDelay",
+        "path": "/Library/Audio/Plug-Ins/VST3/FBDelay.vst3",
+        "version": "2.0.3"
+      }
+    ],
+    "version": "2.0.3"
+  },
+  "fbdelay_2_0_3_macaax": {
+    "license": "license.rtf",
+    "product": "fbdelay",
+    "sha256": "7916276b1fc8682e47797270e710c79276a2d6aa1d7ffac38115636ff3d79c14",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.FBDelay",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/FBDelay.aaxplugin",
+        "version": "2.0.3"
+      }
+    ],
+    "version": "2.0.3"
+  },
+  "fbdelay_2_0_3_macclap": {
+    "license": "license.rtf",
+    "product": "fbdelay",
+    "sha256": "32411c7d1d0d81385d53ef3300079c260f5da83cd7fb434fb12d1f2854af3932",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.FBDelay",
+        "path": "/Library/Audio/Plug-Ins/CLAP/FBDelay.clap",
+        "version": "2.0.3"
+      }
+    ],
+    "version": "2.0.3"
+  },
+  "fbphaser_2_0_2_N_mac": {
+    "license": "license.rtf",
+    "product": "fbphaser",
+    "sha256": "466cb5ca479a3965204239d16f78af80434cf6441af8b524dcfe11dfaa6a2f82",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.FBPhaser",
+        "path": "/Library/Audio/Plug-Ins/Components/FBPhaser.component",
+        "version": "2.0.2"
+      },
+      {
+        "identifier": "com.fullbucket.vst.FBPhaser",
+        "path": "/Library/Audio/Plug-Ins/VST/FBPhaser.vst",
+        "version": "2.0.2"
+      }
+    ],
+    "version": "2.0.2"
+  },
+  "fbphaser_2_0_2_mac": {
+    "license": "license.rtf",
+    "product": "fbphaser",
+    "sha256": "f55d5d441c0c2b1ff1d93ef176364e3f8053fe76893a7c77ca19b4dda6428ccc",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.FBPhaser",
+        "path": "/Library/Audio/Plug-Ins/Components/FBPhaser.component",
+        "version": "2.0.2"
+      },
+      {
+        "identifier": "de.fullbucket.vst.FBPhaser",
+        "path": "/Library/Audio/Plug-Ins/VST/FBPhaser.vst",
+        "version": "2.0.2"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.FBPhaser",
+        "path": "/Library/Audio/Plug-Ins/VST3/FBPhaser.vst3",
+        "version": "2.0.2"
+      }
+    ],
+    "version": "2.0.2"
+  },
+  "fbphaser_2_0_2_macaax": {
+    "license": "license.rtf",
+    "product": "fbphaser",
+    "sha256": "27c0e066f887392dfa37f4ef50e147cc28618a9baf6f03becd963ead8cc8c087",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.FBPhaser",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/FBPhaser.aaxplugin",
+        "version": "2.0.2"
+      }
+    ],
+    "version": "2.0.2"
+  },
+  "fbphaser_2_0_2_macclap": {
+    "license": "license.rtf",
+    "product": "fbphaser",
+    "sha256": "8dd67e16df3c7bdd9a50b4f44becb8c9a9750f89baade4c91d46ec6e58d43bfc",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.FBPhaser",
+        "path": "/Library/Audio/Plug-Ins/CLAP/FBPhaser.clap",
+        "version": "2.0.2"
+      }
+    ],
+    "version": "2.0.2"
+  },
+  "fbvc_1_1_3_N_mac": {
+    "license": "license.rtf",
+    "product": "fbvc",
+    "sha256": "d59fc7970cc7f1b353262df76a55b4cb4974ac08ed02e5cd02f2208e69d5e6d6",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.FBVC",
+        "path": "/Library/Audio/Plug-Ins/Components/FBVC.component",
+        "version": "1.1.3"
+      },
+      {
+        "identifier": "com.fullbucket.vst.FBVC",
+        "path": "/Library/Audio/Plug-Ins/VST/FBVC.vst",
+        "version": "1.1.3"
+      }
+    ],
+    "version": "1.1.3"
+  },
+  "fbvc_1_1_3_mac": {
+    "license": "license.rtf",
+    "product": "fbvc",
+    "sha256": "34e2d4af33997cb311b668784510847541253b36f536bf47337d7424a021b80a",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.FBVC",
+        "path": "/Library/Audio/Plug-Ins/Components/FBVC.component",
+        "version": "1.1.3"
+      },
+      {
+        "identifier": "de.fullbucket.vst.FBVC",
+        "path": "/Library/Audio/Plug-Ins/VST/FBVC.vst",
+        "version": "1.1.3"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.FBVC",
+        "path": "/Library/Audio/Plug-Ins/VST3/FBVC.vst3",
+        "version": "1.1.3"
+      }
+    ],
+    "version": "1.1.3"
+  },
+  "fbvc_1_1_3_macaax": {
+    "license": "license.rtf",
+    "product": "fbvc",
+    "sha256": "f8c02bb49c513fca1650aa0dfac0a40d419b5a568b62035626f1543cd710444f",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.FBVC",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/FBVC.aaxplugin",
+        "version": "1.1.3"
+      }
+    ],
+    "version": "1.1.3"
+  },
+  "fbvc_1_1_3_macclap": {
+    "license": "license.rtf",
+    "product": "fbvc",
+    "sha256": "1e4640f34403ad94454c236696f4d92020415ec0578e4c3017bd3ac64bd853e5",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.FBVC",
+        "path": "/Library/Audio/Plug-Ins/CLAP/FBVC.clap",
+        "version": "1.1.3"
+      }
+    ],
+    "version": "1.1.3"
+  },
+  "freqshifter_2_0_3_N_mac": {
+    "license": "license.rtf",
+    "product": "freqshifter",
+    "sha256": "1329138e3478f264a40930d8ac316dd6dfc619ff28ae60d7a1ee6c92504475fe",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.FreqShifter",
+        "path": "/Library/Audio/Plug-Ins/Components/FreqShifter.component",
+        "version": "2.0.3"
+      },
+      {
+        "identifier": "com.fullbucket.vst.FreqShifter",
+        "path": "/Library/Audio/Plug-Ins/VST/FreqShifter.vst",
+        "version": "2.0.3"
+      }
+    ],
+    "version": "2.0.3"
+  },
+  "freqshifter_2_0_3_mac": {
+    "license": "license.rtf",
+    "product": "freqshifter",
+    "sha256": "4c58b1079363dfa1cbaf0d93eb1c93f96f8a7077cff5d967361aca9a55a408b7",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.FreqShifter",
+        "path": "/Library/Audio/Plug-Ins/Components/FreqShifter.component",
+        "version": "2.0.3"
+      },
+      {
+        "identifier": "de.fullbucket.vst.FreqShifter",
+        "path": "/Library/Audio/Plug-Ins/VST/FreqShifter.vst",
+        "version": "2.0.3"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.FreqShifter",
+        "path": "/Library/Audio/Plug-Ins/VST3/FreqShifter.vst3",
+        "version": "2.0.3"
+      }
+    ],
+    "version": "2.0.3"
+  },
+  "freqshifter_2_0_3_macaax": {
+    "license": "license.rtf",
+    "product": "freqshifter",
+    "sha256": "b8ea6c8f3b39faf4da96c204dafeea2b93ceca73f8f73f86ae13d724a710740c",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.FreqShifter",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/FreqShifter.aaxplugin",
+        "version": "2.0.3"
+      }
+    ],
+    "version": "2.0.3"
+  },
+  "freqshifter_2_0_3_macclap": {
+    "license": "license.rtf",
+    "product": "freqshifter",
+    "sha256": "d16d70dee38b8af90731ec04076c7b10a667220b7f64159498816aa3c4995dac",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.FreqShifter",
+        "path": "/Library/Audio/Plug-Ins/CLAP/FreqShifter.clap",
+        "version": "2.0.3"
+      }
+    ],
+    "version": "2.0.3"
+  },
+  "fury68_1_0_1_N_mac": {
+    "license": "license.rtf",
+    "product": "fury68",
+    "sha256": "24255b8550e814874091d02fe8df102ea99a9f59bc4c563f18319ef5593e56c8",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.Fury68",
+        "path": "/Library/Audio/Plug-Ins/Components/Fury68.component",
+        "version": "1.0.1"
+      },
+      {
+        "identifier": "com.fullbucket.vst.Fury68",
+        "path": "/Library/Audio/Plug-Ins/VST/Fury68.vst",
+        "version": "1.0.1"
+      }
+    ],
+    "version": "1.0.1"
+  },
+  "fury68_1_0_1_mac": {
+    "license": "license.rtf",
+    "product": "fury68",
+    "sha256": "a38b48859cb83358dcb556f455505a8ceecba3f998f9294d3baf98dbf15ed319",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.Fury68",
+        "path": "/Library/Audio/Plug-Ins/Components/Fury68.component",
+        "version": "1.0.1"
+      },
+      {
+        "identifier": "de.fullbucket.vst.Fury68",
+        "path": "/Library/Audio/Plug-Ins/VST/Fury68.vst",
+        "version": "1.0.1"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.Fury68",
+        "path": "/Library/Audio/Plug-Ins/VST3/Fury68.vst3",
+        "version": "1.0.1"
+      }
+    ],
+    "version": "1.0.1"
+  },
+  "fury68_1_0_1_macaax": {
+    "license": "license.rtf",
+    "product": "fury68",
+    "sha256": "8a145e9abf99c3382da382c771675331e635a22614ccfb2c3903ec363de13090",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.Fury68",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/Fury68.aaxplugin",
+        "version": "1.0.1"
+      }
+    ],
+    "version": "1.0.1"
+  },
+  "fury68_1_0_1_macclap": {
+    "license": "license.rtf",
+    "product": "fury68",
+    "sha256": "7362e52e02a5a241f745495bd21aced2d8402d58e1c8d253754b02a516b018c8",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.Fury68",
+        "path": "/Library/Audio/Plug-Ins/CLAP/Fury68.clap",
+        "version": "1.0.1"
+      }
+    ],
+    "version": "1.0.1"
+  },
+  "fury800_2_5_1_N_mac": {
+    "license": "license.rtf",
+    "product": "fury800",
+    "sha256": "7a123c30f6c78153c370f06eb5caafec8822c029e7fac9b615ed6cb8d527a3bb",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.Fury800",
+        "path": "/Library/Audio/Plug-Ins/Components/Fury800.component",
+        "version": "2.5.1"
+      },
+      {
+        "identifier": "com.fullbucket.vst.Fury800",
+        "path": "/Library/Audio/Plug-Ins/VST/Fury800.vst",
+        "version": "2.5.1"
+      }
+    ],
+    "version": "2.5.1"
+  },
+  "fury800_2_5_1_mac": {
+    "license": "license.rtf",
+    "product": "fury800",
+    "sha256": "beefbf4c9b8b1c2a7d0f8a0a8f00d3212121ab547abf978d671ab63abbddcbe9",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.Fury800",
+        "path": "/Library/Audio/Plug-Ins/Components/Fury800.component",
+        "version": "2.5.1"
+      },
+      {
+        "identifier": "de.fullbucket.vst.Fury800",
+        "path": "/Library/Audio/Plug-Ins/VST/Fury800.vst",
+        "version": "2.5.1"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.Fury800",
+        "path": "/Library/Audio/Plug-Ins/VST3/Fury800.vst3",
+        "version": "2.5.1"
+      }
+    ],
+    "version": "2.5.1"
+  },
+  "fury800_2_5_1_macaax": {
+    "license": "license.rtf",
+    "product": "fury800",
+    "sha256": "2545e01a6475dffcf32df16e47491a40410a6750cfc8ea91da0bf47f18199f39",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.Fury800",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/Fury800.aaxplugin",
+        "version": "2.5.1"
+      }
+    ],
+    "version": "2.5.1"
+  },
+  "fury800_2_5_1_macclap": {
+    "license": "license.rtf",
+    "product": "fury800",
+    "sha256": "ee66494c1b9127a795c75f07f05b6857eeb812604d088e18947118215c79fa50",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.Fury800",
+        "path": "/Library/Audio/Plug-Ins/CLAP/Fury800.clap",
+        "version": "2.5.1"
+      }
+    ],
+    "version": "2.5.1"
+  },
+  "grainstrain_1_1_2_N_mac": {
+    "license": "license.rtf",
+    "product": "grainstrain",
+    "sha256": "fccc0ab92228d86daa72962c55efd6972b6dc677222d620ea4ad74721d572107",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.GrainStrain",
+        "path": "/Library/Audio/Plug-Ins/Components/GrainStrain.component",
+        "version": "1.1.2"
+      },
+      {
+        "identifier": "com.fullbucket.vst.GrainStrain",
+        "path": "/Library/Audio/Plug-Ins/VST/GrainStrain.vst",
+        "version": "1.1.2"
+      }
+    ],
+    "version": "1.1.2"
+  },
+  "grainstrain_1_1_2_mac": {
+    "license": "license.rtf",
+    "product": "grainstrain",
+    "sha256": "427ff723b4070b1dfd465c7ee5a045fcc2263ca981256aba36d8e44ee9112055",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.GrainStrain",
+        "path": "/Library/Audio/Plug-Ins/Components/GrainStrain.component",
+        "version": "1.1.2"
+      },
+      {
+        "identifier": "de.fullbucket.vst.GrainStrain",
+        "path": "/Library/Audio/Plug-Ins/VST/GrainStrain.vst",
+        "version": "1.1.2"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.GrainStrain",
+        "path": "/Library/Audio/Plug-Ins/VST3/GrainStrain.vst3",
+        "version": "1.1.2"
+      }
+    ],
+    "version": "1.1.2"
+  },
+  "grainstrain_1_1_2_macaax": {
+    "license": "license.rtf",
+    "product": "grainstrain",
+    "sha256": "616408433bfccccc7e81a745f180fa73f5bcf010982fe23befbb86e638330390",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.GrainStrain",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/GrainStrain.aaxplugin",
+        "version": "1.1.2"
+      }
+    ],
+    "version": "1.1.2"
+  },
+  "grainstrain_1_1_2_macclap": {
+    "license": "license.rtf",
+    "product": "grainstrain",
+    "sha256": "d75eec1ff3406b9f829b51266925172f850a08896dc2eca827d913d16963bda0",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.GrainStrain",
+        "path": "/Library/Audio/Plug-Ins/CLAP/GrainStrain.clap",
+        "version": "1.1.2"
+      }
+    ],
+    "version": "1.1.2"
+  },
+  "kern_1_2_0_N_mac": {
+    "license": "license.rtf",
+    "product": "kern",
+    "sha256": "11437e3aa664a5d3a9e653e681c9838b1bb2f4280e1afecf9810498dbcb2e047",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.Kern",
+        "path": "/Library/Audio/Plug-Ins/Components/Kern.component",
+        "version": "1.2.0"
+      },
+      {
+        "identifier": "com.fullbucket.vst.Kern",
+        "path": "/Library/Audio/Plug-Ins/VST/Kern.vst",
+        "version": "1.2.0"
+      }
+    ],
+    "version": "1.2.0"
+  },
+  "kern_1_2_0_mac": {
+    "license": "license.rtf",
+    "product": "kern",
+    "sha256": "16b5cc1a323d8d089e97c58246d68558a66f986a9576d528e8621ebd2cf37816",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.Kern",
+        "path": "/Library/Audio/Plug-Ins/Components/Kern.component",
+        "version": "1.2.0"
+      },
+      {
+        "identifier": "de.fullbucket.vst.Kern",
+        "path": "/Library/Audio/Plug-Ins/VST/Kern.vst",
+        "version": "1.2.0"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.Kern",
+        "path": "/Library/Audio/Plug-Ins/VST3/Kern.vst3",
+        "version": "1.2.0"
+      }
+    ],
+    "version": "1.2.0"
+  },
+  "kern_1_2_0_macaax": {
+    "license": "license.rtf",
+    "product": "kern",
+    "sha256": "532690598b7739a39450c5ff138a403f8f189502ccde874a5385e92c91225242",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.Kern",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/Kern.aaxplugin",
+        "version": "1.2.0"
+      }
+    ],
+    "version": "1.2.0"
+  },
+  "kern_1_2_0_macclap": {
+    "license": "license.rtf",
+    "product": "kern",
+    "sha256": "9ad7ed99dac2edabe9c9d871df96034580d03b8797205023645a7a00157c9694",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.Kern",
+        "path": "/Library/Audio/Plug-Ins/CLAP/Kern.clap",
+        "version": "1.2.0"
+      }
+    ],
+    "version": "1.2.0"
+  },
+  "matriqsix_0_5_5_mac": {
+    "license": "license.rtf",
+    "product": "matriqsix",
+    "sha256": "c36b332758e8164c1bec6c8b36de92cb0030747e624432be408046d66ebe4b0a",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.MatriqSix",
+        "path": "/Library/Audio/Plug-Ins/Components/MatriqSix.component",
+        "version": "0.5.5"
+      },
+      {
+        "identifier": "de.fullbucket.vst.MatriqSix",
+        "path": "/Library/Audio/Plug-Ins/VST/MatriqSix.vst",
+        "version": "0.5.5"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.MatriqSix",
+        "path": "/Library/Audio/Plug-Ins/VST3/MatriqSix.vst3",
+        "version": "0.5.5"
+      }
+    ],
+    "version": "0.5.5"
+  },
+  "matriqsix_0_5_5_macaax": {
+    "license": "license.rtf",
+    "product": "matriqsix",
+    "sha256": "b084b0f1e7cad596d1418a108559ef7457d902da939088e661135a11425390eb",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.MatriqSix",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/MatriqSix.aaxplugin",
+        "version": "0.5.5"
+      }
+    ],
+    "version": "0.5.5"
+  },
+  "matriqsix_0_5_5_macclap": {
+    "license": "license.rtf",
+    "product": "matriqsix",
+    "sha256": "8b345cc2ac622b15e7920672113152d0bf5cb27539035c6e000dff9a5bb99c71",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.MatriqSix",
+        "path": "/Library/Audio/Plug-Ins/CLAP/MatriqSix.clap",
+        "version": "0.5.5"
+      }
+    ],
+    "version": "0.5.5"
+  },
+  "modulair_1_2_4_mac": {
+    "license": "license.rtf",
+    "product": "modulair",
+    "sha256": "bdeb3cc134cb77b26de5a43cf0af334bc0385cd1d98d50015b181896da911f0c",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.ModulAir",
+        "path": "/Library/Audio/Plug-Ins/Components/ModulAir.component",
+        "version": "1.2.3"
+      },
+      {
+        "identifier": "com.fullbucket.vst.ModulAir",
+        "path": "/Library/Audio/Plug-Ins/VST/ModulAir.vst",
+        "version": "1.2.3"
+      },
+      {
+        "identifier": "com.fullbucket.vst.ModulAirFX",
+        "path": "/Library/Audio/Plug-Ins/VST/ModulAirFX.vst",
+        "version": "1.2.2"
+      }
+    ],
+    "version": "1.2.4"
+  },
+  "modulair_1_3_3_mac": {
+    "license": "license.rtf",
+    "product": "modulair",
+    "sha256": "0c221424e820f813b886fb72d7ab9fa3c401ad68d109a0bdc8bd3631c303441a",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.ModulAir",
+        "path": "/Library/Audio/Plug-Ins/Components/ModulAir.component",
+        "version": "1.3.3"
+      },
+      {
+        "identifier": "de.fullbucket.vst.ModulAir",
+        "path": "/Library/Audio/Plug-Ins/VST/ModulAir.vst",
+        "version": "1.3.3"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.ModulAir",
+        "path": "/Library/Audio/Plug-Ins/VST3/ModulAir.vst3",
+        "version": "1.3.3"
+      }
+    ],
+    "version": "1.3.3"
+  },
+  "modulair_1_3_3_macclap": {
+    "license": "license.rtf",
+    "product": "modulair",
+    "sha256": "92a7c9b35e82fa82c864c7bd85dbf44f66590af45af40415f69e1effd2a60d4d",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.ModulAir",
+        "path": "/Library/Audio/Plug-Ins/CLAP/ModulAir.clap",
+        "version": "1.3.3"
+      }
+    ],
+    "version": "1.3.3"
+  },
+  "monofury_2_3_2_N_mac": {
+    "license": "license.rtf",
+    "product": "monofury",
+    "sha256": "94ca78491f6d36b26811f8f8481fa2acdff0bedf374b80f1f8ca5a673285039d",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.MonoFury",
+        "path": "/Library/Audio/Plug-Ins/Components/MonoFury.component",
+        "version": "2.3.2"
+      },
+      {
+        "identifier": "com.fullbucket.vst.MonoFury",
+        "path": "/Library/Audio/Plug-Ins/VST/MonoFury.vst",
+        "version": "2.3.2"
+      }
+    ],
+    "version": "2.3.2"
+  },
+  "monofury_2_3_2_mac": {
+    "license": "license.rtf",
+    "product": "monofury",
+    "sha256": "6db5c7e3918d1f3b79add8728f7d10e88091b29e1938987842cba603343116d7",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.MonoFury",
+        "path": "/Library/Audio/Plug-Ins/Components/MonoFury.component",
+        "version": "2.3.2"
+      },
+      {
+        "identifier": "de.fullbucket.vst.MonoFury",
+        "path": "/Library/Audio/Plug-Ins/VST/MonoFury.vst",
+        "version": "2.3.2"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.MonoFury",
+        "path": "/Library/Audio/Plug-Ins/VST3/MonoFury.vst3",
+        "version": "2.3.2"
+      }
+    ],
+    "version": "2.3.2"
+  },
+  "monofury_2_3_2_macaax": {
+    "license": "license.rtf",
+    "product": "monofury",
+    "sha256": "fd7a8574ac74fb2aecfc4ac4da6dfcc9cabad002e586047b434899dfd1902c2c",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.MonoFury",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/MonoFury.aaxplugin",
+        "version": "2.3.2"
+      }
+    ],
+    "version": "2.3.2"
+  },
+  "monofury_2_3_2_macclap": {
+    "license": "license.rtf",
+    "product": "monofury",
+    "sha256": "2f50d873ffa8bb2e6ffdeb4df7d12000a5245bea534264d5f946f0901e5c38f9",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.MonoFury",
+        "path": "/Library/Audio/Plug-Ins/CLAP/MonoFury.clap",
+        "version": "2.3.2"
+      }
+    ],
+    "version": "2.3.2"
+  },
+  "mps_2_0_0_N_mac": {
+    "license": "license.rtf",
+    "product": "mps",
+    "sha256": "39ba89be1c312756ea64f2989e7903448d80891e7b0f2a8d9890aa0dad3b13c7",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.MPS",
+        "path": "/Library/Audio/Plug-Ins/Components/MPS.component",
+        "version": "2.0.0"
+      },
+      {
+        "identifier": "com.fullbucket.vst.MPS",
+        "path": "/Library/Audio/Plug-Ins/VST/MPS.vst",
+        "version": "2.0.0"
+      }
+    ],
+    "version": "2.0.0"
+  },
+  "mps_2_0_0_mac": {
+    "license": "license.rtf",
+    "product": "mps",
+    "sha256": "258280b64fcbd47846a48e9bf06089c400f334e9391c5489fedaab3359dfb713",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.MPS",
+        "path": "/Library/Audio/Plug-Ins/Components/MPS.component",
+        "version": "2.0.0"
+      },
+      {
+        "identifier": "de.fullbucket.vst.MPS",
+        "path": "/Library/Audio/Plug-Ins/VST/MPS.vst",
+        "version": "2.0.0"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.MPS",
+        "path": "/Library/Audio/Plug-Ins/VST3/MPS.vst3",
+        "version": "2.0.0"
+      }
+    ],
+    "version": "2.0.0"
+  },
+  "mps_2_0_0_macaax": {
+    "license": "license.rtf",
+    "product": "mps",
+    "sha256": "2ed488f8dd08b8522bdb5d9c17c22bbb70c40909a43e519912f170b2b29676b6",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.MPS",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/MPS.aaxplugin",
+        "version": "2.0.0"
+      }
+    ],
+    "version": "2.0.0"
+  },
+  "mps_2_0_0_macclap": {
+    "license": "license.rtf",
+    "product": "mps",
+    "sha256": "3fbafee7c16d5b9067adc303c7f568f08fdda9efa61e9c20a4a0b82c0bc31e8d",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.MPS",
+        "path": "/Library/Audio/Plug-Ins/CLAP/MPS.clap",
+        "version": "2.0.0"
+      }
+    ],
+    "version": "2.0.0"
+  },
+  "nabla_1_4_0_N_mac": {
+    "license": "license.rtf",
+    "product": "nabla",
+    "sha256": "1ed685cbe450263492a4edffd2f5599ac9754aa6ef793bbfdeb5b62012d22e7e",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.Nabla",
+        "path": "/Library/Audio/Plug-Ins/Components/Nabla.component",
+        "version": "1.4.0"
+      },
+      {
+        "identifier": "com.fullbucket.vst.Nabla",
+        "path": "/Library/Audio/Plug-Ins/VST/Nabla.vst",
+        "version": "1.4.0"
+      }
+    ],
+    "version": "1.4.0"
+  },
+  "nabla_1_4_0_mac": {
+    "license": "license.rtf",
+    "product": "nabla",
+    "sha256": "6e38384a4a0f09a94d3676b86393214a8001ea14819657858e30c5b2652581fd",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.Nabla",
+        "path": "/Library/Audio/Plug-Ins/Components/Nabla.component",
+        "version": "1.4.0"
+      },
+      {
+        "identifier": "de.fullbucket.vst.Nabla",
+        "path": "/Library/Audio/Plug-Ins/VST/Nabla.vst",
+        "version": "1.4.0"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.Nabla",
+        "path": "/Library/Audio/Plug-Ins/VST3/Nabla.vst3",
+        "version": "1.4.0"
+      }
+    ],
+    "version": "1.4.0"
+  },
+  "nabla_1_4_0_macaax": {
+    "license": "license.rtf",
+    "product": "nabla",
+    "sha256": "b96537ab116351e009140411fbfd243fd346d0085c496b6fd00f6c7240d676cb",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.Nabla",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/Nabla.aaxplugin",
+        "version": "1.4.0"
+      }
+    ],
+    "version": "1.4.0"
+  },
+  "nabla_1_4_0_macclap": {
+    "license": "license.rtf",
+    "product": "nabla",
+    "sha256": "9ce0538f472d3cc5bb6eff0542e941e8ff5928a971fe6e6ad51b599f8694ed29",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.Nabla",
+        "path": "/Library/Audio/Plug-Ins/CLAP/Nabla.clap",
+        "version": "1.4.0"
+      }
+    ],
+    "version": "1.4.0"
+  },
+  "ny_1_0_2_N_mac": {
+    "license": "license.rtf",
+    "product": "ny",
+    "sha256": "7043b53e8642e94be881dfa212af488b5d0c215e29172431854e7b6ea6bab311",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.NY",
+        "path": "/Library/Audio/Plug-Ins/Components/NY.component",
+        "version": "1.0.2"
+      },
+      {
+        "identifier": "com.fullbucket.vst.NY",
+        "path": "/Library/Audio/Plug-Ins/VST/NY.vst",
+        "version": "1.0.2"
+      }
+    ],
+    "version": "1.0.2"
+  },
+  "ny_1_0_2_mac": {
+    "license": "license.rtf",
+    "product": "ny",
+    "sha256": "bcd0b98da66438e3caf5b9ba7e0fa915ccd640c1a70315bfe0a4f01cbd79f1a1",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.NY",
+        "path": "/Library/Audio/Plug-Ins/Components/NY.component",
+        "version": "1.0.2"
+      },
+      {
+        "identifier": "de.fullbucket.vst.NY",
+        "path": "/Library/Audio/Plug-Ins/VST/NY.vst",
+        "version": "1.0.2"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.NY",
+        "path": "/Library/Audio/Plug-Ins/VST3/NY.vst3",
+        "version": "1.0.2"
+      }
+    ],
+    "version": "1.0.2"
+  },
+  "ny_1_0_2_macaax": {
+    "license": "license.rtf",
+    "product": "ny",
+    "sha256": "ca2bdf3020a92bbaae6e22e1f483f912bb493794ebefe650280d9035daff1e85",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.NY",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/NY.aaxplugin",
+        "version": "1.0.2"
+      }
+    ],
+    "version": "1.0.2"
+  },
+  "ny_1_0_2_macclap": {
+    "license": "license.rtf",
+    "product": "ny",
+    "sha256": "eac0ab2bd6f26ab677c335d023a0db4ce523e44a60e7220c8670148f09181681",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.NY",
+        "path": "/Library/Audio/Plug-Ins/CLAP/NY.clap",
+        "version": "1.0.2"
+      }
+    ],
+    "version": "1.0.2"
+  },
+  "oxid_1_0_4_N_mac": {
+    "license": "license.rtf",
+    "product": "oxid",
+    "sha256": "33b84b9f5a0068dc4138b57a62de54d7a3d1c67a116c010dbc1db5cb448fb12a",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.Oxid",
+        "path": "/Library/Audio/Plug-Ins/Components/Oxid.component",
+        "version": "1.0.4"
+      },
+      {
+        "identifier": "com.fullbucket.vst.Oxid",
+        "path": "/Library/Audio/Plug-Ins/VST/Oxid.vst",
+        "version": "1.0.4"
+      }
+    ],
+    "version": "1.0.4"
+  },
+  "oxid_1_0_4_mac": {
+    "license": "license.rtf",
+    "product": "oxid",
+    "sha256": "37d8fbfef875483a5a2ff4818d6133af554609a11de1925dfe7299ba7c7a51a2",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.Oxid",
+        "path": "/Library/Audio/Plug-Ins/Components/Oxid.component",
+        "version": "1.0.4"
+      },
+      {
+        "identifier": "de.fullbucket.vst.Oxid",
+        "path": "/Library/Audio/Plug-Ins/VST/Oxid.vst",
+        "version": "1.0.4"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.Oxid",
+        "path": "/Library/Audio/Plug-Ins/VST3/Oxid.vst3",
+        "version": "1.0.4"
+      }
+    ],
+    "version": "1.0.4"
+  },
+  "oxid_1_0_4_macaax": {
+    "license": "license.rtf",
+    "product": "oxid",
+    "sha256": "4a7897f8077a85f0206ae639b11ff44becee00cde95e414c3ab0c7f155de2379",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.Oxid",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/Oxid.aaxplugin",
+        "version": "1.0.4"
+      }
+    ],
+    "version": "1.0.4"
+  },
+  "oxid_1_0_4_macclap": {
+    "license": "license.rtf",
+    "product": "oxid",
+    "sha256": "37610881ee2efd5d9c40948ce1d88970516d9e5c0d63ee0cc382d0d03711b64d",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.Oxid",
+        "path": "/Library/Audio/Plug-Ins/CLAP/Oxid.clap",
+        "version": "1.0.4"
+      }
+    ],
+    "version": "1.0.4"
+  },
+  "paralogy_1_0_2_N_mac": {
+    "license": "license.rtf",
+    "product": "paralogy",
+    "sha256": "c1f6cb36d7a86e5c87137824bf5754150c054ba20ce54236ec7298525ed16b08",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.Paralogy",
+        "path": "/Library/Audio/Plug-Ins/Components/Paralogy.component",
+        "version": "1.0.2"
+      },
+      {
+        "identifier": "com.fullbucket.vst.Paralogy",
+        "path": "/Library/Audio/Plug-Ins/VST/Paralogy.vst",
+        "version": "1.0.2"
+      }
+    ],
+    "version": "1.0.2"
+  },
+  "paralogy_1_0_2_mac": {
+    "license": "license.rtf",
+    "product": "paralogy",
+    "sha256": "bc59b0c742866916a047e09f8b618101cc98ffc4b72933d970477d56d983af5e",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.Paralogy",
+        "path": "/Library/Audio/Plug-Ins/Components/Paralogy.component",
+        "version": "1.0.2"
+      },
+      {
+        "identifier": "de.fullbucket.vst.Paralogy",
+        "path": "/Library/Audio/Plug-Ins/VST/Paralogy.vst",
+        "version": "1.0.2"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.Paralogy",
+        "path": "/Library/Audio/Plug-Ins/VST3/Paralogy.vst3",
+        "version": "1.0.2"
+      }
+    ],
+    "version": "1.0.2"
+  },
+  "paralogy_1_0_2_macaax": {
+    "license": "license.rtf",
+    "product": "paralogy",
+    "sha256": "79158b537a6ffe724cc60a76cda730912437369b7a103eb30e598d57ac8e234c",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.Paralogy",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/Paralogy.aaxplugin",
+        "version": "1.0.2"
+      }
+    ],
+    "version": "1.0.2"
+  },
+  "paralogy_1_0_2_macclap": {
+    "license": "license.rtf",
+    "product": "paralogy",
+    "sha256": "ac80b60a4658674d8d6cea21e26dce3b6c1cbb8fcfcd24d0a018c48fd88692cf",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.Paralogy",
+        "path": "/Library/Audio/Plug-Ins/CLAP/Paralogy.clap",
+        "version": "1.0.2"
+      }
+    ],
+    "version": "1.0.2"
+  },
+  "pecs_1_0_4_N_mac": {
+    "license": "license.rtf",
+    "product": "pecs",
+    "sha256": "f5153183dad14ce85c3de25db9472cf489708ff1b2bc14c65ff0a7b3b7a1803f",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.PECS",
+        "path": "/Library/Audio/Plug-Ins/Components/PECS.component",
+        "version": "1.0.4"
+      },
+      {
+        "identifier": "com.fullbucket.vst.PECS",
+        "path": "/Library/Audio/Plug-Ins/VST/PECS.vst",
+        "version": "1.0.4"
+      }
+    ],
+    "version": "1.0.4"
+  },
+  "pecs_1_0_4_mac": {
+    "license": "license.rtf",
+    "product": "pecs",
+    "sha256": "58d0087d4a46049207e3d29a6cefdc55802ec93f256772b855c8708c76f989ef",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.PECS",
+        "path": "/Library/Audio/Plug-Ins/Components/PECS.component",
+        "version": "1.0.4"
+      },
+      {
+        "identifier": "de.fullbucket.vst.PECS",
+        "path": "/Library/Audio/Plug-Ins/VST/PECS.vst",
+        "version": "1.0.4"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.PECS",
+        "path": "/Library/Audio/Plug-Ins/VST3/PECS.vst3",
+        "version": "1.0.4"
+      }
+    ],
+    "version": "1.0.4"
+  },
+  "pecs_1_0_4_macaax": {
+    "license": "license.rtf",
+    "product": "pecs",
+    "sha256": "d80ec26ad96f84ee62ccf65b36c1a0fbc6916153efe96a3d32d7f162927b3b49",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.PECS",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/PECS.aaxplugin",
+        "version": "1.0.4"
+      }
+    ],
+    "version": "1.0.4"
+  },
+  "pecs_1_0_4_macclap": {
+    "license": "license.rtf",
+    "product": "pecs",
+    "sha256": "b5986bc89bf2720545da11cc26d4e520cfc61708ed9963e518d813098f0d64b7",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.PECS",
+        "path": "/Library/Audio/Plug-Ins/CLAP/PECS.clap",
+        "version": "1.0.4"
+      }
+    ],
+    "version": "1.0.4"
+  },
+  "qyooo_1_2_2_N_mac": {
+    "license": "license.rtf",
+    "product": "qyooo",
+    "sha256": "e4b14b141d912a756e2b8a818345811f5a202ac85fdf2d1a1f5fec2615b8574b",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.Qyooo",
+        "path": "/Library/Audio/Plug-Ins/Components/Qyooo.component",
+        "version": "1.2.2"
+      },
+      {
+        "identifier": "com.fullbucket.vst.Qyooo",
+        "path": "/Library/Audio/Plug-Ins/VST/Qyooo.vst",
+        "version": "1.2.2"
+      }
+    ],
+    "version": "1.2.2"
+  },
+  "qyooo_1_2_2_mac": {
+    "license": "license.rtf",
+    "product": "qyooo",
+    "sha256": "c32e74220ba4a472e5f1e261e40a136b4d842c3b9d575c19983c409a2c968942",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.Qyooo",
+        "path": "/Library/Audio/Plug-Ins/Components/Qyooo.component",
+        "version": "1.2.2"
+      },
+      {
+        "identifier": "de.fullbucket.vst.Qyooo",
+        "path": "/Library/Audio/Plug-Ins/VST/Qyooo.vst",
+        "version": "1.2.2"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.Qyooo",
+        "path": "/Library/Audio/Plug-Ins/VST3/Qyooo.vst3",
+        "version": "1.2.2"
+      }
+    ],
+    "version": "1.2.2"
+  },
+  "qyooo_1_2_2_macaax": {
+    "license": "license.rtf",
+    "product": "qyooo",
+    "sha256": "7ae0d6ec085068deb0879eaf6fe2846b548185099e2001cd832e31dc2e06bdd1",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.Qyooo",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/Qyooo.aaxplugin",
+        "version": "1.2.2"
+      }
+    ],
+    "version": "1.2.2"
+  },
+  "qyooo_1_2_2_macclap": {
+    "license": "license.rtf",
+    "product": "qyooo",
+    "sha256": "70c3d899fadbe96c4f43522ebb15538f8072f84584129c7df10f8c36dbe1e4ee",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.Qyooo",
+        "path": "/Library/Audio/Plug-Ins/CLAP/Qyooo.clap",
+        "version": "1.2.2"
+      }
+    ],
+    "version": "1.2.2"
+  },
+  "ragnarok2_2_0_2_N_mac": {
+    "license": "license.rtf",
+    "product": "ragnarok",
+    "sha256": "adaa385ebeb446094167d3c9503757803de24dc5440d1b327d993dc13b3c477e",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.Ragnarok2",
+        "path": "/Library/Audio/Plug-Ins/Components/Ragnarok2.component",
+        "version": "2.0.2"
+      },
+      {
+        "identifier": "com.fullbucket.vst.Ragnarok2",
+        "path": "/Library/Audio/Plug-Ins/VST/Ragnarok2.vst",
+        "version": "2.0.2"
+      }
+    ],
+    "version": "2.0.2"
+  },
+  "ragnarok2_2_0_2_mac": {
+    "license": "license.rtf",
+    "product": "ragnarok",
+    "sha256": "490a5fcb651a87c911703349b2d22bfe51a737b4e81d968388aedafcf2419d35",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.Ragnarok2",
+        "path": "/Library/Audio/Plug-Ins/Components/Ragnarok2.component",
+        "version": "2.0.2"
+      },
+      {
+        "identifier": "de.fullbucket.vst.Ragnarok2",
+        "path": "/Library/Audio/Plug-Ins/VST/Ragnarok2.vst",
+        "version": "2.0.2"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.Ragnarok2",
+        "path": "/Library/Audio/Plug-Ins/VST3/Ragnarok2.vst3",
+        "version": "2.0.2"
+      }
+    ],
+    "version": "2.0.2"
+  },
+  "ragnarok2_2_0_2_macaax": {
+    "license": "license.rtf",
+    "product": "ragnarok",
+    "sha256": "2fdc9cda276b2fb0eb9871145369bdd2879614f6c868e58193bd3caa6088205e",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.Ragnarok2",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/Ragnarok2.aaxplugin",
+        "version": "2.0.2"
+      }
+    ],
+    "version": "2.0.2"
+  },
+  "ragnarok2_2_0_2_macclap": {
+    "license": "license.rtf",
+    "product": "ragnarok",
+    "sha256": "71cdfcf73630013af51006b05002d8444f9279ccd9a6960ac83edd48a725d74b",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.Ragnarok2",
+        "path": "/Library/Audio/Plug-Ins/CLAP/Ragnarok2.clap",
+        "version": "2.0.2"
+      }
+    ],
+    "version": "2.0.2"
+  },
+  "scrooo_2_0_4_N_mac": {
+    "license": "license.rtf",
+    "product": "scrooo",
+    "sha256": "1af5a95e6225841f779e8ac4fb3fa59e42b69ba9f9dd2b1ca2dda702dffcca86",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.Scrooo",
+        "path": "/Library/Audio/Plug-Ins/Components/Scrooo.component",
+        "version": "2.0.4"
+      },
+      {
+        "identifier": "com.fullbucket.vst.Scrooo",
+        "path": "/Library/Audio/Plug-Ins/VST/Scrooo.vst",
+        "version": "2.0.4"
+      }
+    ],
+    "version": "2.0.4"
+  },
+  "scrooo_2_0_4_mac": {
+    "license": "license.rtf",
+    "product": "scrooo",
+    "sha256": "53fbe9bb1bd84e2bbab3481334583e2b9e27c7d517fbf75bd16093aecf3b69de",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.Scrooo",
+        "path": "/Library/Audio/Plug-Ins/Components/Scrooo.component",
+        "version": "2.0.4"
+      },
+      {
+        "identifier": "de.fullbucket.vst.Scrooo",
+        "path": "/Library/Audio/Plug-Ins/VST/Scrooo.vst",
+        "version": "2.0.4"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.Scrooo",
+        "path": "/Library/Audio/Plug-Ins/VST3/Scrooo.vst3",
+        "version": "2.0.4"
+      }
+    ],
+    "version": "2.0.4"
+  },
+  "scrooo_2_0_4_macaax": {
+    "license": "license.rtf",
+    "product": "scrooo",
+    "sha256": "a0065dadbf5911f37110fe799ace3c8ea88f726db82e7804692dd5b47edb761b",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.Scrooo",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/scrooo.aaxplugin",
+        "version": "2.0.4"
+      }
+    ],
+    "version": "2.0.4"
+  },
+  "scrooo_2_0_4_macclap": {
+    "license": "license.rtf",
+    "product": "scrooo",
+    "sha256": "3bee973ed8fde31561c388fc97061529920d9a0182ca0b8d5a37494df6570b19",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.Scrooo",
+        "path": "/Library/Audio/Plug-Ins/CLAP/Scrooo.clap",
+        "version": "2.0.4"
+      }
+    ],
+    "version": "2.0.4"
+  },
+  "sequencair_1_2_1_N_mac": {
+    "license": "license.rtf",
+    "product": "sequencair",
+    "sha256": "bdc82e235ca12e5c7971b9ca75d6e2f416ffb92332a5719e321ae04ae8ca0786",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.standalone.SequencAir",
+        "path": "/Applications/SequencAir.app",
+        "version": "1.2.1"
+      },
+      {
+        "identifier": "com.fullbucket.vst.SequencAir",
+        "path": "/Library/Audio/Plug-Ins/VST/SequencAir.vst",
+        "version": "1.2.1"
+      }
+    ],
+    "version": "1.2.1"
+  },
+  "sequencair_1_2_1_mac": {
+    "license": "license.rtf",
+    "product": "sequencair",
+    "sha256": "50cad7fefd6b97745dd948f5b9ba12a21cbba3f5968a66fd24f762e77fe834db",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.app.SequencAir",
+        "path": "/Applications/SequencAir.app",
+        "version": "1.2.1"
+      },
+      {
+        "identifier": "de.fullbucket.vst.SequencAir",
+        "path": "/Library/Audio/Plug-Ins/VST/SequencAir.vst",
+        "version": "1.2.1"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.SequencAir",
+        "path": "/Library/Audio/Plug-Ins/VST3/SequencAir.vst3",
+        "version": "1.2.1"
+      }
+    ],
+    "version": "1.2.1"
+  },
+  "sequencair_1_2_1_macaax": {
+    "license": "license.rtf",
+    "product": "sequencair",
+    "sha256": "5b9607d6750ba2c171d8e3df2ef8f32c8858e2ed3304b6b0e1647fa49d2657e0",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.SequencAir",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/SequencAir.aaxplugin",
+        "version": "1.2.1"
+      }
+    ],
+    "version": "1.2.1"
+  },
+  "sequencair_1_2_1_macclap": {
+    "license": "license.rtf",
+    "product": "sequencair",
+    "sha256": "a54062a745867096d2e5a7bc2c0872affffc8507556bfdb515e942784bae7bf8",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.SequencAir",
+        "path": "/Library/Audio/Plug-Ins/CLAP/SequencAir.clap",
+        "version": "1.2.1"
+      }
+    ],
+    "version": "1.2.1"
+  },
+  "sixtraq_1_0_4_N_mac": {
+    "license": "license.rtf",
+    "product": "sixtraq",
+    "sha256": "4160b584d060aad404683ab4c8d5fddc9ee0e9fac0236e1534bcfb4fe87856d4",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.SixTraq",
+        "path": "/Library/Audio/Plug-Ins/Components/SixTraq.component",
+        "version": "1.0.4"
+      },
+      {
+        "identifier": "com.fullbucket.vst.SixTraq",
+        "path": "/Library/Audio/Plug-Ins/VST/SixTraq.vst",
+        "version": "1.0.4"
+      }
+    ],
+    "version": "1.0.4"
+  },
+  "sixtraq_1_0_4_mac": {
+    "license": "license.rtf",
+    "product": "sixtraq",
+    "sha256": "a333097b310b6391d679109a422357b7c1f313c0ccd668259c459bf68626ff98",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.SixTraq",
+        "path": "/Library/Audio/Plug-Ins/Components/SixTraq.component",
+        "version": "1.0.4"
+      },
+      {
+        "identifier": "de.fullbucket.vst.SixTraq",
+        "path": "/Library/Audio/Plug-Ins/VST/SixTraq.vst",
+        "version": "1.0.4"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.SixTraq",
+        "path": "/Library/Audio/Plug-Ins/VST3/SixTraq.vst3",
+        "version": "1.0.4"
+      }
+    ],
+    "version": "1.0.4"
+  },
+  "sixtraq_1_0_4_macaax": {
+    "license": "license.rtf",
+    "product": "sixtraq",
+    "sha256": "a23ddd800822d5a7f57d9ee7c217948395ff0d7cafd4a43d3ecdfbde358ea3fe",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.SixTraq",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/SixTraq.aaxplugin",
+        "version": "1.0.4"
+      }
+    ],
+    "version": "1.0.4"
+  },
+  "sixtraq_1_0_4_macclap": {
+    "license": "license.rtf",
+    "product": "sixtraq",
+    "sha256": "b2ae4c1c33b3da9d90e4e2a4931b1ce9e0aad8ab8b3e49dc7d76a6ff0074393a",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.SixTraq",
+        "path": "/Library/Audio/Plug-Ins/CLAP/SixTraq.clap",
+        "version": "1.0.4"
+      }
+    ],
+    "version": "1.0.4"
+  },
+  "stigma_1_3_2_N_mac": {
+    "license": "license.rtf",
+    "product": "stigma",
+    "sha256": "e2334bdac906f47158c32ba452854e4a8a14d819fcb2034924ca8a683e437a46",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.Stigma",
+        "path": "/Library/Audio/Plug-Ins/Components/Stigma.component",
+        "version": "1.3.2"
+      },
+      {
+        "identifier": "com.fullbucket.vst.Stigma",
+        "path": "/Library/Audio/Plug-Ins/VST/Stigma.vst",
+        "version": "1.3.2"
+      }
+    ],
+    "version": "1.3.2"
+  },
+  "stigma_1_3_2_mac": {
+    "license": "license.rtf",
+    "product": "stigma",
+    "sha256": "441588f558f131ceabc225071730f0dd040dfdc8f69bae5376d22453924d5960",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.Stigma",
+        "path": "/Library/Audio/Plug-Ins/Components/Stigma.component",
+        "version": "1.3.2"
+      },
+      {
+        "identifier": "de.fullbucket.vst.Stigma",
+        "path": "/Library/Audio/Plug-Ins/VST/Stigma.vst",
+        "version": "1.3.2"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.Stigma",
+        "path": "/Library/Audio/Plug-Ins/VST3/Stigma.vst3",
+        "version": "1.3.2"
+      }
+    ],
+    "version": "1.3.2"
+  },
+  "stigma_1_3_2_macclap": {
+    "license": "license.rtf",
+    "product": "stigma",
+    "sha256": "a18829d1e0e3aaa8abc3ab7fef75d45b442b739a871a5ff7dc48cd3c15418da1",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.Stigma",
+        "path": "/Library/Audio/Plug-Ins/CLAP/Stigma.clap",
+        "version": "1.3.2"
+      }
+    ],
+    "version": "1.3.2"
+  },
+  "tricent_1_1_4_N_mac": {
+    "license": "license.rtf",
+    "product": "tricent",
+    "sha256": "96d84a97f8a968ea00193b220c81f04a3bb697772386bbddda8ccef53802ccf6",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.Tricent",
+        "path": "/Library/Audio/Plug-Ins/Components/Tricent.component",
+        "version": "1.1.4"
+      },
+      {
+        "identifier": "com.fullbucket.vst.Tricent",
+        "path": "/Library/Audio/Plug-Ins/VST/Tricent.vst",
+        "version": "1.1.4"
+      }
+    ],
+    "version": "1.1.4"
+  },
+  "tricent_1_1_4_mac": {
+    "license": "license.rtf",
+    "product": "tricent",
+    "sha256": "982d8e70ffbbd23fe0be2dd9f2db59f99ea37cf0df1893ffb8ab513db3ada4e1",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.Tricent",
+        "path": "/Library/Audio/Plug-Ins/Components/Tricent.component",
+        "version": "1.1.4"
+      },
+      {
+        "identifier": "de.fullbucket.vst.Tricent",
+        "path": "/Library/Audio/Plug-Ins/VST/Tricent.vst",
+        "version": "1.1.4"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.Tricent",
+        "path": "/Library/Audio/Plug-Ins/VST3/Tricent.vst3",
+        "version": "1.1.4"
+      }
+    ],
+    "version": "1.1.4"
+  },
+  "tricent_1_1_4_macaax": {
+    "license": "license.rtf",
+    "product": "tricent",
+    "sha256": "1fe0746ebfc204c955f932e4cb8ed1bc88a74f1472a23278fea762cc52a31696",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.Tricent",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/Tricent.aaxplugin",
+        "version": "1.1.4"
+      }
+    ],
+    "version": "1.1.4"
+  },
+  "tricent_1_1_4_macclap": {
+    "license": "license.rtf",
+    "product": "tricent",
+    "sha256": "f7fd02e60b616f336c0ba79bfe14010fbb80e7d0642e7b5b501e38b7d62a7ed7",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.Tricent",
+        "path": "/Library/Audio/Plug-Ins/CLAP/Tricent.clap",
+        "version": "1.1.4"
+      }
+    ],
+    "version": "1.1.4"
+  },
+  "whispair_1_1_5_N_mac": {
+    "license": "license.rtf",
+    "product": "whispair",
+    "sha256": "6e3b2e2546a38deaa095622d2e5eef56cabddd8039577f04c25f359890f687fa",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.WhispAir",
+        "path": "/Library/Audio/Plug-Ins/Components/WhispAir.component",
+        "version": "1.1.5"
+      },
+      {
+        "identifier": "com.fullbucket.vst.WhispAir",
+        "path": "/Library/Audio/Plug-Ins/VST/WhispAir.vst",
+        "version": "1.1.5"
+      }
+    ],
+    "version": "1.1.5"
+  },
+  "whispair_1_1_5_mac": {
+    "license": "license.rtf",
+    "product": "whispair",
+    "sha256": "23e39f384fe55898a2cb730a8189981faaea6367473770cdd6f02e41886f5c34",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.WhispAir",
+        "path": "/Library/Audio/Plug-Ins/Components/WhispAir.component",
+        "version": "1.1.5"
+      },
+      {
+        "identifier": "de.fullbucket.vst.WhispAir",
+        "path": "/Library/Audio/Plug-Ins/VST/WhispAir.vst",
+        "version": "1.1.5"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.WhispAir",
+        "path": "/Library/Audio/Plug-Ins/VST3/WhispAir.vst3",
+        "version": "1.1.5"
+      }
+    ],
+    "version": "1.1.5"
+  },
+  "whispair_1_1_5_macaax": {
+    "license": "license.rtf",
+    "product": "whispair",
+    "sha256": "f89e3100afb8629fdbd496d5d2eb7acbe4354f1cb816bcefbc8ca4c9934a30c4",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.WhispAir",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/WhispAir.aaxplugin",
+        "version": "1.1.5"
+      }
+    ],
+    "version": "1.1.5"
+  },
+  "whispair_1_1_5_macclap": {
+    "license": "license.rtf",
+    "product": "whispair",
+    "sha256": "faa37748143f504528aff720a374d48240942a0cc7217b903ab1f8ded79ee2f7",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.WhispAir",
+        "path": "/Library/Audio/Plug-Ins/CLAP/WhispAir.clap",
+        "version": "1.1.5"
+      }
+    ],
+    "version": "1.1.5"
+  }
+}

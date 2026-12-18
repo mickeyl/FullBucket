@@ -10,6 +10,23 @@ struct DownloaderApp: App {
         }
         .defaultSize(width: 920, height: 760)
         .windowStyle(.hiddenTitleBar)
+        .commands {
+            CommandGroup(replacing: .appInfo) {
+                Button("Über Full Bucket Downloader") {
+                    let text = NSMutableAttributedString(string: "Dies ist ein inoffizieller Installer, der von Björn Arlt (fullbucket.de) nicht unterstützt wird. Bitte wende Dich bei Problemen an mickeyl und/oder eröffne ein GitHub-Ticket.")
+                    let range = NSRange(location: 0, length: text.length)
+                    let style = NSMutableParagraphStyle()
+                    style.alignment = .center
+                    text.addAttributes([.paragraphStyle: style, .font: NSFont.systemFont(ofSize: 12),
+                                        .foregroundColor: NSColor.labelColor], range: range)
+                    for (label, url) in [("mickeyl", "https://github.com/mickeyl"),
+                                         ("GitHub-Ticket", "https://github.com/mickeyl/FullBucket/issues/new")] {
+                        text.addAttribute(.link, value: url, range: (text.string as NSString).range(of: label))
+                    }
+                    NSApp.orderFrontStandardAboutPanel(options: [.credits: text])
+                }
+            }
+        }
         Settings {
             Form {
                 VariantPicker()
@@ -62,6 +79,7 @@ struct LibraryView: View {
         }
         let available = Set(rows.filter { $0.packages[variant] != nil }.map(\.id))
         let batch = model.products.filter { selected.contains($0.id) && $0.packages[variant] != nil }
+        @Bindable var library = model
         VStack(spacing: 0) {
             header
             HStack {
@@ -107,24 +125,36 @@ struct LibraryView: View {
                     ProgressView().controlSize(.small)
                     Text(model.active)
                     Spacer()
-                    Button("Abbrechen") { model.job?.cancel() }
+                    if !model.installing { Button("Abbrechen") { model.job?.cancel() } }
                 } else {
-                    if tab == .updates && !available.isEmpty {
-                        Button("Updates laden") { model.load(rows, variant: variant) }.disabled(model.busy)
-                    }
                     Button("Alle sichtbaren auswählen") { selected.formUnion(available) }.disabled(available.isEmpty)
                     Button("Auswahl aufheben") { selected.removeAll() }.disabled(selected.isEmpty)
                     Spacer()
-                    Button(batch.count == 1 ? "1 Paket laden" : "\(batch.count) Pakete laden", systemImage: "arrow.down.circle.fill") {
-                        model.load(batch, variant: variant)
-                    }.buttonStyle(.borderedProminent).tint(mint).foregroundStyle(.black)
-                        .disabled(batch.isEmpty || model.busy)
+                    let updates = rows.filter { matches($0, .updates) }
+                    let targets = batch.isEmpty ? updates : batch
+                    Menu {
+                        Button("Nur laden") { model.load(targets, variant: variant) }
+                    } label: {
+                        Text(batch.isEmpty ? "Updates installieren (\(updates.count))" : "Auswahl installieren (\(batch.count))")
+                    } primaryAction: {
+                        model.prepare(targets, variant: variant)
+                    }
+                    .fixedSize().disabled(targets.isEmpty || model.busy)
                 }
                 Button("Downloads", systemImage: "folder") { model.showFolder() }.labelStyle(.iconOnly)
             }.padding(18)
         }
         .background(Color(red: 0.076, green: 0.083, blue: 0.10))
         .tint(mint)
+        .sheet(item: $library.review) { review in
+            ReviewView(review: review) {
+                review.cleanUp()
+                model.review = nil
+                model.summary = "Installation abgebrochen"
+            } install: {
+                model.install(review)
+            }
+        }
         .task { await model.refresh(force: false) }
         .onChange(of: variant) { selected.removeAll() }
         .onChange(of: phase) { if phase == .active { Task { await model.scan() } } }
@@ -139,7 +169,7 @@ struct LibraryView: View {
             }
             Spacer()
             VStack(alignment: .trailing) {
-                VariantPicker().frame(width: 230)
+                VariantPicker().disabled(model.busy).frame(width: 230)
                 Text(variant.description).font(.caption).foregroundStyle(.secondary)
             }
             if model.checking {
@@ -172,7 +202,7 @@ struct LibraryView: View {
                     if package?.beta == true { Text("BETA").foregroundStyle(gold).font(.caption.bold()) }
                 }
                 if let package {
-                    Text(update || status?.state == .current ? package.formats : "v\(package.version)   ·   \(package.formats)").foregroundStyle(.secondary).monospacedDigit()
+                    Text(update || status?.state == .current ? package.formats : "v\(package.installedVersion)   ·   \(package.formats)").foregroundStyle(.secondary).monospacedDigit()
                     if let error = model.errors[package.key] { Text(error).font(.caption).foregroundStyle(gold) }
                 } else {
                     Text(item.packages.isEmpty ? "Abruf fehlgeschlagen" : "Variante nicht verfügbar").foregroundStyle(.secondary)
@@ -198,11 +228,20 @@ struct LibraryView: View {
                         NSWorkspace.shared.activateFileViewerSelecting([file])
                     }.labelStyle(.iconOnly).buttonStyle(.plain).foregroundStyle(mint)
                 }
-                Button(update ? "Update laden" : "Laden", systemImage: "arrow.down") {
-                    model.load([item], variant: variant)
-                }
-                    .frame(width: 128, alignment: .trailing)
+                if PackagePin.bundled[package.key] == nil {
+                    Button("Nur laden") { model.load([item], variant: variant) }
+                        .disabled(model.busy)
+                } else {
+                    Menu {
+                        Button("Nur laden") { model.load([item], variant: variant) }
+                    } label: {
+                        Text(update ? "Update" : "Installieren")
+                    } primaryAction: {
+                        model.prepare([item], variant: variant)
+                    }
+                    .frame(width: 128)
                     .disabled(model.busy)
+                }
             }
         }.padding(.vertical, 11)
     }

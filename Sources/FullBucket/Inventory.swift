@@ -39,13 +39,15 @@ struct Inventory {
     }
 
     func status(_ item: Product, _ variant: Variant) -> VersionStatus? {
-        let aliases = ["ragnarok": "ragnarok2", "deputy": "deputymkii", "tricent": "tricentmkiii",
+        let aliases = ["deputy": "deputymkii", "tricent": "tricentmkiii",
                        "grainstrain": "grain", "fbdelay": "fbbrigade"]
-        let names = [item.id, Self.normalize(item.name), aliases[item.id]].compactMap { $0 }
+        // Ragnarök 1 and 2 can coexist. Updating 2 never replaces the older product.
+        let names = item.id == "ragnarok" ? ["ragnarok2"] :
+            [item.id, Self.normalize(item.name), aliases[item.id]].compactMap { $0 }
         let local = names.reduce(into: Set<String>()) { result, name in
             result.formUnion(versions[variant]?[name] ?? [])
         }
-        return VersionStatus(local: local, target: item.packages[variant]?.version)
+        return VersionStatus(local: local, target: item.packages[variant]?.installedVersion)
     }
 }
 

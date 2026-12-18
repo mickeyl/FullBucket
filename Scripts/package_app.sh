@@ -12,7 +12,7 @@ contents="$work/FullBucket.app/Contents"
 res="$contents/Resources"
 mkdir -p "$contents/MacOS" "$res" "$work/AppIcon.iconset"
 cp "$bin/FullBucket" "$contents/MacOS/"
-cp Catalog.json "$res/"
+cp Catalog.json PackagePins.json "$res/"
 cp LICENSE "$res/"
 magick -size 1024x1024 xc:none -fill '#17252f' -draw 'roundrectangle 76,76 948,948 204,204' \
     -fill none -stroke '#69e4c8' -strokewidth 54 \
@@ -35,8 +35,8 @@ cat > "$contents/Info.plist" <<'PLIST'
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundleDevelopmentRegion</key><string>de</string>
-<key>CFBundleShortVersionString</key><string>0.1.1</string>
-<key>CFBundleVersion</key><string>2</string>
+<key>CFBundleShortVersionString</key><string>0.2.0</string>
+<key>CFBundleVersion</key><string>3</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>LSFileQuarantineEnabled</key><true/>
 <key>NSDownloadsFolderUsageDescription</key><string>Speichert ausgewählte Plug-in-Pakete im Ordner „Full Bucket Music“.</string>

@@ -11,13 +11,17 @@ extension Site {
               response.url?.lastPathComponent == package.filename else { throw Failure.package }
         try validate(temp, length: response.expectedContentLength)
         try Task.checkCancellation()
+        try quarantine(temp)
+        return try store(temp, named: package.filename, in: folder)
+    }
+
+    static func quarantine(_ temp: URL) throws {
         // Preserve the usual macOS Internet download check even outside an app bundle.
         let quarantine = "0083;" + String(Int(Date().timeIntervalSince1970), radix: 16) + ";FullBucket;" + UUID().uuidString
         let status = quarantine.withCString { bytes in
             setxattr(temp.path, "com.apple.quarantine", bytes, strlen(bytes), 0, 0)
         }
         guard status == 0 else { throw POSIXError(.EIO) }
-        return try store(temp, named: package.filename, in: folder)
     }
 
     static func validate(_ url: URL, length: Int64) throws {

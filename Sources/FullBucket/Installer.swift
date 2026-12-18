@@ -1,0 +1,177 @@
+import AppKit
+import CryptoKit
+
+struct PackagePin: Decodable, Sendable {
+    struct Target: Decodable, Sendable {
+        let path: String
+        let identifier: String
+        let version: String
+
+        func matches(root: URL) -> Bool {
+            let url = root.appending(path: path).appending(path: "Contents/Info.plist")
+            guard let info = NSDictionary(contentsOf: url) else { return false }
+            return info["CFBundleIdentifier"] as? String == identifier &&
+                info["CFBundleShortVersionString"] as? String == version
+        }
+    }
+
+    let product: String
+    let version: String
+    let sha256: String
+    let license: String
+    let targets: [Target]
+
+    static let bundled: [String: PackagePin] = {
+        guard let url = Bundle.main.url(forResource: "PackagePins", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let pins = try? JSONDecoder().decode([String: PackagePin].self, from: data) else { return [:] }
+        return pins
+    }()
+
+    var primaryVersion: String { targets.first?.version ?? version }
+
+    func accepts(_ data: Data) -> Bool {
+        SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined() == sha256
+    }
+}
+
+extension PackageInfo {
+    var installedVersion: String { PackagePin.bundled[key]?.primaryVersion ?? version }
+}
+
+struct Prepared: Identifiable, Sendable {
+    let name: String
+    let id: String
+    let file: URL
+    let pin: PackagePin
+    let terms: String
+}
+
+struct Review: Identifiable, Sendable {
+    let id = UUID()
+    let directory: URL
+    let packages: [Prepared]
+    let skipped: [String]
+
+    func cleanUp() { try? FileManager.default.removeItem(at: directory) }
+}
+
+struct InstallError: LocalizedError {
+    let message: String
+    var errorDescription: String? { message }
+    init(_ message: String) { self.message = message }
+}
+
+enum Installer {
+    static func prepare(_ item: Product, package: PackageInfo, pin: PackagePin, source: URL,
+                        directory: URL) async throws -> Prepared {
+        guard pin.product == item.id, pin.version == package.version, !pin.targets.isEmpty,
+              ["license.txt", "license.rtf"].contains(pin.license) else { throw Failure.package }
+        for target in pin.targets {
+            let path = URL(filePath: target.path).appending(path: "Contents/Info.plist")
+            if let info = NSDictionary(contentsOf: path),
+               let installed = info["CFBundleShortVersionString"] as? String,
+               installed.compare(target.version, options: .numeric) == .orderedDescending {
+                throw InstallError("Eine neuere Version ist vorhanden: " + target.path + " (" + installed + ")")
+            }
+        }
+        let bytes = try Data(contentsOf: source)
+        guard pin.accepts(bytes) else {
+            throw InstallError("Die SHA-256-Prüfsumme stimmt nicht mit dem geprüften Paket überein.")
+        }
+        let file = directory.appending(path: UUID().uuidString + ".pkg")
+        try bytes.write(to: file, options: .withoutOverwriting)
+        try Site.quarantine(file)
+        let expanded = directory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: expanded) }
+        _ = try run("/usr/sbin/pkgutil", ["--expand", file.path, expanded.path])
+        let license = try Data(contentsOf: expanded.appending(path: "Resources/en.lproj/" + pin.license))
+        let terms: String?
+        if pin.license == "license.rtf" {
+            terms = NSAttributedString(rtf: license, documentAttributes: nil)?.string
+        } else {
+            terms = String(data: license, encoding: .utf8) ?? String(data: license, encoding: .isoLatin1)
+        }
+        guard let terms, !terms.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            throw InstallError("Lizenz konnte nicht gelesen werden.")
+        }
+        return Prepared(name: item.name, id: package.key, file: file, pin: pin, terms: terms)
+    }
+
+    // Only the generated staging path and a validated digest enter the shell.
+    // Product names, licenses and server-supplied filenames never enter it.
+    static func script(_ packages: [Prepared]) throws -> String {
+        var lines = [#"""
+        set -eu
+        umask 077
+        export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+        unset PERL5LIB PERL5OPT PERLLIB
+        stage=$(/usr/bin/mktemp -d /private/tmp/FullBucket.XXXXXXXX)
+        trap '/bin/rm -rf "$stage"' EXIT
+        cd "$stage"
+        """#]
+        for (index, package) in packages.enumerated() {
+            let path = package.file.path
+            guard path.wholeMatch(of: #/\/private\/tmp\/FullBucket-[A-F0-9-]+\/[A-F0-9-]+\.pkg/#) != nil,
+                  package.pin.sha256.wholeMatch(of: /[0-9a-f]{64}/) != nil else { throw Failure.package }
+            lines.append("""
+            if /bin/cp '\(path)' '\(index).pkg' &&
+               /usr/bin/xattr -p com.apple.quarantine '\(index).pkg' >/dev/null &&
+               echo '\(package.pin.sha256)  \(index).pkg' | /usr/bin/shasum -a 256 -c - >/dev/null
+            then
+                if /usr/sbin/installer -pkg "$stage/\(index).pkg" -target / >'\(index).log' 2>&1
+                then echo '\(index) ok'
+                else echo '\(index) install'
+                fi
+            else echo '\(index) integrity'
+            fi
+            """)
+        }
+        return lines.joined(separator: "\n")
+    }
+
+    static func install(_ packages: [Prepared]) async throws -> [String: String] {
+        let authorization = """
+        on run argv
+            do shell script (item 1 of argv) with administrator privileges with prompt "Full Bucket Downloader: \(packages.count) Pakete nach Prüfsummenabgleich installieren"
+        end run
+        """
+        let output = try run("/usr/bin/osascript", ["-e", authorization, try script(packages)])
+        return verify(packages, output: output, root: URL(filePath: "/"))
+    }
+
+    static func verify(_ packages: [Prepared], output: String, root: URL) -> [String: String] {
+        var errors: [String: String] = [:]
+        let results = Set(output.split(whereSeparator: \.isNewline).map(String.init))
+        for (i, package) in packages.enumerated() {
+            guard results.contains("\(i) ok") else {
+                errors[package.id] = results.contains("\(i) integrity") ? "Dateiprüfung fehlgeschlagen." :
+                    "Installation fehlgeschlagen. Siehe /var/log/install.log."
+                continue
+            }
+            let missing = package.pin.targets.filter { !$0.matches(root: root) }
+            if !missing.isEmpty {
+                errors[package.id] = "Version oder Kennung prüfen: " + missing.map { URL(filePath: $0.path).lastPathComponent }.joined(separator: ", ")
+            }
+        }
+        return errors
+    }
+
+    static func run(_ executable: String, _ arguments: [String]) throws -> String {
+        let process = Process()
+        let pipe = Pipe()
+        process.executableURL = URL(filePath: executable)
+        process.arguments = arguments
+        process.standardOutput = pipe
+        process.standardError = pipe
+        try process.run()
+        let data = pipe.fileHandleForReading.readDataToEndOfFile()
+        process.waitUntilExit()
+        let result = String(decoding: data, as: UTF8.self)
+        guard process.terminationStatus == 0 else {
+            if result.contains("(-128)") { throw CancellationError() }
+            throw InstallError(String(result.prefix(350)))
+        }
+        return result
+    }
+}
