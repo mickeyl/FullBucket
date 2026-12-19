@@ -24,7 +24,15 @@ import Testing
     defer { try? FileManager.default.removeItem(at: folder) }
     let html = try await Site.html(Site.base.appending(path: "fb7999.html"))
     let package = try #require(Catalog.packages(html)[.modern])
-    let output = try await Site.download(package, to: folder)
+    let updates = AsyncStream<Int>.makeStream()
+    let output = try await Site.download(package, to: folder) { updates.continuation.yield($0) }
+    updates.continuation.finish()
+    var last = 0
+    for await percent in updates.stream {
+        #expect(percent >= last && percent <= 100)
+        last = percent
+    }
+    #expect(last == 100)
     #expect(output.lastPathComponent == package.filename)
     #expect(getxattr(output.path, "com.apple.quarantine", nil, 0, 0, 0) > 0)
 }

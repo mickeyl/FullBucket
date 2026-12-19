@@ -121,10 +121,18 @@ struct LibraryView: View {
             }
             Divider()
             HStack(spacing: 14) {
-                if model.job != nil {
-                    ProgressView().controlSize(.small)
-                    Text(model.active)
-                    Spacer()
+                if let progress = model.progress {
+                    VStack(spacing: 5) {
+                        HStack {
+                            Text(progress.label).lineLimit(1).truncationMode(.middle)
+                            Spacer()
+                            Text("\(progress.percent)%").foregroundStyle(mint)
+                        }
+                        .monospacedDigit()
+                        ProgressView(value: Double(progress.units), total: Double(progress.total))
+                            .progressViewStyle(.linear)
+                            .accessibilityLabel(progress.label)
+                    }
                     if !model.installing { Button("Cancel") { model.job?.cancel() } }
                 } else {
                     Button("Select All Visible") { selected.formUnion(available) }.disabled(available.isEmpty)
@@ -142,7 +150,7 @@ struct LibraryView: View {
                     .fixedSize().disabled(targets.isEmpty || model.busy)
                 }
                 Button("Downloads", systemImage: "folder") { model.showFolder() }.labelStyle(.iconOnly)
-            }.padding(18)
+            }.padding(.horizontal, 18).frame(height: 62)
         }
         .background(Color(red: 0.076, green: 0.083, blue: 0.10))
         .tint(mint)

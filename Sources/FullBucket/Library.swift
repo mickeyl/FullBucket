@@ -6,7 +6,7 @@ final class Library {
     var inventory = Inventory(roots: [])
     var checking = false
     var notice = ""
-    var active = ""
+    var progress: BatchProgress?
     var summary = ""
     var saved: [String: URL] = [:]
     var errors: [String: String] = [:]
@@ -46,6 +46,8 @@ final class Library {
 
     func load(_ items: [Product], variant: Variant) {
         guard !busy, !items.isEmpty else { return }
+        let meter = BatchProgress(names: items.map(\.name), phase: .downloading)
+        progress = meter
         job = Task {
             summary = ""
             var completed = 0
@@ -54,15 +56,15 @@ final class Library {
                 let prefix = Task.isCancelled ? "Canceled · " : ""
                 summary = prefix + "\(completed) of \(items.count) downloaded · " + variant.rawValue
                 if !failed.isEmpty { summary += " · Failed: " + failed.joined(separator: ", ") }
-                active = ""
+                progress = nil
                 job = nil
             }
             for (index, item) in items.enumerated() {
                 guard !Task.isCancelled, let package = item.packages[variant] else { break }
-                active = "\(index + 1) of \(items.count) · \(item.name)"
+                meter.begin(index, phase: .downloading)
                 errors[package.key] = nil
                 do {
-                    saved[package.key] = try await Site.download(package, to: folder)
+                    saved[package.key] = try await Site.download(package, to: folder, progress: meter.downloadCallback(for: index))
                     completed += 1
                 } catch {
                     if Task.isCancelled { break }
@@ -75,8 +77,10 @@ final class Library {
 
     func prepare(_ items: [Product], variant: Variant) {
         guard !busy, !items.isEmpty else { return }
+        let meter = BatchProgress(names: items.map(\.name), phase: .checking)
+        progress = meter
         job = Task {
-            defer { active = ""; job = nil }
+            defer { progress = nil; job = nil }
             summary = ""
             let directory = URL(filePath: "/private/tmp/FullBucket-" + UUID().uuidString)
             do {
@@ -87,7 +91,7 @@ final class Library {
             var skipped = [String]()
             for (index, item) in items.enumerated() {
                 guard !Task.isCancelled, let package = item.packages[variant] else { break }
-                active = "Checking \(index + 1) of \(items.count) · \(item.name)"
+                meter.begin(index, phase: .checking)
                 errors[package.key] = nil
                 do {
                     guard let pin = PackagePin.bundled[package.key], pin.product == item.id, pin.version == package.version else {
@@ -98,7 +102,9 @@ final class Library {
                     if FileManager.default.fileExists(atPath: candidate.path) {
                         source = candidate
                     } else {
-                        source = try await Site.download(package, to: folder)
+                        meter.begin(index, phase: .downloading)
+                        source = try await Site.download(package, to: folder, progress: meter.downloadCallback(for: index))
+                        meter.begin(index, phase: .checking)
                     }
                     saved[package.key] = source
                     packages.append(try await Installer.prepare(item, package: package, pin: pin, source: source, directory: directory))
@@ -122,11 +128,15 @@ final class Library {
         guard review?.id == batch.id, job == nil else { return }
         review = nil
         installing = true
-        active = batch.packages.count == 1 ? "Installing " + batch.packages[0].name : "Installing \(batch.packages.count) packages"
+        let meter = BatchProgress(names: batch.packages.map(\.name), phase: .waiting)
+        progress = meter
         job = Task {
-            defer { batch.cleanUp(); installing = false; active = ""; job = nil }
+            defer { batch.cleanUp(); installing = false; progress = nil; job = nil }
             do {
-                let failures = try await Installer.install(batch.packages)
+                let failures = try await Installer.install(batch.packages) { value in
+                    meter.installationAdvanced(to: value)
+                }
+                meter.finish()
                 errors.merge(failures) { _, latest in latest }
                 let names = batch.packages.filter { failures[$0.id] != nil }.map(\.name)
                 summary = "\(batch.packages.count - failures.count) of \(batch.packages.count) installed and verified"

@@ -82,3 +82,44 @@ private func read<T: Decodable>(_ name: String, as type: T.Type) throws -> T {
         }
     }
 }
+
+@Test @MainActor func packageProgressIsMonotonic() {
+    let meter = BatchProgress(names: ["One", "Two", "Three"], phase: .waiting)
+    #expect(meter.percent == 0)
+    meter.installationAdvanced(to: 0)
+    #expect(meter.label == "Installing 1 of 3 · One")
+    meter.installationAdvanced(to: 150)
+    #expect(meter.label == "Installing 2 of 3 · Two")
+    #expect(meter.percent == 50)
+    meter.installationAdvanced(to: 90)
+    meter.installationAdvanced(to: 9999)
+    #expect(meter.percent == 50)
+    meter.finish()
+    #expect(meter.percent == 100)
+}
+
+@Test @MainActor func installerReportsBeforeExit() async throws {
+    let folder = URL(filePath: "/private/tmp/FullBucket-" + UUID().uuidString)
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let file = folder.appending(path: UUID().uuidString + ".pkg")
+    let data = Data("fixture".utf8)
+    try data.write(to: file)
+    try Site.quarantine(file)
+    let digest = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+    let pin = PackagePin(product: "test", version: "1", sha256: digest, license: "license.txt", targets: [])
+    let item = Prepared(name: "Fixture", id: "fixture", file: file, pin: pin, terms: "Terms")
+    let channel = InstallationChannel()
+    let meter = BatchProgress(names: ["Fixture"], phase: .waiting)
+    let token = try channel.observe { meter.installationAdvanced(to: $0) }
+    defer { InstallationChannel.stop(token) }
+    let script = try Installer.script([item], channel: channel)
+        .replacing("/usr/sbin/installer -pkg \"$stage/0.pkg\" -target / -verboseR",
+                   with: "(echo 'installer:%42.750000'; /bin/sleep 0.4; exit 1)")
+    try #require(!script.contains("/usr/sbin/installer"))
+    let output = try await Task.detached {
+        try Installer.run("/usr/bin/osascript", ["-e", "on run argv\n do shell script (item 1 of argv)\nend run", script])
+    }.value
+    #expect(meter.percent == 42)
+    #expect(output.contains("0 install"))
+}

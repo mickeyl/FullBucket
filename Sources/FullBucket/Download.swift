@@ -1,18 +1,25 @@
 import Foundation
 
 extension Site {
-    static func download(_ package: PackageInfo, to folder: URL) async throws -> URL {
+    static func download(_ package: PackageInfo, to folder: URL, progress: (@Sendable (Int) -> Void)? = nil) async throws -> URL {
         let manager = FileManager.default
         try manager.createDirectory(at: folder, withIntermediateDirectories: true)
-        let (temp, response) = try await session.download(from: package.url)
-        defer { try? manager.removeItem(at: temp) }
-        guard allowed(response.url) else { throw Failure.origin }
-        guard (response as? HTTPURLResponse)?.statusCode == 200,
-              response.url?.lastPathComponent == package.filename else { throw Failure.package }
-        try validate(temp, length: response.expectedContentLength)
+        let (results, continuation) = AsyncThrowingStream<URL, Error>.makeStream()
+        let delegate = Site(progress: progress, result: continuation) { temp, response in
+            guard allowed(response.url) else { throw Failure.origin }
+            guard (response as? HTTPURLResponse)?.statusCode == 200,
+                  response.url?.lastPathComponent == package.filename else { throw Failure.package }
+            try validate(temp, length: response.expectedContentLength)
+            try quarantine(temp)
+            return try store(temp, named: package.filename, in: folder)
+        }
+        let transfer = URLSession(configuration: .ephemeral, delegate: delegate, delegateQueue: nil)
+        defer { transfer.invalidateAndCancel() }
         try Task.checkCancellation()
-        try quarantine(temp)
-        return try store(temp, named: package.filename, in: folder)
+        transfer.downloadTask(with: package.url).resume()
+        var iterator = results.makeAsyncIterator()
+        guard let output = try await iterator.next() else { throw CancellationError() }
+        return output
     }
 
     static func quarantine(_ temp: URL) throws {

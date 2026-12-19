@@ -84,7 +84,43 @@ enum Failure: LocalizedError {
     }
 }
 
-final class Site: NSObject, URLSessionTaskDelegate {
+final class Site: NSObject, URLSessionDownloadDelegate {
+    private let progress: (@Sendable (Int) -> Void)?
+
+    private let completion: (@Sendable (URL, URLResponse) throws -> URL)?
+    private let result: AsyncThrowingStream<URL, Error>.Continuation?
+
+    init(progress: (@Sendable (Int) -> Void)? = nil,
+         result: AsyncThrowingStream<URL, Error>.Continuation? = nil,
+         completion: (@Sendable (URL, URLResponse) throws -> URL)? = nil) {
+        self.result = result
+        self.completion = completion
+        self.progress = progress
+    }
+
+    func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask,
+                    didWriteData bytesWritten: Int64, totalBytesWritten: Int64,
+                    totalBytesExpectedToWrite expected: Int64) {
+        guard expected > 0 else { return }
+        let value = Int(min(1, Double(totalBytesWritten) / Double(expected)) * 100)
+        let previous = Int(min(1, Double(totalBytesWritten - bytesWritten) / Double(expected)) * 100)
+        if value > previous { progress?(value) }
+    }
+
+    func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask,
+                    didFinishDownloadingTo location: URL) {
+        do {
+            guard let response = downloadTask.response, let completion else { throw Failure.package }
+            // Foundation removes the temporary file when this callback returns.
+            result?.yield(try completion(location, response))
+            result?.finish()
+        } catch { result?.finish(throwing: error) }
+    }
+
+    func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
+        if let error { result?.finish(throwing: error) }
+    }
+
     static let base = URL(string: "https://fullbucket.de/music/")!
     static let session = URLSession(configuration: .ephemeral, delegate: Site(), delegateQueue: nil)
 

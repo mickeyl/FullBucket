@@ -100,9 +100,28 @@ enum Installer {
 
     // Only the generated staging path and a validated digest enter the shell.
     // Product names, licenses and server-supplied filenames never enter it.
-    static func script(_ packages: [Prepared]) throws -> String {
+    static func script(_ packages: [Prepared], channel: InstallationChannel = InstallationChannel()) throws -> String {
         var lines = [#"""
         set -eu
+        set -o pipefail
+        channel='\#(channel.name)'
+        report() {
+            /usr/bin/notifyutil -z 0 -s "$channel" "$1" -p "$channel" >/dev/null 2>&1 || :
+        }
+        report_percentages() {
+            last=0
+            while IFS= read -r line; do
+                case "$line" in
+                    installer:%*) percent=${line#installer:%}; percent=${percent%%.*} ;;
+                    *) continue ;;
+                esac
+                case "$percent" in ''|*[!0-9]*) continue ;; esac
+                if [ "$percent" -gt "$last" ] && [ "$percent" -lt 100 ]; then
+                    report "$(($1 + percent))"
+                    last=$percent
+                fi
+            done
+        }
         umask 077
         export PATH=/usr/bin:/bin:/usr/sbin:/sbin
         unset PERL5LIB PERL5OPT PERLLIB
@@ -115,11 +134,12 @@ enum Installer {
             guard path.wholeMatch(of: #/\/private\/tmp\/FullBucket-[A-F0-9-]+\/[A-F0-9-]+\.pkg/#) != nil,
                   package.pin.sha256.wholeMatch(of: /[0-9a-f]{64}/) != nil else { throw Failure.package }
             lines.append("""
+            report '\(index * 100)'
             if /bin/cp '\(path)' '\(index).pkg' &&
                /usr/bin/xattr -p com.apple.quarantine '\(index).pkg' >/dev/null &&
                echo '\(package.pin.sha256)  \(index).pkg' | /usr/bin/shasum -a 256 -c - >/dev/null
             then
-                if /usr/sbin/installer -pkg "$stage/\(index).pkg" -target / >'\(index).log' 2>&1
+                if /usr/sbin/installer -pkg "$stage/\(index).pkg" -target / -verboseR 2>&1 | report_percentages '\(index * 100)'
                 then echo '\(index) ok'
                 else echo '\(index) install'
                 fi
@@ -130,13 +150,17 @@ enum Installer {
         return lines.joined(separator: "\n")
     }
 
-    static func install(_ packages: [Prepared]) async throws -> [String: String] {
+    static func install(_ packages: [Prepared],
+                        progress: @escaping @MainActor @Sendable (Int) -> Void) async throws -> [String: String] {
+        let channel = InstallationChannel()
+        let token = try channel.observe(progress)
+        defer { InstallationChannel.stop(token) }
         let authorization = """
         on run argv
             do shell script (item 1 of argv) with administrator privileges with prompt "Full Bucket Downloader needs your permission to install the selected packages."
         end run
         """
-        let output = try run("/usr/bin/osascript", ["-e", authorization, try script(packages)])
+        let output = try run("/usr/bin/osascript", ["-e", authorization, try script(packages, channel: channel)])
         return verify(packages, output: output, root: URL(filePath: "/"))
     }
 
