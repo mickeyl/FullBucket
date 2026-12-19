@@ -12,6 +12,8 @@ contents="$work/FullBucket.app/Contents"
 res="$contents/Resources"
 mkdir -p "$contents/MacOS" "$res" "$work/AppIcon.iconset"
 cp "$bin/FullBucket" "$contents/MacOS/"
+# Remove local source and object paths before signing the distribution binary.
+strip -S -x "$contents/MacOS/FullBucket"
 cp Catalog.json PackagePins.json "$res/"
 cp LICENSE "$res/"
 magick -size 1024x1024 xc:none -fill '#17252f' -draw 'roundrectangle 76,76 948,948 204,204' \

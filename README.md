@@ -4,6 +4,8 @@ I’m a big fan of [Björn Arlt’s plug-ins](https://www.fullbucket.de/music/vs
 
 So I built a more convenient way to install and update Full Bucket Music plug-ins, at least on macOS. Full Bucket Downloader shows what’s installed, which updates are available, and exactly which version you’ll get. You can install a whole batch with one administrator prompt.
 
+[**Download the macOS installer**](https://github.com/mickeyl/FullBucket/releases/latest) for macOS 14 or later (Apple silicon and Intel). Download the `.pkg` under **Assets** and open it to install Full Bucket Downloader in Applications.
+
 ![Full Bucket Downloader showing installed plug-ins and available updates on macOS](Documentation/FullBucket.png)
 
 *The screenshot shows an earlier German build. The current app is in English.*
@@ -43,4 +45,4 @@ Save original packages in a local directory as `<key>.pkg`, using each package�
 
 ## License
 
-The source code is licensed under the [GNU General Public License, version 3](LICENSE) (SPDX `GPL-3.0-only`). This license does not cover Full Bucket Music plug-ins or their artwork.
+The source code is licensed under the [GNU General Public License, version 3](LICENSE) (SPDX `GPL-3.0-only`). The downloader contains no Full Bucket Music plug-ins. It fetches packages and thumbnails from [Full Bucket Music](https://www.fullbucket.de/music/vst.html). The plug-ins are subject to their own license terms. Their names and artwork, including the plug-in interfaces shown in the screenshot, remain the property of their respective owners and are outside the scope of this GPL license.
