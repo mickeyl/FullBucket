@@ -2,15 +2,25 @@ import SwiftUI
 
 @main
 struct DownloaderApp: App {
+    private let updates = AppUpdates()
+
+    init() {
+        _ = updates.updater
+    }
+
     var body: some Scene {
         Window("Full Bucket Downloader", id: "library") {
-            LibraryView()
+            LibraryView(model: updates.library)
                 .frame(minWidth: 790, minHeight: 540)
                 .preferredColorScheme(.dark)
         }
         .defaultSize(width: 920, height: 760)
         .windowStyle(.hiddenTitleBar)
         .commands {
+            CommandGroup(after: .appInfo) {
+                UpdateCommand(updater: updates.updater)
+                    .disabled(updates.library.job != nil || updates.library.review != nil)
+            }
             CommandGroup(replacing: .appInfo) {
                 Button("About Full Bucket Downloader") {
                     let text = NSMutableAttributedString(string: "This is an unofficial installer. Björn Arlt (fullbucket.de) does not provide support for it. If you have trouble, contact mickeyl or open a GitHub issue.")
@@ -29,6 +39,7 @@ struct DownloaderApp: App {
         }
         Settings {
             Form {
+                UpdateSettings(updater: updates.updater)
                 VariantPicker()
                 Text("This setting applies to all downloads. Unavailable variants are skipped. SequencAir includes a standalone app in place of the Audio Unit.")
                     .foregroundStyle(.secondary)
@@ -57,7 +68,7 @@ private let mint = Color(red: 0.39, green: 0.89, blue: 0.79)
 private let gold = Color(red: 1, green: 0.76, blue: 0.45)
 
 struct LibraryView: View {
-    @State private var model = Library()
+    let model: Library
     @State private var tab = Tab.all
     @State private var query = ""
     @State private var selected = Set<String>()
