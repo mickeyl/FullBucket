@@ -124,7 +124,7 @@ final class Library {
         }
     }
 
-    func install(_ batch: Review) {
+    func install(_ batch: Review, onInstalled: @escaping ([String]) -> Void) {
         guard review?.id == batch.id, job == nil else { return }
         review = nil
         installing = true
@@ -137,6 +137,7 @@ final class Library {
                     meter.installationAdvanced(to: value)
                 }
                 meter.finish()
+                onInstalled(batch.packages.compactMap { failures[$0.id] == nil ? $0.pin.product : nil })
                 errors.merge(failures) { _, latest in latest }
                 let names = batch.packages.filter { failures[$0.id] != nil }.map(\.name)
                 summary = "\(batch.packages.count - failures.count) of \(batch.packages.count) installed and verified"

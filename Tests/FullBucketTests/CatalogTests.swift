@@ -98,7 +98,11 @@ import Testing
     #expect(inventory.status(product, .clap) == nil)
     product.packages[.modern] = PackageInfo(key: "fb7999_1_1_7_mac", version: "1.1.7", formats: "VST2/VST3/AU", beta: false)
     product.packages[.legacy] = PackageInfo(key: "fb7999_1_0_3_N_mac", version: "1.0.3", formats: "VST2/AU", beta: false)
-    #expect(inventory.status(product, .modern)?.state == .current)
+    let current = try #require(inventory.status(product, .modern))
+    #expect(current.state == .current)
+    #expect(current.canOpen && current.application == nil)
+    #expect(current.plugins.map(\.lastPathComponent) == ["FB7999.vst3"])
+    #expect(inventory.status(product, .legacy)?.canOpen == false)
     #expect(inventory.status(product, .legacy)?.versionText == "1.0.2 → 1.0.3")
 }
 
@@ -114,4 +118,27 @@ import Testing
     #expect(VersionStatus(local: ["1.1.8"], target: "1.1.7")?.state == .newer)
     #expect(VersionStatus(local: ["1.1.5"], target: nil)?.state == .unavailable)
     #expect(VersionStatus(local: [], target: "1.1.7") == nil)
+}
+
+@Test func standaloneRequiresMatchingBundle() throws {
+    let root = URL.temporaryDirectory.appending(path: UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: root) }
+    let target = PackagePin.Target(path: "/Applications/SequencAir.app", identifier: "de.fullbucket.app.SequencAir", version: "1.2.1")
+    let pin = PackagePin(product: "sequencair", version: target.version, sha256: "", license: "", targets: [target])
+    var item = Product(id: pin.product, name: "SequencAir", version: pin.version, image: "", prototype: false)
+    item.packages[.modern] = PackageInfo(key: "test", version: pin.version, formats: "VST3/App", beta: false)
+    func write(_ path: String, _ id: String) throws {
+        let dir = root.appending(path: path).appending(path: "Contents")
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let info = ["CFBundleIdentifier": id, "CFBundleShortVersionString": target.version]
+        try PropertyListEncoder().encode(info).write(to: dir.appending(path: "Info.plist"))
+    }
+    func scan() -> VersionStatus? {
+        Inventory(roots: [root], applicationRoot: root, pins: ["test": pin]).status(item, .modern)
+    }
+    try write("Audio/Plug-Ins/VST3/SequencAir.vst3", "de.fullbucket.vst3.SequencAir")
+    try write(target.path, "com.fullbucket.standalone.SequencAir")
+    #expect(scan()?.application == nil)
+    try write(target.path, target.identifier)
+    #expect(scan()?.application?.lastPathComponent == "SequencAir.app")
 }

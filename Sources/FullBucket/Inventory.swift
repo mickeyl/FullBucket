@@ -1,16 +1,27 @@
 import Foundation
 
 struct Inventory {
-    private var versions: [Variant: [String: Set<String>]] = [:]
+    private var files: [Variant: [String: [URL: String]]] = [:]
+    private var applications: [String: URL] = [:]
 
-    init(roots: [URL] = [URL.libraryDirectory, URL(filePath: "/Library")]) {
+    init(roots: [URL] = [URL.libraryDirectory, URL(filePath: "/Library")],
+         applicationRoot: URL = URL(filePath: "/"), pins: [String: PackagePin] = PackagePin.bundled) {
+        for (key, pin) in pins {
+            for target in pin.targets where target.path.hasSuffix(".app") {
+                let app = applicationRoot.appending(path: target.path)
+                if let info = NSDictionary(contentsOf: app.appending(path: "Contents/Info.plist")),
+                   info["CFBundleIdentifier"] as? String == target.identifier {
+                    applications[key] = app
+                }
+            }
+        }
         let directories = ["Audio/Plug-Ins/VST3", "Audio/Plug-Ins/Components", "Audio/Plug-Ins/VST",
                            "Audio/Plug-Ins/CLAP", "Application Support/Avid/Audio/Plug-Ins"]
         for root in roots {
             for directory in directories {
                 let folder = root.appending(path: directory)
-                let files = try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
-                for file in files ?? [] {
+                let entries = try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
+                for file in entries ?? [] {
                     guard let info = NSDictionary(contentsOf: file.appending(path: "Contents/Info.plist")),
                           let identifier = (info["CFBundleIdentifier"] as? String)?.lowercased(),
                           identifier.hasPrefix("de.fullbucket.") || identifier.hasPrefix("com.fullbucket."),
@@ -26,7 +37,7 @@ struct Inventory {
                     let name = file.deletingPathExtension().lastPathComponent
                     for alias in [name, info["CFBundleName"] as? String, identifier.components(separatedBy: ".").last].compactMap({ $0 }) {
                         let key = Self.normalize(alias)
-                        versions[variant, default: [:]][key, default: []].insert(version)
+                        files[variant, default: [:]][key, default: [:]][file] = version
                     }
                 }
             }
@@ -44,10 +55,14 @@ struct Inventory {
         // Ragnarök 1 and 2 can coexist. Updating 2 never replaces the older product.
         let names = item.id == "ragnarok" ? ["ragnarok2"] :
             [item.id, Self.normalize(item.name), aliases[item.id]].compactMap { $0 }
-        let local = names.reduce(into: Set<String>()) { result, name in
-            result.formUnion(versions[variant]?[name] ?? [])
+        var local = [URL: String]()
+        for name in names {
+            if let matches = files[variant]?[name] { local.merge(matches) { first, _ in first } }
         }
-        return VersionStatus(local: local, target: item.packages[variant]?.installedVersion)
+        let package = item.packages[variant]
+        return VersionStatus(local: Set(local.values), target: package?.installedVersion,
+                             application: package.flatMap { applications[$0.key] },
+                             plugins: local.keys.sorted { $0.path < $1.path })
     }
 }
 
@@ -58,7 +73,14 @@ struct VersionStatus {
     let versions: [String]
     let versionText: String
 
-    init?(local: Set<String>, target: String?) {
+    let application: URL?
+    let plugins: [URL]
+
+    var canOpen: Bool { state == .current || state == .newer }
+
+    init?(local: Set<String>, target: String?, application: URL? = nil, plugins: [URL] = []) {
+        self.application = application
+        self.plugins = plugins
         versions = local.sorted { $0.compare($1, options: .numeric) == .orderedAscending }
         guard let oldest = versions.first else { return nil }
         guard let target else {

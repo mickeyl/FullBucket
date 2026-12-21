@@ -160,7 +160,7 @@ struct LibraryView: View {
                 model.review = nil
                 model.summary = "Installation canceled"
             } install: {
-                model.install(review)
+                model.install(review) { selected.subtract($0) }
             }
         }
         .task { await model.refresh(force: false) }
@@ -242,7 +242,26 @@ struct LibraryView: View {
             .frame(width: 18)
             ZStack {
                 if let package {
-                    if PackagePin.bundled[package.key] == nil {
+                    if let status, status.canOpen {
+                        Menu {
+                            if PackagePin.bundled[package.key] != nil {
+                                Button(status.state == .newer ? "Install Older Version…" : "Reinstall…") {
+                                    model.prepare([item], variant: variant)
+                                }
+                            }
+                            Button("Download Only") { model.load([item], variant: variant) }
+                        } label: {
+                            Text(status.application == nil ? "Show in Finder" : "Open")
+                        } primaryAction: {
+                            if let app = status.application {
+                                if !NSWorkspace.shared.open(app) {
+                                    model.notice = "Couldn’t open " + item.name
+                                }
+                            } else {
+                                NSWorkspace.shared.activateFileViewerSelecting(status.plugins)
+                            }
+                        }
+                    } else if PackagePin.bundled[package.key] == nil {
                         Button("Download Only") { model.load([item], variant: variant) }
                     } else {
                         Menu {
