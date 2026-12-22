@@ -52,7 +52,17 @@ struct Review: Identifiable, Sendable {
     let id = UUID()
     let directory: URL
     let packages: [Prepared]
-    let skipped: [String]
+    let skipped: [Download]
+
+    var skippedNames: String { skipped.map(\.name).joined(separator: ", ") }
+
+    func completedProducts(failures: [String: String]) -> Set<String> {
+        var incomplete = Set(skipped.map(\.item.id))
+        for package in packages where failures[package.id] != nil {
+            incomplete.insert(package.pin.product)
+        }
+        return Set(packages.map(\.pin.product)).subtracting(incomplete)
+    }
 
     func cleanUp() { try? FileManager.default.removeItem(at: directory) }
 }

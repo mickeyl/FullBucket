@@ -212,7 +212,11 @@ struct LibraryView: View {
                 }
                 if let package {
                     Text(update || status?.state == .current ? label : "v\(package.installedVersion)   ·   \(label)").foregroundStyle(.secondary).monospacedDigit()
-                    ForEach(downloads.compactMap { model.errors[$0.package.key] }, id: \.self) { Text($0).font(.caption).foregroundStyle(gold) }
+                    ForEach(downloads, id: \.package.key) { download in
+                        if let error = model.errors[download.package.key] {
+                            Text(download.label + " · " + error).font(.caption).foregroundStyle(gold)
+                        }
+                    }
                 } else {
                     Text(item.packages.isEmpty ? "Couldn’t load package details" : "Selected formats unavailable").foregroundStyle(.secondary)
                 }

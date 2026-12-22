@@ -132,3 +132,21 @@ func installerHonorsChoices(formats: Formats) async throws {
         }
     }
 }
+
+@Test func partialInstallationKeepsProductSelected() throws {
+    let folder = URL.temporaryDirectory.appending(path: UUID().uuidString)
+    let pins = try read("PackagePins.json", as: [String: PackagePin].self)
+    let products = try read("Catalog.json", as: [Product].self)
+    let item = try #require(products.first { $0.id == "blooo" })
+    let downloads = item.downloads([.vst3, .clap], pins: pins)
+    try #require(downloads.count == 2)
+    let packages = try downloads.map { download in
+        let key = download.package.key
+        return try Prepared(name: download.name, id: key, file: folder, pin: #require(pins[key]), terms: "")
+    }
+    let partial = Review(directory: folder, packages: [packages[0]], skipped: [downloads[1]])
+    #expect(partial.completedProducts(failures: [:]).isEmpty)
+    let full = Review(directory: folder, packages: packages, skipped: [])
+    #expect(full.completedProducts(failures: [packages[0].id: "Failed"]).isEmpty)
+    #expect(full.completedProducts(failures: [:]) == [item.id])
+}

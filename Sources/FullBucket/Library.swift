@@ -91,7 +91,7 @@ final class Library {
                                                         attributes: [.posixPermissions: 0o700])
             } catch { summary = error.localizedDescription; return }
             var packages = [Prepared]()
-            var skipped = [String]()
+            var skipped = [Download]()
             for (index, item) in items.enumerated() {
                 guard !Task.isCancelled else { break }
                 let package = item.package
@@ -115,7 +115,7 @@ final class Library {
                                                                   targets: pin.targets(item.formats, item.variant), name: item.name))
                 } catch {
                     if Task.isCancelled { break }
-                    skipped.append(item.name)
+                    skipped.append(item)
                     errors[package.key] = error.localizedDescription
                 }
             }
@@ -142,13 +142,12 @@ final class Library {
                     meter.installationAdvanced(to: value)
                 }
                 meter.finish()
-                let failed = Set(batch.packages.filter { failures[$0.id] != nil }.map(\.pin.product))
-                onInstalled(batch.packages.map(\.pin.product).filter { !failed.contains($0) })
+                onInstalled(Array(batch.completedProducts(failures: failures)))
                 errors.merge(failures) { _, latest in latest }
                 let names = batch.packages.filter { failures[$0.id] != nil }.map(\.name)
                 summary = "\(batch.packages.count - failures.count) of \(batch.packages.count) installed and verified"
                 if !names.isEmpty { summary += " · Failed: " + names.joined(separator: ", ") }
-                if !batch.skipped.isEmpty { summary += " · Skipped: " + batch.skipped.joined(separator: ", ") }
+                if !batch.skipped.isEmpty { summary += " · Skipped: " + batch.skippedNames }
             } catch is CancellationError {
                 summary = "Installation canceled"
             } catch {

@@ -17,8 +17,8 @@ struct ReviewView: View {
             Text("These packages from fullbucket.de match the checksums in this app, but their publisher’s signature has not been verified. Close your DAW and other plug-in hosts before installing.")
                 .fixedSize(horizontal: false, vertical: true)
             if !review.skipped.isEmpty {
-                Text("Skipped: " + review.skipped.joined(separator: ", "))
-                    .foregroundStyle(.orange).lineLimit(3).help(review.skipped.joined(separator: ", "))
+                Text("Skipped: " + review.skippedNames)
+                    .foregroundStyle(.orange).lineLimit(3).help(review.skippedNames)
             }
             HStack(spacing: 16) {
                 List(review.packages, selection: $selection) { package in
