@@ -1,17 +1,19 @@
 import Foundation
 
 struct Inventory {
-    private var files: [Variant: [String: [URL: String]]] = [:]
-    private var applications: [String: URL] = [:]
+    private var files: [Formats: [String: [URL: String]]] = [:]
+    private var applications: [String: (url: URL, version: String)] = [:]
+    private let pins: [String: PackagePin]
 
     init(roots: [URL] = [URL.libraryDirectory, URL(filePath: "/Library")],
          applicationRoot: URL = URL(filePath: "/"), pins: [String: PackagePin] = PackagePin.bundled) {
+        self.pins = pins
         for (key, pin) in pins {
             for target in pin.targets where target.path.hasSuffix(".app") {
                 let app = applicationRoot.appending(path: target.path)
                 if let info = NSDictionary(contentsOf: app.appending(path: "Contents/Info.plist")),
                    info["CFBundleIdentifier"] as? String == target.identifier {
-                    applications[key] = app
+                    applications[key] = (app, info["CFBundleShortVersionString"] as? String ?? target.version)
                 }
             }
         }
@@ -26,18 +28,12 @@ struct Inventory {
                           let identifier = (info["CFBundleIdentifier"] as? String)?.lowercased(),
                           identifier.hasPrefix("de.fullbucket.") || identifier.hasPrefix("com.fullbucket."),
                           let version = info["CFBundleShortVersionString"] as? String else { continue }
-                    let variant: Variant
-                    switch file.pathExtension.lowercased() {
-                    case "clap": variant = .clap
-                    case "aaxplugin": variant = .aax
-                    case "vst3": variant = .modern
-                    case "component", "vst": variant = identifier.hasPrefix("com.") ? .legacy : .modern
-                    default: continue
-                    }
+                    guard let format = Formats(path: file.path, variant: identifier.hasPrefix("com.") ? .legacy : .modern)
+                    else { continue }
                     let name = file.deletingPathExtension().lastPathComponent
                     for alias in [name, info["CFBundleName"] as? String, identifier.components(separatedBy: ".").last].compactMap({ $0 }) {
                         let key = Self.normalize(alias)
-                        files[variant, default: [:]][key, default: [:]][file] = version
+                        files[format, default: [:]][key, default: [:]][file] = version
                     }
                 }
             }
@@ -49,20 +45,46 @@ struct Inventory {
             .filter { $0.isASCII && ($0.isLetter || $0.isNumber) }
     }
 
-    func status(_ item: Product, _ variant: Variant) -> VersionStatus? {
+    func status(_ item: Product, _ formats: Formats) -> VersionStatus? {
         let aliases = ["deputy": "deputymkii", "tricent": "tricentmkiii",
                        "grainstrain": "grain", "fbdelay": "fbbrigade"]
         // Ragnarök 1 and 2 can coexist. Updating 2 never replaces the older product.
         let names = item.id == "ragnarok" ? ["ragnarok2"] :
             [item.id, Self.normalize(item.name), aliases[item.id]].compactMap { $0 }
-        var local = [URL: String]()
-        for name in names {
-            if let matches = files[variant]?[name] { local.merge(matches) { first, _ in first } }
+        // Regular and N builds can have different versions, so compare each against its own target.
+        var groups = [String?: Set<String>]()
+        var plugins = Set<URL>()
+        var missing = Formats()
+        var application: URL?
+        for variant in formats.variants {
+            let package = item.packages[variant]
+            let pin = package.flatMap { pins[$0.key] }
+            for format in formats.intersection(variant.formats).each {
+                var local = [URL: String]()
+                for name in names {
+                    if let matches = files[format]?[name] { local.merge(matches) { first, _ in first } }
+                }
+                let target = pin?.targets(format, variant).first
+                if target?.path.hasSuffix(".app") == true, let app = package.flatMap({ applications[$0.key] }) {
+                    application = app.url
+                    local[app.url] = app.version
+                }
+                if local.isEmpty {
+                    if target != nil { missing.insert(format) }
+                    continue
+                }
+                groups[target?.version ?? package?.installedVersion, default: []].formUnion(local.values)
+                plugins.formUnion(local.keys)
+            }
         }
-        let package = item.packages[variant]
-        return VersionStatus(local: Set(local.values), target: package?.installedVersion,
-                             application: package.flatMap { applications[$0.key] },
-                             plugins: local.keys.sorted { $0.path < $1.path })
+        let statuses = groups.sorted { ($0.key ?? "") < ($1.key ?? "") }.compactMap {
+            VersionStatus(local: $0.value, target: $0.key, application: application,
+                          plugins: plugins.sorted { $0.path < $1.path }, missing: missing)
+        }
+        for state in [VersionStatus.State.update, .unavailable, .newer] {
+            if let status = statuses.first(where: { $0.state == state }) { return status }
+        }
+        return statuses.first
     }
 }
 
@@ -75,12 +97,14 @@ struct VersionStatus {
 
     let application: URL?
     let plugins: [URL]
+    let missing: Formats
 
     var canOpen: Bool { state == .current || state == .newer }
 
-    init?(local: Set<String>, target: String?, application: URL? = nil, plugins: [URL] = []) {
+    init?(local: Set<String>, target: String?, application: URL? = nil, plugins: [URL] = [], missing: Formats = []) {
         self.application = application
         self.plugins = plugins
+        self.missing = missing
         versions = local.sorted { $0.compare($1, options: .numeric) == .orderedAscending }
         guard let oldest = versions.first else { return nil }
         guard let target else {
@@ -102,7 +126,8 @@ struct VersionStatus {
     }
 
     var label: String {
-        switch state {
+        if canOpen, !missing.isEmpty { return "Not installed: " + missing.label }
+        return switch state {
         case .update: "Update available"
         case .current: versions.count > 1 ? "Check installed versions" : "Up to date"
         case .newer: "Newer version installed"
