@@ -49,8 +49,8 @@ cat > "$contents/Info.plist" <<'PLIST'
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundleDevelopmentRegion</key><string>en</string>
-<key>CFBundleShortVersionString</key><string>0.9.1</string>
-<key>CFBundleVersion</key><string>7</string>
+<key>CFBundleShortVersionString</key><string>1.0.0</string>
+<key>CFBundleVersion</key><string>8</string>
 <key>SUFeedURL</key><string>https://github.com/mickeyl/FullBucket/releases/latest/download/appcast.xml</string>
 <key>SUPublicEDKey</key><string>X6BHbvA+EKZZB4DVd5MScHoD1mVTO9iWi/4IIttNEu8=</string>
 <key>SUEnableAutomaticChecks</key><true/>

@@ -21,7 +21,10 @@ mkdir -p build/updates
 stage=$(mktemp -d build/updates/.stage.XXXXXXXX)
 trap 'rm -rf "$stage"' EXIT
 ditto -c -k --keepParent "$app" "$stage/$zip"
-"$tools/generate_appcast" --account "$account" --download-url-prefix \
+if [[ -f "Documentation/Updates/$version.html" ]]; then
+    cp "Documentation/Updates/$version.html" "$stage/${zip%.zip}.html"
+fi
+"$tools/generate_appcast" --embed-release-notes --account "$account" --download-url-prefix \
     "https://github.com/mickeyl/FullBucket/releases/download/v$version/" "$stage"
 "$tools/sign_update" --account "$account" --verify "$stage/appcast.xml"
 signature=$(xmllint --xpath 'string(//enclosure/@*[local-name()="edSignature"])' "$stage/appcast.xml")

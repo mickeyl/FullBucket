@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.0](https://github.com/mickeyl/FullBucket/releases/tag/v1.0.0) · 2026-12-22
+
+- Choose individual plug-in formats across packages. Your previous selection carries over, and deselecting a format leaves existing files in place. Thanks to Jeremy Bernstein for [PR #1](https://github.com/mickeyl/FullBucket/pull/1).
+- See which formats are missing and retry partial installations without having to select the plug-in again.
+- Revisit release highlights from the app menu under **What’s New**.
+
 ## [0.9.1](https://github.com/mickeyl/FullBucket/releases/tag/v0.9.1) · 2026-12-22
 
 - Install Full Bucket Downloader with Homebrew or let the app check for signed updates via Sparkle. If you have 0.9.0, install the new version manually once.

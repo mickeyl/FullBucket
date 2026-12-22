@@ -313,9 +313,9 @@ private struct DownloaderInfo: View {
             Divider()
             if page == .news {
                 Text(page.title).font(.title2.bold()).foregroundStyle(.cyan)
-                Text(de ? "Lade signierte Updates direkt in der App." : "Get signed updates directly in the app.")
-                Text(de ? "Starte installierte Apps oder öffne den Plug-in-Ordner im Finder." : "Launch installed apps or reveal plug-ins in Finder.")
-                Text(de ? "Die Neuinstallation findest du im Menü." : "Find Reinstall in the menu.")
+                Text(de ? "Wähle die Formate einzeln aus, zum Beispiel nur AU und VST3. Deine bisherige Paketauswahl wird übernommen." : "Choose individual formats, such as AU and VST3 only. Your previous package selection carries over.")
+                Text(de ? "Du siehst, welche Formate noch fehlen. Bei einer Teilinstallation bleibt das Plug-in ausgewählt." : "See which formats are missing. If only some packages install, the plug-in stays selected.")
+                Text(de ? "Danke an Jeremy Bernstein für die Formatauswahl!" : "Thanks to Jeremy Bernstein for the format picker!")
             } else {
                 Text(de ? "Inoffizielles Installationsprogramm. Björn Arlt (fullbucket.de) bietet dafür keinen Support." : "This is an unofficial installer. Björn Arlt (fullbucket.de) does not provide support for it.")
                 HStack {
