@@ -4,15 +4,21 @@ I’m a big fan of [Björn Arlt’s plug-ins](https://www.fullbucket.de/music/vs
 
 So I built a more convenient way to install and update Full Bucket Music plug-ins, at least on macOS. Full Bucket Downloader shows what’s installed, which updates are available, and exactly which version you’ll get. You can install a whole batch with one administrator prompt.
 
-[**Download the macOS installer**](https://github.com/mickeyl/FullBucket/releases/latest) for macOS 14 or later (Apple silicon and Intel). Download the `.pkg` under **Assets** and open it to install Full Bucket Downloader in Applications.
+## Install Full Bucket Downloader
 
-Or install it with Homebrew:
+Requires macOS 14 or later on Apple silicon or Intel. Open the `.pkg` under **Assets** in the [latest release](https://github.com/mickeyl/FullBucket/releases/latest), or install from my Homebrew tap with
 
 ```sh
 brew install --cask mickeyl/formulae/fullbucket
 ```
 
-Starting with 0.9.1, the downloader checks for its own updates via [Sparkle](https://sparkle-project.org/). Choose **Check for Updates…** in the application menu to check now, or disable automatic checks in Settings. Version 0.9.0 requires one manual upgrade. The app checks for plug-in updates separately.
+## Update the downloader
+
+**Coming from 0.9.0?** Run the [latest installer](https://github.com/mickeyl/FullBucket/releases/latest) once to enable self-updates.
+
+From 0.9.1 onwards, [Sparkle](https://sparkle-project.org/) automatically checks for signed app updates and asks before installing them. Choose **Full Bucket Downloader → Check for Updates…** to check immediately. You can turn off automatic checks in **Settings**.
+
+The **Updates** tab is for plug-ins. To see what's changed in the downloader itself, read the [changelog](CHANGELOG.md).
 
 ![Full Bucket Downloader showing installed plug-ins and available updates on macOS](Documentation/FullBucket.png)
 
