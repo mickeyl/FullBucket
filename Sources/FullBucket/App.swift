@@ -194,7 +194,7 @@ struct LibraryView: View {
     private func row(_ item: Product) -> some View {
         let downloads = item.downloads(formats)
         let package = downloads.first?.package
-        let label = downloads.reduce(into: Formats()) { $0.formUnion($1.formats) }.label
+        let label = downloads.map(\.label).joined(separator: " · ")
         let files = downloads.compactMap { model.saved[$0.package.key] }
         let reviewed = downloads.contains { PackagePin.bundled[$0.package.key] != nil }
         let status = model.inventory.status(item, formats)

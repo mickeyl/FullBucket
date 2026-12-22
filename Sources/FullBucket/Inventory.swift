@@ -56,9 +56,11 @@ struct Inventory {
         var plugins = Set<URL>()
         var missing = Formats()
         var application: URL?
+        var standalone = false
         for variant in formats.variants {
             let package = item.packages[variant]
             let pin = package.flatMap { pins[$0.key] }
+            if pin?.standalone == true { standalone = true }
             for format in formats.intersection(variant.formats).each {
                 var local = [URL: String]()
                 for name in names {
@@ -79,7 +81,7 @@ struct Inventory {
         }
         let statuses = groups.sorted { ($0.key ?? "") < ($1.key ?? "") }.compactMap {
             VersionStatus(local: $0.value, target: $0.key, application: application,
-                          plugins: plugins.sorted { $0.path < $1.path }, missing: missing)
+                          plugins: plugins.sorted { $0.path < $1.path }, missing: missing, standalone: standalone)
         }
         for state in [VersionStatus.State.update, .unavailable, .newer] {
             if let status = statuses.first(where: { $0.state == state }) { return status }
@@ -98,13 +100,16 @@ struct VersionStatus {
     let application: URL?
     let plugins: [URL]
     let missing: Formats
+    let standalone: Bool
 
     var canOpen: Bool { state == .current || state == .newer }
 
-    init?(local: Set<String>, target: String?, application: URL? = nil, plugins: [URL] = [], missing: Formats = []) {
+    init?(local: Set<String>, target: String?, application: URL? = nil, plugins: [URL] = [], missing: Formats = [],
+          standalone: Bool = false) {
         self.application = application
         self.plugins = plugins
         self.missing = missing
+        self.standalone = standalone
         versions = local.sorted { $0.compare($1, options: .numeric) == .orderedAscending }
         guard let oldest = versions.first else { return nil }
         guard let target else {
@@ -126,7 +131,7 @@ struct VersionStatus {
     }
 
     var label: String {
-        if canOpen, !missing.isEmpty { return "Not installed: " + missing.label }
+        if canOpen, !missing.isEmpty { return "Not installed: " + missing.label(standalone: standalone) }
         return switch state {
         case .update: "Update available"
         case .current: versions.count > 1 ? "Check installed versions" : "Up to date"

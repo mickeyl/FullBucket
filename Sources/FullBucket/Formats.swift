@@ -37,7 +37,11 @@ struct Formats: OptionSet, Hashable, Sendable {
     init(rawValue: Int) { self.rawValue = rawValue }
 
     var each: [Formats] { Self.names.map(\.format).filter(contains) }
-    var label: String { Self.names.filter { contains($0.format) }.map(\.name).joined(separator: " · ") }
+    var label: String { label(standalone: false) }
+    func label(standalone: Bool) -> String {
+        Self.names.filter { contains($0.format) }
+            .map { standalone && [.au, .auN].contains($0.format) ? "App (no AU)" : $0.name }.joined(separator: " · ")
+    }
     var variants: [Variant] { Variant.allCases.filter { !isDisjoint(with: $0.formats) } }
 
     // N and regular builds share the same file path, so only one can be installed
@@ -63,6 +67,7 @@ extension PackagePin {
     func targets(_ formats: Formats, _ variant: Variant) -> [Target] {
         targets.filter { Formats(path: $0.path, variant: variant).map(formats.contains) ?? false }
     }
+    var standalone: Bool { targets.contains { $0.path.hasSuffix(".app") } }
 }
 
 struct Download {
@@ -70,7 +75,9 @@ struct Download {
     let package: PackageInfo
     let variant: Variant
     let formats: Formats
-    var name: String { item.name + " · " + formats.label }
+    let standalone: Bool
+    var label: String { formats.label(standalone: standalone) }
+    var name: String { item.name + " · " + label }
 }
 
 extension Product {
@@ -81,7 +88,8 @@ extension Product {
             if let pin = pins[package.key] {
                 wanted = Formats(pin.targets(wanted, variant).compactMap { Formats(path: $0.path, variant: variant) })
             }
-            return wanted.isEmpty ? nil : Download(item: self, package: package, variant: variant, formats: wanted)
+            return wanted.isEmpty ? nil : Download(item: self, package: package, variant: variant, formats: wanted,
+                                                    standalone: pins[package.key]?.standalone == true)
         }
     }
 }

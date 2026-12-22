@@ -20,6 +20,10 @@ private func read<T: Decodable>(_ name: String, as type: T.Type) throws -> T {
     #expect(downloads.map(\.variant) == [.modern, .clap])
     #expect(downloads.map(\.formats) == [[.vst3, .au], .clap])
     #expect(blooo.downloads([], pins: pins).isEmpty)
+    let sequencair = try #require(products.first { $0.id == "sequencair" })
+    #expect(sequencair.downloads([.vst3, .au], pins: pins).map(\.name) == ["SequencAir · VST3 · App (no AU)"])
+    #expect(sequencair.downloads(.vst3, pins: pins).map(\.label) == ["VST3"])
+    #expect(blooo.downloads(.au, pins: pins).map(\.label) == ["AU"])
     let pin = try #require(pins[downloads[0].package.key])
     #expect(pin.targets(downloads[0].formats, .modern).map(\.path).allSatisfy { !$0.hasSuffix(".vst") })
     // every pinned bundle must belong to exactly one selectable format
