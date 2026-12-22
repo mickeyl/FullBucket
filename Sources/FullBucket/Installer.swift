@@ -45,6 +45,7 @@ struct Prepared: Identifiable, Sendable {
     let file: URL
     let pin: PackagePin
     let terms: String
+    var excludedChoices: [String] = []
 }
 
 struct Review: Identifiable, Sendable {
@@ -64,10 +65,12 @@ struct InstallError: LocalizedError {
 
 enum Installer {
     static func prepare(_ item: Product, package: PackageInfo, pin: PackagePin, source: URL,
-                        directory: URL) async throws -> Prepared {
+                        directory: URL, targets: [PackagePin.Target]? = nil, name: String? = nil) async throws -> Prepared {
         guard pin.product == item.id, pin.version == package.version, !pin.targets.isEmpty,
               ["license.txt", "license.rtf"].contains(pin.license) else { throw Failure.package }
-        for target in pin.targets {
+        let targets = targets ?? pin.targets
+        guard !targets.isEmpty else { throw Failure.package }
+        for target in targets {
             let path = URL(filePath: target.path).appending(path: "Contents/Info.plist")
             if let info = NSDictionary(contentsOf: path),
                let installed = info["CFBundleShortVersionString"] as? String,
@@ -95,10 +98,60 @@ enum Installer {
         guard let terms, !terms.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             throw InstallError("Couldn’t read the license.")
         }
-        return Prepared(name: item.name, id: package.key, file: file, pin: pin, terms: terms)
+        let excluded = targets.count == pin.targets.count ? [] :
+            try excludedChoices(expanded, wanted: Set(targets.map(\.path)), all: Set(pin.targets.map(\.path)))
+        let selection = PackagePin(product: pin.product, version: pin.version, sha256: pin.sha256,
+                                   license: pin.license, targets: targets)
+        return Prepared(name: name ?? item.name, id: package.key, file: file, pin: selection, terms: terms,
+                        excludedChoices: excluded)
     }
 
-    // Only the generated staging path and a validated digest enter the shell.
+    // Choices without plug-ins, such as FBVC's shared WAV files, stay selected.
+    static func excludedChoices(_ expanded: URL, wanted: Set<String>, all: Set<String>) throws -> [String] {
+        func xml(_ path: String) throws -> XMLDocument {
+            try XMLDocument(contentsOf: expanded.appending(path: path), options: .nodeLoadExternalEntitiesNever)
+        }
+        let distribution = try xml("Distribution")
+        var files = [String: String]()
+        for case let ref as XMLElement in try distribution.nodes(forXPath: "/*/pkg-ref") {
+            guard let id = ref.attribute(forName: "id")?.stringValue,
+                  let file = ref.stringValue?.trimmingCharacters(in: .whitespacesAndNewlines).removingPercentEncoding,
+                  file.hasPrefix("#") else { continue }
+            files[id] = String(file.dropFirst())
+        }
+        var excluded = [String]()
+        var remaining = all.subtracting(wanted)
+        for case let choice as XMLElement in try distribution.nodes(forXPath: "//choice") {
+            var paths = Set<String>()
+            for ref in choice.elements(forName: "pkg-ref") {
+                guard let id = ref.attribute(forName: "id")?.stringValue, let file = files[id],
+                      let info = try xml(file + "/PackageInfo").rootElement(),
+                      let location = info.attribute(forName: "install-location")?.stringValue else { throw Failure.package }
+                for node in try info.nodes(forXPath: "bundle/@path | bundle-version/bundle/@path") {
+                    paths.insert(URL(filePath: location).appending(path: node.stringValue ?? "").standardized.path)
+                }
+            }
+            let unwanted = paths.intersection(all).subtracting(wanted)
+            if unwanted.isEmpty { continue }
+            guard paths.isDisjoint(with: wanted), let id = choice.attribute(forName: "id")?.stringValue else {
+                throw InstallError("This package can’t install the selected formats separately.")
+            }
+            excluded.append(id)
+            remaining.subtract(unwanted)
+        }
+        guard remaining.isEmpty else { throw InstallError("This package can’t install the selected formats separately.") }
+        return excluded
+    }
+
+    static func choiceChanges(_ excluded: [String]) throws -> String {
+        let entries = try excluded.map { id in
+            guard id.wholeMatch(of: /[A-Za-z0-9_.-]+/) != nil else { throw Failure.package }
+            return "<dict><key>choiceIdentifier</key><string>\(id)</string><key>choiceAttribute</key><string>selected</string><key>attributeSetting</key><integer>0</integer></dict>"
+        }
+        return "<plist version=\"1.0\"><array>" + entries.joined() + "</array></plist>"
+    }
+
+    // Only the generated staging path, a validated digest and validated choice IDs enter the shell.
     // Product names, licenses and server-supplied filenames never enter it.
     static func script(_ packages: [Prepared], channel: InstallationChannel = InstallationChannel()) throws -> String {
         var lines = [#"""
@@ -133,13 +186,16 @@ enum Installer {
             let path = package.file.path
             guard path.wholeMatch(of: #/\/private\/tmp\/FullBucket-[A-F0-9-]+\/[A-F0-9-]+\.pkg/#) != nil,
                   package.pin.sha256.wholeMatch(of: /[0-9a-f]{64}/) != nil else { throw Failure.package }
+            let choices = package.excludedChoices.isEmpty ? "" : " -applyChoiceChangesXML \"$stage/\(index).xml\""
+            let changes = try package.excludedChoices.isEmpty ? "" :
+                " &&\n   /usr/bin/printf '%s' '\(choiceChanges(package.excludedChoices))' > '\(index).xml'"
             lines.append("""
             report '\(index * 100)'
             if /bin/cp '\(path)' '\(index).pkg' &&
                /usr/bin/xattr -p com.apple.quarantine '\(index).pkg' >/dev/null &&
-               echo '\(package.pin.sha256)  \(index).pkg' | /usr/bin/shasum -a 256 -c - >/dev/null
+               echo '\(package.pin.sha256)  \(index).pkg' | /usr/bin/shasum -a 256 -c - >/dev/null\(changes)
             then
-                if /usr/sbin/installer -pkg "$stage/\(index).pkg" -target / -verboseR 2>&1 | report_percentages '\(index * 100)'
+                if /usr/sbin/installer -pkg "$stage/\(index).pkg" -target / -verboseR\(choices) 2>&1 | report_percentages '\(index * 100)'
                 then echo '\(index) ok'
                 else echo '\(index) install'
                 fi

@@ -26,11 +26,11 @@ The **Updates** tab is for plug-ins. To see what's changed in the downloader its
 
 ## Install or update plug-ins
 
-1. Choose a package in the top-right corner. The default VST2/VST3/AU package has a resizable interface. The N variant uses fixed-size windows for older Macs. CLAP and AAX come as separate packages.
+1. Choose the formats you want in the top-right corner: VST2, VST3, AU, VST2 N, AU N, CLAP or AAX. The app fetches the packages it needs and installs only those formats. The N builds use fixed-size windows for older Macs and replace the regular build of the same format, so you can pick only one of the two. Deselecting a format doesn’t remove installed plug-ins, but the app stops checking them for updates.
 2. Close your DAW and any other plug-in hosts. Open **Updates** and choose **Install Updates** to update everything listed. To pick individual plug-ins, check their boxes and choose **Install Selected**. For a download without installation, open the arrow menu and choose **Download Only**.
 3. Review the destination paths and license terms for each package. Once you accept the terms, macOS asks for administrator permission once for the batch. The app then checks the bundle ID and version of each installed component.
 
-Packages are saved in `~/Downloads/Full Bucket Music`. The app can reuse a previous download if its checksum matches. It keeps existing downloads intact. The modern and N variants can replace each other’s plug-in files, and a package may add formats you haven’t installed before.
+Packages are saved in `~/Downloads/Full Bucket Music`. The app can reuse a previous download if its checksum matches. It keeps existing downloads intact. Updating a plug-in also installs any selected formats you don’t have yet.
 
 **This is an unofficial installer.** Björn Arlt (fullbucket.de) does not provide support for it. If you have trouble, contact [mickeyl](https://github.com/mickeyl) or [open a GitHub issue](https://github.com/mickeyl/FullBucket/issues/new).
 
@@ -61,7 +61,7 @@ Attach the PKG, ZIP and `appcast.xml` to the same GitHub release tagged `v<versi
 
 ### Review new packages
 
-Save original packages in a local directory as `<key>.pkg`, using each package’s key from the catalog. Run `python3 Scripts/audit_packages.py DIRECTORY > candidates.json` to inspect package structure, destinations, scripts, and bundle versions. Check the source, all reported exceptions, and the diff before updating `PackagePins.json`. Run `FBM_AUDIT_DIR=DIRECTORY swift test` to verify the local packages and read their license files.
+Save original packages in a local directory as `<key>.pkg`, using each package’s key from the catalog. Run `python3 Scripts/audit_packages.py DIRECTORY > candidates.json` to inspect package structure, destinations, scripts, and bundle versions. Check the source, all reported exceptions, and the diff before updating `PackagePins.json`. Run `FBM_AUDIT_DIR=DIRECTORY swift test` to verify the local packages and read their license files. Run `FBM_CHOICES_DIR=DIRECTORY swift test` to check that macOS can install their formats separately. Neither test installs anything.
 
 ## License
 

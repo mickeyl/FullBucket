@@ -37,22 +37,11 @@ struct DownloaderApp: App {
         Settings {
             Form {
                 UpdateSettings(updater: updates.updater)
-                VariantPicker()
-                Text("This setting applies to all downloads. Unavailable variants are skipped. SequencAir includes a standalone app in place of the Audio Unit.")
+                FormatPicker()
+                Text("This setting applies to all downloads. Unavailable formats are skipped. N formats have a fixed window size for older Macs and replace the regular build of the same format. SequencAir includes a standalone app in place of the Audio Unit.")
                     .foregroundStyle(.secondary)
                 Link("Full Bucket Music installation guide", destination: Site.base.appending(path: "mac.html"))
             }.padding(24).frame(width: 440)
-        }
-    }
-}
-
-struct VariantPicker: View {
-    @AppStorage("variant") private var variant = Variant.modern
-    var body: some View {
-        Picker("Package", selection: $variant) {
-            ForEach(Variant.allCases, id: \.self) { option in
-                Text(option.rawValue).tag(option)
-            }
         }
     }
 }
@@ -69,15 +58,15 @@ struct LibraryView: View {
     @State private var tab = Tab.all
     @State private var query = ""
     @State private var selected = Set<String>()
-    @AppStorage("variant") private var variant = Variant.modern
+    @AppStorage("formats") private var formats = Formats.initial
     @Environment(\.scenePhase) private var phase
 
     private func matches(_ item: Product, _ filter: Tab) -> Bool {
         switch filter {
         case .all: return true
-        case .installed: return model.inventory.status(item, variant) != nil
+        case .installed: return model.inventory.status(item, formats) != nil
         case .selected: return selected.contains(item.id)
-        case .updates: return model.inventory.status(item, variant)?.state == .update
+        case .updates: return model.inventory.status(item, formats)?.state == .update
         }
     }
 
@@ -85,8 +74,8 @@ struct LibraryView: View {
         let rows = model.products.filter {
             matches($0, tab) && (query.isEmpty || $0.name.localizedCaseInsensitiveContains(query) || $0.id.localizedCaseInsensitiveContains(query))
         }
-        let available = Set(rows.filter { $0.packages[variant] != nil }.map(\.id))
-        let batch = model.products.filter { selected.contains($0.id) && $0.packages[variant] != nil }
+        let available = Set(rows.filter { !$0.downloads(formats).isEmpty }.map(\.id))
+        let batch = model.products.filter { selected.contains($0.id) && !$0.downloads(formats).isEmpty }
         @Bindable var library = model
         VStack(spacing: 0) {
             header
@@ -149,11 +138,11 @@ struct LibraryView: View {
                     let updates = rows.filter { matches($0, .updates) }
                     let targets = batch.isEmpty ? updates : batch
                     Menu {
-                        Button("Download Only") { model.load(targets, variant: variant) }
+                        Button("Download Only") { model.load(targets, formats: formats) }
                     } label: {
                         Text(batch.isEmpty ? "Install Updates (\(updates.count))" : "Install Selected (\(batch.count))")
                     } primaryAction: {
-                        model.prepare(targets, variant: variant)
+                        model.prepare(targets, formats: formats)
                     }
                     .fixedSize().disabled(targets.isEmpty || model.busy)
                 }
@@ -172,7 +161,7 @@ struct LibraryView: View {
             }
         }
         .task { await model.refresh(force: false) }
-        .onChange(of: variant) { selected.removeAll() }
+        .onChange(of: formats) { selected.removeAll() }
         .onChange(of: phase) { if phase == .active { Task { await model.scan() } } }
     }
 
@@ -185,8 +174,8 @@ struct LibraryView: View {
             }
             Spacer()
             VStack(alignment: .trailing) {
-                VariantPicker().disabled(model.busy).frame(width: 230)
-                Text(variant.description).font(.caption).foregroundStyle(.secondary)
+                FormatPicker().disabled(model.busy).frame(width: 260)
+                Text(formats.variants.count == 1 ? formats.variants[0].description : "\(formats.variants.count) packages per plug-in").font(.caption).foregroundStyle(.secondary)
             }
             if model.checking {
                 ProgressView().controlSize(.small)
@@ -200,8 +189,12 @@ struct LibraryView: View {
     }
 
     private func row(_ item: Product) -> some View {
-        let package = item.packages[variant]
-        let status = model.inventory.status(item, variant)
+        let downloads = item.downloads(formats)
+        let package = downloads.first?.package
+        let label = downloads.map(\.label).joined(separator: " · ")
+        let files = downloads.compactMap { model.saved[$0.package.key] }
+        let reviewed = downloads.contains { PackagePin.bundled[$0.package.key] != nil }
+        let status = model.inventory.status(item, formats)
         let update = status?.state == .update
         return HStack(spacing: 15) {
             Toggle(item.name, isOn: Binding(get: { selected.contains(item.id) }, set: { value in
@@ -215,13 +208,13 @@ struct LibraryView: View {
                 HStack {
                     Link(destination: item.page) { Text(item.name).font(.headline).foregroundStyle(.primary) }
                     if item.prototype { Text("PROTOTYPE").foregroundStyle(gold).font(.caption.bold()) }
-                    if package?.beta == true { Text("BETA").foregroundStyle(gold).font(.caption.bold()) }
+                    if downloads.contains(where: \.package.beta) { Text("BETA").foregroundStyle(gold).font(.caption.bold()) }
                 }
                 if let package {
-                    Text(update || status?.state == .current ? package.formats : "v\(package.installedVersion)   ·   \(package.formats)").foregroundStyle(.secondary).monospacedDigit()
-                    if let error = model.errors[package.key] { Text(error).font(.caption).foregroundStyle(gold) }
+                    Text(update || status?.state == .current ? label : "v\(package.installedVersion)   ·   \(label)").foregroundStyle(.secondary).monospacedDigit()
+                    ForEach(downloads.compactMap { model.errors[$0.package.key] }, id: \.self) { Text($0).font(.caption).foregroundStyle(gold) }
                 } else {
-                    Text(item.packages.isEmpty ? "Couldn’t load package details" : "Variant unavailable").foregroundStyle(.secondary)
+                    Text(item.packages.isEmpty ? "Couldn’t load package details" : "Selected formats unavailable").foregroundStyle(.secondary)
                 }
             }
             Spacer()
@@ -239,9 +232,9 @@ struct LibraryView: View {
                 .accessibilityElement(children: .combine)
             }
             ZStack {
-                if let package, let file = model.saved[package.key] {
+                if !files.isEmpty {
                     Button("Show in Finder", systemImage: "checkmark.circle.fill") {
-                        NSWorkspace.shared.activateFileViewerSelecting([file])
+                        NSWorkspace.shared.activateFileViewerSelecting(files)
                     }
                     .labelStyle(.iconOnly).buttonStyle(.plain).foregroundStyle(mint)
                     .help("Show downloaded package in Finder")
@@ -249,15 +242,15 @@ struct LibraryView: View {
             }
             .frame(width: 18)
             ZStack {
-                if let package {
-                    if let status, status.canOpen {
+                if package != nil {
+                    if let status, status.canOpen, status.missing.isEmpty {
                         Menu {
-                            if PackagePin.bundled[package.key] != nil {
+                            if reviewed {
                                 Button(status.state == .newer ? "Install Older Version…" : "Reinstall…") {
-                                    model.prepare([item], variant: variant)
+                                    model.prepare([item], formats: formats)
                                 }
                             }
-                            Button("Download Only") { model.load([item], variant: variant) }
+                            Button("Download Only") { model.load([item], formats: formats) }
                         } label: {
                             Text(status.application == nil ? "Show in Finder" : "Open")
                         } primaryAction: {
@@ -269,15 +262,15 @@ struct LibraryView: View {
                                 NSWorkspace.shared.activateFileViewerSelecting(status.plugins)
                             }
                         }
-                    } else if PackagePin.bundled[package.key] == nil {
-                        Button("Download Only") { model.load([item], variant: variant) }
+                    } else if !reviewed {
+                        Button("Download Only") { model.load([item], formats: formats) }
                     } else {
                         Menu {
-                            Button("Download Only") { model.load([item], variant: variant) }
+                            Button("Download Only") { model.load([item], formats: formats) }
                         } label: {
                             Text(update ? "Update" : "Install")
                         } primaryAction: {
-                            model.prepare([item], variant: variant)
+                            model.prepare([item], formats: formats)
                         }
                     }
                 }

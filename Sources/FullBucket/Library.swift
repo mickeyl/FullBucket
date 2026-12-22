@@ -44,7 +44,8 @@ final class Library {
         saved = saved.filter { FileManager.default.fileExists(atPath: $0.value.path) }
     }
 
-    func load(_ items: [Product], variant: Variant) {
+    func load(_ products: [Product], formats: Formats) {
+        let items = products.flatMap { $0.downloads(formats) }
         guard !busy, !items.isEmpty else { return }
         let meter = BatchProgress(names: items.map(\.name), phase: .downloading)
         progress = meter
@@ -54,13 +55,14 @@ final class Library {
             var failed = [String]()
             defer {
                 let prefix = Task.isCancelled ? "Canceled · " : ""
-                summary = prefix + "\(completed) of \(items.count) downloaded · " + variant.rawValue
+                summary = prefix + "\(completed) of \(items.count) downloaded · " + formats.label
                 if !failed.isEmpty { summary += " · Failed: " + failed.joined(separator: ", ") }
                 progress = nil
                 job = nil
             }
             for (index, item) in items.enumerated() {
-                guard !Task.isCancelled, let package = item.packages[variant] else { break }
+                guard !Task.isCancelled else { break }
+                let package = item.package
                 meter.begin(index, phase: .downloading)
                 errors[package.key] = nil
                 do {
@@ -75,7 +77,8 @@ final class Library {
         }
     }
 
-    func prepare(_ items: [Product], variant: Variant) {
+    func prepare(_ products: [Product], formats: Formats) {
+        let items = products.flatMap { $0.downloads(formats) }
         guard !busy, !items.isEmpty else { return }
         let meter = BatchProgress(names: items.map(\.name), phase: .checking)
         progress = meter
@@ -90,11 +93,12 @@ final class Library {
             var packages = [Prepared]()
             var skipped = [String]()
             for (index, item) in items.enumerated() {
-                guard !Task.isCancelled, let package = item.packages[variant] else { break }
+                guard !Task.isCancelled else { break }
+                let package = item.package
                 meter.begin(index, phase: .checking)
                 errors[package.key] = nil
                 do {
-                    guard let pin = PackagePin.bundled[package.key], pin.product == item.id, pin.version == package.version else {
+                    guard let pin = PackagePin.bundled[package.key], pin.product == item.item.id, pin.version == package.version else {
                         throw InstallError("This package hasn’t been reviewed yet. You can still download it.")
                     }
                     let candidate = saved[package.key] ?? folder.appending(path: package.filename)
@@ -107,7 +111,8 @@ final class Library {
                         meter.begin(index, phase: .checking)
                     }
                     saved[package.key] = source
-                    packages.append(try await Installer.prepare(item, package: package, pin: pin, source: source, directory: directory))
+                    packages.append(try await Installer.prepare(item.item, package: package, pin: pin, source: source, directory: directory,
+                                                                  targets: pin.targets(item.formats, item.variant), name: item.name))
                 } catch {
                     if Task.isCancelled { break }
                     skipped.append(item.name)
@@ -137,7 +142,8 @@ final class Library {
                     meter.installationAdvanced(to: value)
                 }
                 meter.finish()
-                onInstalled(batch.packages.compactMap { failures[$0.id] == nil ? $0.pin.product : nil })
+                let failed = Set(batch.packages.filter { failures[$0.id] != nil }.map(\.pin.product))
+                onInstalled(batch.packages.map(\.pin.product).filter { !failed.contains($0) })
                 errors.merge(failures) { _, latest in latest }
                 let names = batch.packages.filter { failures[$0.id] != nil }.map(\.name)
                 summary = "\(batch.packages.count - failures.count) of \(batch.packages.count) installed and verified"
