@@ -2,6 +2,7 @@ import SwiftUI
 
 @main
 struct DownloaderApp: App {
+    @State private var info: InfoPage?
     private let updates = AppUpdates()
 
     init() {
@@ -11,6 +12,13 @@ struct DownloaderApp: App {
     var body: some Scene {
         Window("Full Bucket Downloader", id: "library") {
             LibraryView(model: updates.library)
+                .sheet(item: $info) { page in DownloaderInfo(page: page) }
+                .onAppear {
+                    if let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String,
+                       UserDefaults.standard.string(forKey: "newsVersion") != version {
+                        info = .news
+                    }
+                }
                 .frame(minWidth: 790, minHeight: 540)
                 .preferredColorScheme(.dark)
         }
@@ -22,19 +30,8 @@ struct DownloaderApp: App {
                     .disabled(updates.library.job != nil || updates.library.review != nil)
             }
             CommandGroup(replacing: .appInfo) {
-                Button("About Full Bucket Downloader") {
-                    let text = NSMutableAttributedString(string: "This is an unofficial installer. Björn Arlt (fullbucket.de) does not provide support for it. If you have trouble, contact mickeyl or open a GitHub issue.")
-                    let range = NSRange(location: 0, length: text.length)
-                    let style = NSMutableParagraphStyle()
-                    style.alignment = .center
-                    text.addAttributes([.paragraphStyle: style, .font: NSFont.systemFont(ofSize: 12),
-                                        .foregroundColor: NSColor.labelColor], range: range)
-                    for (label, url) in [("mickeyl", "https://github.com/mickeyl"),
-                                         ("GitHub issue", "https://github.com/mickeyl/FullBucket/issues/new")] {
-                        text.addAttribute(.link, value: url, range: (text.string as NSString).range(of: label))
-                    }
-                    NSApp.orderFrontStandardAboutPanel(options: [.credits: text])
-                }
+                Button(InfoPage.about.title) { info = .about }
+                Button(InfoPage.news.title) { info = .news }
             }
         }
         Settings {
@@ -288,5 +285,54 @@ struct LibraryView: View {
             .frame(width: 128)
             .disabled(model.busy)
         }.padding(.vertical, 11)
+    }
+}
+
+private enum InfoPage: String, Identifiable {
+    case about, news
+    var id: String { rawValue }
+    static let de = Locale.preferredLanguages.first?.hasPrefix("de") == true
+    var title: String {
+        self == .about ? (Self.de ? "Über Full Bucket Downloader" : "About Full Bucket Downloader")
+                       : (Self.de ? "Was ist neu?" : "What’s New")
+    }
+}
+
+private struct DownloaderInfo: View {
+    @State var page: InfoPage
+    @Environment(\.dismiss) private var dismiss
+    var body: some View {
+        let de = InfoPage.de
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "–"
+        let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "–"
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(spacing: 16) {
+                Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 86, height: 86)
+                VStack(alignment: .leading) {
+                    Text("Full Bucket Downloader").font(.title.bold())
+                    Text("Version \(version) (\(build))").foregroundStyle(.secondary)
+                }
+            }
+            Divider()
+            if page == .news {
+                Text(page.title).font(.title2.bold()).foregroundStyle(.cyan)
+                Text(de ? "Lade signierte Updates direkt in der App." : "Get signed updates directly in the app.")
+                Text(de ? "Starte installierte Apps oder öffne den Plug-in-Ordner im Finder." : "Launch installed apps or reveal plug-ins in Finder.")
+                Text(de ? "Die Neuinstallation findest du im Menü." : "Find Reinstall in the menu.")
+            } else {
+                Text(de ? "Inoffizielles Installationsprogramm. Björn Arlt (fullbucket.de) bietet dafür keinen Support." : "This is an unofficial installer. Björn Arlt (fullbucket.de) does not provide support for it.")
+                HStack {
+                    Link("mickeyl", destination: URL(string: "https://github.com/mickeyl")!)
+                    Link("GitHub issue", destination: URL(string: "https://github.com/mickeyl/FullBucket/issues/new")!)
+                }
+            }
+            HStack {
+                Button(page == .about ? InfoPage.news.title : InfoPage.about.title) { page = page == .about ? .news : .about }
+                Spacer()
+                Button(de ? "Fertig" : "Done") { dismiss() }.keyboardShortcut(.defaultAction)
+            }
+        }.padding(28).frame(width: 480).fixedSize(horizontal: false, vertical: true)
+            .background(Color.cyan.opacity(0.06))
+            .onAppear { if page == .news { UserDefaults.standard.set(version, forKey: "newsVersion") } }
     }
 }
