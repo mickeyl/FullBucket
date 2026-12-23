@@ -165,9 +165,13 @@ struct LibraryView: View {
         .onChange(of: phase) { if phase == .active { Task { await model.scan() } } }
     }
 
+    // The packaging script ships a standalone PNG outside an asset catalog.
+    private static let bucket = Bundle.main.url(forResource: "Bucket", withExtension: "png")
+        .flatMap { NSImage(contentsOf: $0) }
+
     private var header: some View {
         HStack(spacing: 15) {
-            Image("Bucket")
+            Image(nsImage: Self.bucket ?? NSApp.applicationIconImage)
                 .resizable().interpolation(.high).scaledToFit()
                 .frame(width: 44, height: 56).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {

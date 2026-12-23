@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.1.2](https://github.com/mickeyl/FullBucket/releases/tag/v1.1.2) · 2026-12-23
+
+- Fix the missing bucket icon next to the window title.
+
 ## [1.1.1](https://github.com/mickeyl/FullBucket/releases/tag/v1.1.1) · 2026-12-23
 
 - A new bucket full of instruments for the Dock and the app window.
