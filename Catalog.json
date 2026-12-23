@@ -1,5 +1,42 @@
 [
   {
+    "id" : "fbsubverb",
+    "image" : "fbsubverb_small.png",
+    "name" : "FB Subverb",
+    "packages" : [
+      "N · VST2 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/AU",
+        "key" : "fbsubverb_1_0_0_N_mac",
+        "version" : "1.0.0"
+      },
+      "CLAP",
+      {
+        "beta" : false,
+        "formats" : "CLAP",
+        "key" : "fbsubverb_1_0_0_macclap",
+        "version" : "1.0.0"
+      },
+      "VST2 · VST3 · AU",
+      {
+        "beta" : false,
+        "formats" : "VST2/VST3/AU",
+        "key" : "fbsubverb_1_0_0_mac",
+        "version" : "1.0.0"
+      },
+      "AAX",
+      {
+        "beta" : false,
+        "formats" : "AAX",
+        "key" : "fbsubverb_1_0_0_macaax",
+        "version" : "1.0.0"
+      }
+    ],
+    "prototype" : false,
+    "version" : "1.0.0"
+  },
+  {
     "id" : "matriqsix",
     "image" : "matriqsix_small.png",
     "name" : "Matriq-Six",

@@ -98,7 +98,7 @@ private func read<T: Decodable>(_ name: String, as type: T.Type) throws -> T {
 }
 
 // asks the real installer to evaluate the choices, WITHOUT installing
-@Test(arguments: [Formats.vst, .vst3, .au, [.vst3, .au], .vstN, .auN])
+@Test(arguments: [Formats.vst, .vst3, .au, [.vst3, .au], .vstN, .auN, .clap, .aax])
 func installerHonorsChoices(formats: Formats) async throws {
     guard let path = ProcessInfo.processInfo.environment["FBM_CHOICES_DIR"] else { return }
     let pins = try read("PackagePins.json", as: [String: PackagePin].self)

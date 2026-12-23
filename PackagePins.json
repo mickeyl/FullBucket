@@ -919,6 +919,73 @@
     ],
     "version": "2.0.2"
   },
+  "fbsubverb_1_0_0_N_mac": {
+    "license": "license.rtf",
+    "product": "fbsubverb",
+    "sha256": "a47da674c698721266891ce348df4139424ba1d53f91bf8d9d4efec444a38de8",
+    "targets": [
+      {
+        "identifier": "com.fullbucket.audiounit.FBSubverb",
+        "path": "/Library/Audio/Plug-Ins/Components/FBSubverb.component",
+        "version": "1.0.0"
+      },
+      {
+        "identifier": "com.fullbucket.vst.FBSubverb",
+        "path": "/Library/Audio/Plug-Ins/VST/FBSubverb.vst",
+        "version": "1.0.0"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  "fbsubverb_1_0_0_mac": {
+    "license": "license.rtf",
+    "product": "fbsubverb",
+    "sha256": "0d932a5c81e6651d9c2eeb806bead6b60cba2bfb7da4d389ea279a2833a10df2",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.audiounit.FBSubverb",
+        "path": "/Library/Audio/Plug-Ins/Components/FBSubverb.component",
+        "version": "1.0.0"
+      },
+      {
+        "identifier": "de.fullbucket.vst.FBSubverb",
+        "path": "/Library/Audio/Plug-Ins/VST/FBSubverb.vst",
+        "version": "1.0.0"
+      },
+      {
+        "identifier": "de.fullbucket.vst3.FBSubverb",
+        "path": "/Library/Audio/Plug-Ins/VST3/FBSubverb.vst3",
+        "version": "1.0.0"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  "fbsubverb_1_0_0_macaax": {
+    "license": "license.rtf",
+    "product": "fbsubverb",
+    "sha256": "6659bdca4cea6dc6d79d513b7666b95ae074fbb2d1174441247c8a297a6e76f7",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.aax.FBSubverb",
+        "path": "/Library/Application Support/Avid/Audio/Plug-Ins/FBSubverb.aaxplugin",
+        "version": "1.0.0"
+      }
+    ],
+    "version": "1.0.0"
+  },
+  "fbsubverb_1_0_0_macclap": {
+    "license": "license.rtf",
+    "product": "fbsubverb",
+    "sha256": "34cf6ab8ad661a2dbe1e3fca2291eaf161eb12b96ef3e52d6db5bf3f9a77d84d",
+    "targets": [
+      {
+        "identifier": "de.fullbucket.clap.FBSubverb",
+        "path": "/Library/Audio/Plug-Ins/CLAP/FBSubverb.clap",
+        "version": "1.0.0"
+      }
+    ],
+    "version": "1.0.0"
+  },
   "fbvc_1_1_3_N_mac": {
     "license": "license.rtf",
     "product": "fbvc",
