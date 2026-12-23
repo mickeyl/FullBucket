@@ -2,6 +2,9 @@ import SwiftUI
 
 @MainActor @Observable
 final class Library {
+    private(set) var metadata = PackageMetadata.local()
+    var pins: [String: PackagePin] { metadata.pins }
+
     var products: [Product] = []
     var inventory = Inventory(roots: [])
     var checking = false
@@ -26,7 +29,7 @@ final class Library {
         guard !busy else { return }
         checking = true
         defer { checking = false }
-        await scan()
+        async let pending = metadata.refreshed()
         do {
             let updated = try await Site.refresh(previous: products, force: force)
             let failures = updated.filter { $0.packages.isEmpty }
@@ -37,15 +40,28 @@ final class Library {
                 UserDefaults.standard.set(try JSONEncoder().encode(updated), forKey: "catalog")
             }
         } catch { notice = "Refresh failed · " + error.localizedDescription }
+        do {
+            let updated = try await pending
+            if updated.revision > metadata.revision {
+                errors = errors.filter { updated.pins[$0.key]?.sha256 == pins[$0.key]?.sha256 }
+                metadata = updated
+            }
+        } catch {
+            if notice.isEmpty { notice = "Couldn’t refresh package verification data. Using the last verified list." }
+        }
+        await scan()
     }
 
     func scan() async {
-        inventory = await Task.detached(priority: .utility) { Inventory() }.value
+        let current = metadata
+        let result = await Task.detached(priority: .utility) { Inventory(pins: current.pins) }.value
+        guard current.revision == metadata.revision else { return }
+        inventory = result
         saved = saved.filter { FileManager.default.fileExists(atPath: $0.value.path) }
     }
 
     func load(_ products: [Product], formats: Formats) {
-        let items = products.flatMap { $0.downloads(formats) }
+        let items = products.flatMap { $0.downloads(formats, pins: pins) }
         guard !busy, !items.isEmpty else { return }
         let meter = BatchProgress(names: items.map(\.name), phase: .downloading)
         progress = meter
@@ -78,7 +94,7 @@ final class Library {
     }
 
     func prepare(_ products: [Product], formats: Formats) {
-        let items = products.flatMap { $0.downloads(formats) }
+        let items = products.flatMap { $0.downloads(formats, pins: pins) }
         guard !busy, !items.isEmpty else { return }
         let meter = BatchProgress(names: items.map(\.name), phase: .checking)
         progress = meter
@@ -98,7 +114,7 @@ final class Library {
                 meter.begin(index, phase: .checking)
                 errors[package.key] = nil
                 do {
-                    guard let pin = PackagePin.bundled[package.key], pin.product == item.item.id, pin.version == package.version else {
+                    guard let pin = metadata.reviewedPin(item) else {
                         throw InstallError("This package hasn’t been reviewed yet. You can still download it.")
                     }
                     let candidate = saved[package.key] ?? folder.appending(path: package.filename)

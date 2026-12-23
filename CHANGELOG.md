@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.1.0](https://github.com/mickeyl/FullBucket/releases/tag/v1.1.0) · 2026-12-23
+
+- Install newly reviewed plug-ins without waiting for a downloader update. The app checks for a signed package list at launch and on refresh, and keeps the last verified copy for offline use.
+- Install FB Subverb 1.0.0 in all available macOS formats.
+
 ## [1.0.0](https://github.com/mickeyl/FullBucket/releases/tag/v1.0.0) · 2026-12-22
 
 - Choose individual plug-in formats across packages. Your previous selection carries over, and deselecting a format leaves existing files in place. Thanks to Jeremy Bernstein for [PR #1](https://github.com/mickeyl/FullBucket/pull/1).

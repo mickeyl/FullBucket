@@ -26,7 +26,7 @@ for helper in "$framework"/Versions/B/{XPCServices/*.xpc,Autoupdate,Updater.app}
     sign "$helper"
 done
 sign "$framework"
-cp Catalog.json PackagePins.json "$res/"
+cp Catalog.json PackagePins.json PackagePins.sig "$res/"
 cp LICENSE "$res/"
 magick -size 1024x1024 xc:none -fill '#17252f' -draw 'roundrectangle 76,76 948,948 204,204' \
     -fill none -stroke '#69e4c8' -strokewidth 54 \
@@ -49,8 +49,8 @@ cat > "$contents/Info.plist" <<'PLIST'
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundleDevelopmentRegion</key><string>en</string>
-<key>CFBundleShortVersionString</key><string>1.0.0</string>
-<key>CFBundleVersion</key><string>8</string>
+<key>CFBundleShortVersionString</key><string>1.1.0</string>
+<key>CFBundleVersion</key><string>9</string>
 <key>SUFeedURL</key><string>https://github.com/mickeyl/FullBucket/releases/latest/download/appcast.xml</string>
 <key>SUPublicEDKey</key><string>X6BHbvA+EKZZB4DVd5MScHoD1mVTO9iWi/4IIttNEu8=</string>
 <key>SUEnableAutomaticChecks</key><true/>

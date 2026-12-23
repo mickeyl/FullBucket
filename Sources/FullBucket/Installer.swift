@@ -21,22 +21,11 @@ struct PackagePin: Decodable, Sendable {
     let license: String
     let targets: [Target]
 
-    static let bundled: [String: PackagePin] = {
-        guard let url = Bundle.main.url(forResource: "PackagePins", withExtension: "json"),
-              let data = try? Data(contentsOf: url),
-              let pins = try? JSONDecoder().decode([String: PackagePin].self, from: data) else { return [:] }
-        return pins
-    }()
-
     var primaryVersion: String { targets.first?.version ?? version }
 
     func accepts(_ data: Data) -> Bool {
         SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined() == sha256
     }
-}
-
-extension PackageInfo {
-    var installedVersion: String { PackagePin.bundled[key]?.primaryVersion ?? version }
 }
 
 struct Prepared: Identifiable, Sendable {

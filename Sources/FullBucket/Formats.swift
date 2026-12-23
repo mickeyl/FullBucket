@@ -81,7 +81,7 @@ struct Download {
 }
 
 extension Product {
-    func downloads(_ formats: Formats, pins: [String: PackagePin] = PackagePin.bundled) -> [Download] {
+    func downloads(_ formats: Formats, pins: [String: PackagePin]) -> [Download] {
         formats.variants.compactMap { variant in
             guard let package = packages[variant] else { return nil }
             var wanted = formats.intersection(variant.formats)

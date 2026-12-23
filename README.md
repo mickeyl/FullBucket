@@ -38,6 +38,8 @@ Packages are saved in `~/Downloads/Full Bucket Music`. The app can reuse a previ
 
 Packages come directly from Full Bucket Music. This project maintains a list of SHA-256 checksums and installation paths for reviewed packages. A matching checksum confirms that the file matches the reviewed copy. It does not authenticate the publisher. New or changed packages remain available for download while they await review. See also [Björn’s installation guide](https://www.fullbucket.de/music/mac.html).
 
+On launch and when you press ⌘R, the app checks GitHub for a signed list of reviewed packages. New reviews can enable **Install** without a downloader update. The app verifies the Ed25519 signature, revision and SHA-256 digest before accepting a new list. If the network is unavailable or verification fails, it keeps the last verified list. A signed copy ships with the app for offline use.
+
 The app checks each package before displaying its license and checks it again in a private temporary directory after authorization. The macOS quarantine flag stays in place. The macOS installer processes each package separately. If one fails, earlier successful installations remain in place.
 
 At launch, the app checks the catalog and fetches the product pages for new or updated plug-ins. Press ⌘R to refresh all product pages. The app keeps the last complete catalog locally. It identifies installed plug-ins by bundle ID, name, and version in the standard plug-in folders under `/Library` and `~/Library`. Unusual names or multiple copies can affect detection.
@@ -62,6 +64,12 @@ Attach the PKG, ZIP and `appcast.xml` to the same GitHub release tagged `v<versi
 ### Review new packages
 
 Save original packages in a local directory as `<key>.pkg`, using each package’s key from the catalog. Run `python3 Scripts/audit_packages.py DIRECTORY > candidates.json` to inspect package structure, destinations, scripts, and bundle versions. Check the source, all reported exceptions, and the diff before updating `PackagePins.json`. Run `FBM_AUDIT_DIR=DIRECTORY swift test` to verify the local packages and read their license files. Run `FBM_CHOICES_DIR=DIRECTORY swift test` to check that macOS can install their formats separately. Neither test installs anything.
+
+### Publish reviewed package metadata
+
+Update the catalog snapshot and merge only reviewed entries into `PackagePins.json`. The file is a complete list, so preserve existing entries unless you intend to withdraw a package. Run `Scripts/sign_metadata.sh` from an up-to-date checkout of `master`. It increments the revision and signs a manifest containing the SHA-256 digest of the exact JSON bytes. Run `swift test`, then commit and push `PackagePins.sig`, `PackagePins.json` and `Catalog.json` together. Run `FBM_LIVE_METADATA=1 swift test --filter liveMetadata` to check GitHub after publication. If GitHub still serves an older copy, retry after its cache expires.
+
+The metadata key is separate from the Sparkle app update key. Back up the Keychain entry for `de.vanille-media.FullBucketDownloader.metadata` securely. Forks publishing their own metadata should generate a separate key with Sparkle’s `generate_keys --account <account>`, update the account in the script and replace the public key and URL in `PackageMetadata.swift`. Never commit private keys.
 
 ## License
 

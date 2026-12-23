@@ -6,7 +6,7 @@ struct Inventory {
     private let pins: [String: PackagePin]
 
     init(roots: [URL] = [URL.libraryDirectory, URL(filePath: "/Library")],
-         applicationRoot: URL = URL(filePath: "/"), pins: [String: PackagePin] = PackagePin.bundled) {
+         applicationRoot: URL = URL(filePath: "/"), pins: [String: PackagePin] = [:]) {
         self.pins = pins
         for (key, pin) in pins {
             for target in pin.targets where target.path.hasSuffix(".app") {
@@ -75,7 +75,7 @@ struct Inventory {
                     if target != nil { missing.insert(format) }
                     continue
                 }
-                groups[target?.version ?? package?.installedVersion, default: []].formUnion(local.values)
+                groups[target?.version ?? pin?.primaryVersion ?? package?.version, default: []].formUnion(local.values)
                 plugins.formUnion(local.keys)
             }
         }

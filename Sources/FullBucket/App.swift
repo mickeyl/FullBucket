@@ -74,8 +74,8 @@ struct LibraryView: View {
         let rows = model.products.filter {
             matches($0, tab) && (query.isEmpty || $0.name.localizedCaseInsensitiveContains(query) || $0.id.localizedCaseInsensitiveContains(query))
         }
-        let available = Set(rows.filter { !$0.downloads(formats).isEmpty }.map(\.id))
-        let batch = model.products.filter { selected.contains($0.id) && !$0.downloads(formats).isEmpty }
+        let available = Set(rows.filter { !$0.downloads(formats, pins: model.pins).isEmpty }.map(\.id))
+        let batch = model.products.filter { selected.contains($0.id) && !$0.downloads(formats, pins: model.pins).isEmpty }
         @Bindable var library = model
         VStack(spacing: 0) {
             header
@@ -189,11 +189,11 @@ struct LibraryView: View {
     }
 
     private func row(_ item: Product) -> some View {
-        let downloads = item.downloads(formats)
+        let downloads = item.downloads(formats, pins: model.pins)
         let package = downloads.first?.package
         let label = downloads.map(\.label).joined(separator: " · ")
         let files = downloads.compactMap { model.saved[$0.package.key] }
-        let reviewed = downloads.contains { PackagePin.bundled[$0.package.key] != nil }
+        let reviewed = downloads.contains { model.metadata.reviewedPin($0) != nil }
         let status = model.inventory.status(item, formats)
         let update = status?.state == .update
         return HStack(spacing: 15) {
@@ -211,7 +211,7 @@ struct LibraryView: View {
                     if downloads.contains(where: \.package.beta) { Text("BETA").foregroundStyle(gold).font(.caption.bold()) }
                 }
                 if let package {
-                    Text(update || status?.state == .current ? label : "v\(package.installedVersion)   ·   \(label)").foregroundStyle(.secondary).monospacedDigit()
+                    Text(update || status?.state == .current ? label : "v\(model.pins[package.key]?.primaryVersion ?? package.version)   ·   \(label)").foregroundStyle(.secondary).monospacedDigit()
                     ForEach(downloads, id: \.package.key) { download in
                         if let error = model.errors[download.package.key] {
                             Text(download.label + " · " + error).font(.caption).foregroundStyle(gold)
@@ -268,6 +268,7 @@ struct LibraryView: View {
                         }
                     } else if !reviewed {
                         Button("Download Only") { model.load([item], formats: formats) }
+                            .help("This package is awaiting review. Refresh to check for new verification data.")
                     } else {
                         Menu {
                             Button("Download Only") { model.load([item], formats: formats) }
@@ -313,9 +314,9 @@ private struct DownloaderInfo: View {
             Divider()
             if page == .news {
                 Text(page.title).font(.title2.bold()).foregroundStyle(.cyan)
-                Text(de ? "Wähle die Formate einzeln aus, zum Beispiel nur AU und VST3. Deine bisherige Paketauswahl wird übernommen." : "Choose individual formats, such as AU and VST3 only. Your previous package selection carries over.")
-                Text(de ? "Du siehst, welche Formate noch fehlen. Bei einer Teilinstallation bleibt das Plug-in ausgewählt." : "See which formats are missing. If only some packages install, the plug-in stays selected.")
-                Text(de ? "Danke an Jeremy Bernstein für die Formatauswahl!" : "Thanks to Jeremy Bernstein for the format picker!")
+                Text(de ? "FB Subverb ist jetzt in allen angebotenen macOS-Formaten installierbar." : "You can now install FB Subverb in all available macOS formats.")
+                Text(de ? "Neu geprüfte Pakete kannst du ohne App-Update installieren. Die signierte Liste wird beim Start und mit ⌘R aktualisiert." : "Install newly reviewed packages without updating the app. The signed list refreshes at launch and when you press ⌘R.")
+                Text(de ? "Offline verwendet die App die letzte geprüfte Liste." : "Offline, the app uses the last verified list.")
             } else {
                 Text(de ? "Inoffizielles Installationsprogramm. Björn Arlt (fullbucket.de) bietet dafür keinen Support." : "This is an unofficial installer. Björn Arlt (fullbucket.de) does not provide support for it.")
                 HStack {
