@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.1.1](https://github.com/mickeyl/FullBucket/releases/tag/v1.1.1) · 2026-12-23
+
+- A new bucket full of instruments for the Dock and the app window.
+
 ## [1.1.0](https://github.com/mickeyl/FullBucket/releases/tag/v1.1.0) · 2026-12-23
 
 - Install newly reviewed plug-ins without waiting for a downloader update. The app checks for a signed package list at launch and on refresh, and keeps the last verified copy for offline use.

@@ -28,10 +28,15 @@ done
 sign "$framework"
 cp Catalog.json PackagePins.json PackagePins.sig "$res/"
 cp LICENSE "$res/"
-magick -size 1024x1024 xc:none -fill '#17252f' -draw 'roundrectangle 76,76 948,948 204,204' \
-    -fill none -stroke '#69e4c8' -strokewidth 54 \
-    -draw 'path "M220,450 L292,774 L732,774 L804,450 M220,470 L804,470"' \
-    -stroke '#ffbf73' -draw 'path "M512,188 L512,620 M370,484 L512,626 L654,484"' "$work/icon.png"
+# Use the same transparent artwork for the window and the orange Dock tile.
+magick Artwork/Bucket.png -trim +repage -resize x192 -strip "$res/Bucket.png"
+magick -size 1024x1024 gradient:'#ff872c-#d63b00' \
+    \( -size 1024x1024 xc:none -fill white -draw 'roundrectangle 100,100 924,924 185,185' \) \
+    -compose CopyOpacity -composite -compose Over \
+    -stroke '#ffffff45' -strokewidth 4 -fill none -draw 'roundrectangle 102,102 922,922 183,183' \
+    \( Artwork/Bucket.png -trim +repage -resize x744 \
+       \( +clone -background '#471100' -shadow 70x15+0+14 \) +swap -background none -layers merge +repage \) \
+    -gravity center -geometry +0+5 -composite -depth 8 -strip "$work/icon.png"
 for size in 16 32 128 256 512; do
     for scale in 1 2; do
         suffix=''
@@ -49,8 +54,8 @@ cat > "$contents/Info.plist" <<'PLIST'
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundleDevelopmentRegion</key><string>en</string>
-<key>CFBundleShortVersionString</key><string>1.1.0</string>
-<key>CFBundleVersion</key><string>9</string>
+<key>CFBundleShortVersionString</key><string>1.1.1</string>
+<key>CFBundleVersion</key><string>10</string>
 <key>SUFeedURL</key><string>https://github.com/mickeyl/FullBucket/releases/latest/download/appcast.xml</string>
 <key>SUPublicEDKey</key><string>X6BHbvA+EKZZB4DVd5MScHoD1mVTO9iWi/4IIttNEu8=</string>
 <key>SUEnableAutomaticChecks</key><true/>

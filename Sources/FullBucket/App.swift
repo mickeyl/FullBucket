@@ -167,7 +167,9 @@ struct LibraryView: View {
 
     private var header: some View {
         HStack(spacing: 15) {
-            Image(systemName: "waveform").font(.system(size: 36)).foregroundStyle(mint)
+            Image("Bucket")
+                .resizable().interpolation(.high).scaledToFit()
+                .frame(width: 44, height: 56).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
                 Text("FULL BUCKET MUSIC").font(.caption.bold()).tracking(2.5).foregroundStyle(gold)
                 Text("Plug-in Downloader").font(.title.bold())
@@ -314,9 +316,7 @@ private struct DownloaderInfo: View {
             Divider()
             if page == .news {
                 Text(page.title).font(.title2.bold()).foregroundStyle(.cyan)
-                Text(de ? "FB Subverb ist jetzt in allen angebotenen macOS-Formaten installierbar." : "You can now install FB Subverb in all available macOS formats.")
-                Text(de ? "Neu geprüfte Pakete kannst du ohne App-Update installieren. Die signierte Liste wird beim Start und mit ⌘R aktualisiert." : "Install newly reviewed packages without updating the app. The signed list refreshes at launch and when you press ⌘R.")
-                Text(de ? "Offline verwendet die App die letzte geprüfte Liste." : "Offline, the app uses the last verified list.")
+                Text(de ? "Ein Eimer voller Instrumente ist jetzt im Dock und im App-Fenster zu sehen." : "Look for a bucket full of instruments in the Dock and at the top of the window.")
             } else {
                 Text(de ? "Inoffizielles Installationsprogramm. Björn Arlt (fullbucket.de) bietet dafür keinen Support." : "This is an unofficial installer. Björn Arlt (fullbucket.de) does not provide support for it.")
                 HStack {
