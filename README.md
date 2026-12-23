@@ -20,9 +20,7 @@ From 0.9.1 onwards, [Sparkle](https://sparkle-project.org/) automatically checks
 
 The **Updates** tab is for plug-ins. To see what's changed in the downloader itself, read the [changelog](CHANGELOG.md).
 
-![Full Bucket Downloader showing installed plug-ins and available updates on macOS](Documentation/FullBucket.png)
-
-*The screenshot shows an earlier German build. The current app is in English.*
+![Full Bucket Downloader 1.1.2 showing the plug-in catalog with VST2, VST3 and AU selected](Documentation/FullBucket.png)
 
 ## Install or update plug-ins
 
