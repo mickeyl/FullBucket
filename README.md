@@ -9,6 +9,7 @@ So I built a more convenient way to install and update Full Bucket Music plug-in
 Requires macOS 14 or later on Apple silicon or Intel. Open the `.pkg` under **Assets** in the [latest release](https://github.com/mickeyl/FullBucket/releases/latest), or install from my Homebrew tap with
 
 ```sh
+brew trust --cask mickeyl/formulae/fullbucket
 brew install --cask mickeyl/formulae/fullbucket
 ```
 
