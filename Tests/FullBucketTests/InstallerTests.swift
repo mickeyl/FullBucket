@@ -12,7 +12,14 @@ private func read<T: Decodable>(_ name: String, as type: T.Type) throws -> T {
 @Test func pinnedCatalog() throws {
     let products = try read("Catalog.json", as: [Product].self)
     let pins = try read("PackagePins.json", as: [String: PackagePin].self)
-    #expect(pins.count == products.reduce(0) { $0 + $1.packages.count })
+    let current = products.flatMap { $0.packages.values.map(\.key) }
+    #expect(Set(current).count == current.count)
+    // Keep previously reviewed versions for clients with an older catalog.
+    for key in Set(pins.keys).subtracting(current) {
+        let pin = try #require(pins[key])
+        let product = try #require(products.first { $0.id == pin.product })
+        #expect(pin.version.compare(product.version, options: .numeric) == .orderedAscending)
+    }
     for product in products {
         for package in product.packages.values {
             let pin = try #require(pins[package.key])
