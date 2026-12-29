@@ -1,0 +1,5 @@
+**
+!Scripts/
+Scripts/*
+!Scripts/audit_packages.py
+!Scripts/monitor.py

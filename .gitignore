@@ -2,3 +2,6 @@
 build/
 .swiftpm/
 .DS_Store
+Monitor/monitor.env
+Monitor/state/
+__pycache__/

@@ -25,7 +25,22 @@ def require(condition, detail):
 
 def audit(file, root, product, package):
     digest = hashlib.sha256(file.read_bytes()).hexdigest()
-    subprocess.run(["/usr/sbin/pkgutil", "--expand-full", file, root], check=True)
+    if sys.platform == "darwin":
+        subprocess.run(["/usr/sbin/pkgutil", "--expand-full", file, root], check=True)
+    else:
+        def unpack(archive, directory):
+            directory.mkdir()
+            subprocess.run(["bsdtar", "--no-same-owner", "--no-same-permissions", "-xf",
+                            archive, "-C", directory], check=True, timeout=90)
+        unpack(file, root)
+        require(not any(p.is_symlink() for p in root.rglob("*")), "archive symlink")
+        for part in root.glob("*.pkg"):
+            for name in ("Payload", "Scripts"):
+                source = part / name
+                if source.is_file():
+                    archive = source.rename(part / (name + ".archive"))
+                    if archive.stat().st_size:
+                        unpack(archive, source)
     dist = ET.parse(root / "Distribution").getroot()
     for link in (p for p in root.rglob("*") if p.is_symlink()):
         require(link.name == "codesign.dsig" and link.resolve().is_relative_to(root.resolve())

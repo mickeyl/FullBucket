@@ -114,7 +114,10 @@ func installerHonorsChoices(formats: Formats) async throws {
             let prepared: Prepared
             do {
                 prepared = try await Installer.prepare(product, package: item.package, pin: pin, source: source, directory: folder, targets: targets)
-            } catch let error as InstallError where error.message.hasPrefix("A newer version") { continue }
+            } catch let error as InstallError where error.message.hasPrefix("A newer version") {
+                if ProcessInfo.processInfo.environment["FBM_STRICT_REVIEW"] == "1" { throw error }
+                continue
+            }
             #expect(prepared.pin.targets.count == targets.count)
             _ = try Installer.script([prepared])
             if prepared.excludedChoices.isEmpty { continue }

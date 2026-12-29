@@ -1,0 +1,25 @@
+services:
+  monitor:
+    build:
+      context: ..
+      dockerfile: Monitor/Dockerfile
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 48
+    mem_limit: 768m
+    tmpfs:
+      - /tmp:size=512m,noexec,nosuid,nodev
+    volumes:
+      - ./state:/state
+    env_file: monitor.env
+    healthcheck:
+      test: ["CMD", "python", "-c", "import time,os;assert time.time()-os.stat('/state/ok').st_mtime < 25200"]
+      interval: 5m
+      start_period: 20m
+    logging:
+      options:
+        max-size: "2m"
+        max-file: "3"

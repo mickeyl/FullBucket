@@ -62,6 +62,8 @@ Attach the PKG, ZIP and `appcast.xml` to the same GitHub release tagged `v<versi
 
 ### Review new packages
 
+The [optional Docker monitor](Monitor/README.md) checks for updates every six hours and emails the maintainer. On macOS, run `make check-updates` to inspect new packages or `make approve-updates` to review, test, sign and publish them. Only the Mac holds the signing key.
+
 Save original packages in a local directory as `<key>.pkg`, using each package’s key from the catalog. Run `python3 Scripts/audit_packages.py DIRECTORY > candidates.json` to inspect package structure, destinations, scripts, and bundle versions. Check the source, all reported exceptions, and the diff before updating `PackagePins.json`. Run `FBM_AUDIT_DIR=DIRECTORY swift test` to verify the local packages and read their license files. Run `FBM_CHOICES_DIR=DIRECTORY swift test` to check that macOS can install their formats separately. Neither test installs anything.
 
 ### Publish reviewed package metadata
